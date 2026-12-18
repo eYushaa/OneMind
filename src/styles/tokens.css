@@ -1,0 +1,160 @@
+/*
+ * Design tokens.
+ *
+ * Structure: this file defines *semantic* names and the non-colour scales
+ * (spacing, radii, shadows, z-index, motion). Colour *values* per theme live in
+ * tokens themselves; [`themes.css`](src/styles/themes.css:1) only re-declares
+ * the raw palette variables under `[data-theme]` selectors, and
+ * `typography.css` owns the type scale.
+ *
+ * Accent variables (`--accent`, `--accent-rgb`, ...) are written at runtime by
+ * [`src/lib/theme.ts`](src/lib/theme.ts:1) so a custom accent works without a
+ * stylesheet reload. The values here are the fallback for the very first paint.
+ */
+
+:root {
+    /* ------------------------------------------------------------ accent */
+    --accent: #c66a46;
+    --accent-rgb: 198 106 70;
+    --accent-strong: #a9522f;
+    --accent-strong-rgb: 169 82 47;
+    --accent-contrast: #ffffff;
+    --accent-subtle: rgb(var(--accent-rgb) / 0.12);
+    --accent-muted: rgb(var(--accent-rgb) / 0.2);
+    --accent-ring: rgb(var(--accent-rgb) / 0.45);
+
+    /* ---------------------------------------------------------- surfaces */
+    /* Overridden per theme; declared here so nothing is ever unset. */
+    --canvas: #faf9f6;
+    --surface: #f2f1ed;
+    --surface-raised: #ffffff;
+    --surface-sunken: #ebe9e4;
+    --surface-overlay: #ffffff;
+    --surface-hover: rgb(28 28 27 / 0.045);
+    --surface-active: rgb(28 28 27 / 0.075);
+    --surface-selected: var(--accent-subtle);
+    --surface-inset: rgb(28 28 27 / 0.03);
+
+    /* -------------------------------------------------------------- text */
+    --text-primary: #22211f;
+    --text-secondary: #4a4844;
+    --text-tertiary: #6f6c66;
+    --text-muted: #8d8a83;
+    --text-disabled: #b3b0a9;
+    --text-inverse: #faf9f6;
+    --text-on-accent: #ffffff;
+
+    /* ----------------------------------------------------------- borders */
+    --border-subtle: rgb(28 28 27 / 0.07);
+    --border-default: rgb(28 28 27 / 0.12);
+    --border-strong: rgb(28 28 27 / 0.2);
+    --border-focus: var(--accent);
+    --divider: rgb(28 28 27 / 0.09);
+
+    /* ------------------------------------------------------------- state */
+    --success: #4f7c53;
+    --success-rgb: 79 124 83;
+    --success-subtle: rgb(var(--success-rgb) / 0.13);
+    --success-text: #3c6240;
+
+    --warning: #b07a2b;
+    --warning-rgb: 176 122 43;
+    --warning-subtle: rgb(var(--warning-rgb) / 0.14);
+    --warning-text: #8a5f1e;
+
+    --error: #b0453a;
+    --error-rgb: 176 69 58;
+    --error-subtle: rgb(var(--error-rgb) / 0.13);
+    --error-text: #8e3529;
+
+    --info: #4a6b8a;
+    --info-rgb: 74 107 138;
+    --info-subtle: rgb(var(--info-rgb) / 0.13);
+    --info-text: #3c5a76;
+
+    /* --------------------------------------------------------- elevation */
+    --shadow-xs: 0 1px 1px rgb(28 28 27 / 0.04);
+    --shadow-sm: 0 1px 2px rgb(28 28 27 / 0.06), 0 1px 1px rgb(28 28 27 / 0.04);
+    --shadow-md: 0 2px 6px rgb(28 28 27 / 0.07), 0 1px 2px rgb(28 28 27 / 0.05);
+    --shadow-lg: 0 8px 24px rgb(28 28 27 / 0.1), 0 2px 6px rgb(28 28 27 / 0.06);
+    --shadow-overlay: 0 16px 48px rgb(28 28 27 / 0.18), 0 4px 12px rgb(28 28 27 / 0.1);
+
+    /* -------------------------------------------------------- sizing */
+    /* Layout constants fixed by the spec (§4). */
+    --sidebar-width: 262px;
+    --sidebar-rail-width: 56px;
+    --sidebar-min: 250px;
+    --sidebar-max: 270px;
+    --inspection-width: 420px;
+    --inspection-min: 380px;
+    --inspection-max: 460px;
+    --titlebar-height: 38px;
+    --statusbar-height: 26px;
+    --composer-max-width: 780px;
+    --content-max-width: 780px;
+    --settings-nav-width: 232px;
+
+    /* ------------------------------------------------------------- scale */
+    --space-0: 0;
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 6px;
+    --space-4: 8px;
+    --space-5: 12px;
+    --space-6: 16px;
+    --space-7: 20px;
+    --space-8: 24px;
+    --space-9: 32px;
+    --space-10: 40px;
+    --space-11: 56px;
+
+    --radius-xs: 3px;
+    --radius-sm: 5px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-pill: 999px;
+
+    --z-base: 0;
+    --z-sticky: 10;
+    --z-sidebar: 30;
+    --z-titlebar: 40;
+    --z-panel: 50;
+    --z-overlay-backdrop: 60;
+    --z-overlay: 70;
+    --z-palette: 80;
+    --z-toast: 90;
+    --z-tooltip: 100;
+
+    /* Density-driven control metrics, overridden in themes.css by [data-density]. */
+    --control-height-sm: 24px;
+    --control-height: 30px;
+    --control-height-lg: 36px;
+    --row-height: 30px;
+    --list-row-padding-y: 6px;
+    --panel-padding: 16px;
+    --message-gap: 24px;
+
+    /* Motion. Neutralised in animations.css when reduced motion is requested. */
+    --duration-instant: 60ms;
+    --duration-fast: 120ms;
+    --duration-normal: 180ms;
+    --duration-slow: 280ms;
+    --duration-slower: 420ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+        "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code",
+        "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    color-scheme: light;
+}
+
+/*
+ * True-black is a distinct, lower-chroma answer to "dark": it drops the warm
+ * tint entirely and dissolves the borders in favour of surface separation, for
+ * OLED panels and long reading sessions.
+ */

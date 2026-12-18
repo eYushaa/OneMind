@@ -1,0 +1,71 @@
+<div align="center">
+
+<img src="../../src-tauri/icons/128x128.png" width="78" alt="OneMind">
+
+# OneMind
+
+Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
+
+[English](../../README.md) · **Türkçe** · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
+
+**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+
+[![25 saniyelik filmi izle](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+
+[**▶ 25 saniyelik filmi izle**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+
+</div>
+
+## Bir fikirden çalışan bir sayaca
+
+Modeli seç ve projeni anlat. Ana ajan aynı sağlayıcıdaki yardımcılara roller dağıtabilir. Yardımcılar kod taslaklarını veya inceleme sonuçlarını iletir. Ana ajan bunları birleştirir ve değişiklikler için izin ister.
+
+Filmde dört yardımcı HTML, stil, geri sayım ve düğme kodunu paylaşıyor. Örnek, önceden hazırlanmış yanıtlar veren yerel bir sağlayıcıyla gerçek OneMind motorunda çalıştırıldı. Ortaya çıkan sayacı dene → [Still](../../film/index.html)
+
+![OneMind](../../brag-output/composition/assets/run23.png)
+
+## Windows’ta kurulum
+
+Git, npm içeren Node.js, kararlı Rust sürümü, Visual Studio C++ Build Tools ve WebView2’yi kur.
+
+```powershell
+git clone https://github.com/eYushaa/OneMind.git
+cd OneMind
+npm ci
+npm run tauri:dev
+```
+
+### EXE oluşturma
+
+```powershell
+npm run build:windows
+.\src-tauri\target\release\onemind.exe
+```
+
+## İlk oturum
+
+1. Proje klasörünü seç. **Settings → Providers** bölümünde bir sağlayıcı bağla ve model listesini yenile. Sohbette bir model seç.
+2. Aynı sağlayıcının altına yardımcılar ekle ve her birine bir model ata. Ana ajandan projeyi bağımsız görevlere bölmesini iste.
+3. Araştırma yapmak için `/web` kullan. Sorguyu gönderilmeden önce görmek için **Settings → Permissions → Web access → Ask** seçeneğini kullan.
+
+## Veriler ve izinler
+
+Sohbetler yerel SQLite veritabanında, API anahtarları sistemin kimlik bilgisi kasasında saklanır. Bulut modellerine istemler ve ilgili bağlam gönderilir. Web sorguları dış servislere iletilir. Yerel model için Ollama veya LM Studio bağlayabilirsin.
+
+## Geliştirme
+
+Arayüz İngilizcedir. `npm run dev` yalnızca arayüzü açar. Masaüstü araçları için `npm run tauri:dev` kullan.
+
+```powershell
+npm run build
+npm test
+cd src-tauri
+cargo check --all-targets
+cargo clippy --all-targets -- -D warnings
+cargo test --lib
+cargo test --test provider_discovery
+```
+
+---
+
+[SolidJS](../../src/)　 ·　 [Rust](../../src-tauri/src/)　 ·　 [Brag](../../film/PRODUCTION.md)　 ·　 [Lobe Icons](../../src/assets/providers/LICENSE)

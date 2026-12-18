@@ -1,0 +1,42 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local runtime data (OneMind app data lives in %APPDATA%/OneMind by default)
+*.db
+*.db-wal
+*.db-shm
+
+# Local development and film tools
+.env
+.env.*
+*.pem
+*.key
+*.log
+film/.brag/
+**/.hyperframes/
+**/renders/
+**/snapshots/
+*.pcm
+
+film/final.jpg

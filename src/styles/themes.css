@@ -1,0 +1,196 @@
+/*
+ * Theme palettes.
+ *
+ * Only *colour* variables are re-declared here. Values come from §3.1:
+ *
+ *   Light  canvas #FAF9F6 · surface #F2F1ED · accent #C66A46
+ *   Dark   canvas #1C1C1B · surface #171716 · accent #E18A63
+ *
+ * `light` is also applied to `[data-theme="light"]` so an explicit choice keeps
+ * working even when the OS is dark. Density overrides live at the bottom.
+ */
+
+/* ------------------------------------------------------------------ light */
+:root,
+[data-theme="light"] {
+    --canvas: #faf9f6;
+    --surface: #f2f1ed;
+    --surface-raised: #ffffff;
+    --surface-sunken: #ebe9e4;
+    --surface-overlay: #ffffff;
+    --surface-hover: rgb(28 28 27 / 0.045);
+    --surface-active: rgb(28 28 27 / 0.075);
+    --surface-inset: rgb(28 28 27 / 0.03);
+
+    --text-primary: #22211f;
+    --text-secondary: #4a4844;
+    --text-tertiary: #6f6c66;
+    --text-muted: #8d8a83;
+    --text-disabled: #b3b0a9;
+    --text-inverse: #faf9f6;
+
+    --border-subtle: rgb(28 28 27 / 0.07);
+    --border-default: rgb(28 28 27 / 0.12);
+    --border-strong: rgb(28 28 27 / 0.2);
+    --divider: rgb(28 28 27 / 0.09);
+
+    --success: #4f7c53;
+    --success-rgb: 79 124 83;
+    --success-text: #3c6240;
+    --warning: #b07a2b;
+    --warning-rgb: 176 122 43;
+    --warning-text: #8a5f1e;
+    --error: #b0453a;
+    --error-rgb: 176 69 58;
+    --error-text: #8e3529;
+    --info: #4a6b8a;
+    --info-rgb: 74 107 138;
+    --info-text: #3c5a76;
+
+    --shadow-xs: 0 1px 1px rgb(28 28 27 / 0.04);
+    --shadow-sm: 0 1px 2px rgb(28 28 27 / 0.06), 0 1px 1px rgb(28 28 27 / 0.04);
+    --shadow-md: 0 2px 6px rgb(28 28 27 / 0.07), 0 1px 2px rgb(28 28 27 / 0.05);
+    --shadow-lg: 0 8px 24px rgb(28 28 27 / 0.1), 0 2px 6px rgb(28 28 27 / 0.06);
+
+    color-scheme: light;
+}
+
+/* ------------------------------------------------------------------- dark */
+[data-theme="dark"] {
+    --canvas: #1c1c1b;
+    --surface: #171716;
+    --surface-raised: #232322;
+    --surface-sunken: #121211;
+    --surface-overlay: #232322;
+    --surface-hover: rgb(250 249 246 / 0.05);
+    --surface-active: rgb(250 249 246 / 0.085);
+    --surface-inset: rgb(0 0 0 / 0.25);
+
+    --text-primary: #f0efeb;
+    --text-secondary: #c4c2bb;
+    --text-tertiary: #9d9b94;
+    --text-muted: #7c7a74;
+    --text-disabled: #5a5955;
+    --text-inverse: #1c1c1b;
+
+    --border-subtle: rgb(250 249 246 / 0.07);
+    --border-default: rgb(250 249 246 / 0.12);
+    --border-strong: rgb(250 249 246 / 0.2);
+    --divider: rgb(250 249 246 / 0.09);
+
+    --success: #7fa87f;
+    --success-rgb: 127 168 127;
+    --success-text: #9cc39c;
+    --warning: #d3a45c;
+    --warning-rgb: 211 164 92;
+    --warning-text: #e2bb7f;
+    --error: #d4796c;
+    --error-rgb: 212 121 108;
+    --error-text: #e59b90;
+    --info: #8aa8c6;
+    --info-rgb: 138 168 198;
+    --info-text: #a6c0d8;
+
+    /* Dark surfaces need deeper, softer shadows or they look like stickers. */
+    --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 1px 1px rgb(0 0 0 / 0.25);
+    --shadow-md: 0 2px 8px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 8px 28px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.35);
+
+    color-scheme: dark;
+}
+
+/* ------------------------------------------------------------- true black */
+[data-theme="true-black"] {
+    --canvas: #000000;
+    --surface: #050505;
+    --surface-raised: #0d0d0d;
+    --surface-sunken: #000000;
+    --surface-overlay: #0d0d0d;
+    --surface-hover: rgb(255 255 255 / 0.06);
+    --surface-active: rgb(255 255 255 / 0.1);
+    --surface-inset: rgb(255 255 255 / 0.02);
+
+    --text-primary: #ededed;
+    --text-secondary: #b4b4b4;
+    --text-tertiary: #8a8a8a;
+    --text-muted: #6a6a6a;
+    --text-disabled: #454545;
+    --text-inverse: #000000;
+
+    /* Borders recede: separation comes from surface steps, not lines. */
+    --border-subtle: rgb(255 255 255 / 0.05);
+    --border-default: rgb(255 255 255 / 0.09);
+    --border-strong: rgb(255 255 255 / 0.16);
+    --divider: rgb(255 255 255 / 0.06);
+
+    --success: #79a879;
+    --success-rgb: 121 168 121;
+    --success-text: #96c396;
+    --warning: #cca05c;
+    --warning-rgb: 204 160 92;
+    --warning-text: #ddb87f;
+    --error: #cd7568;
+    --error-rgb: 205 117 104;
+    --error-text: #df978c;
+    --info: #86a5c4;
+    --info-rgb: 134 165 196;
+    --info-text: #a3bed6;
+
+    --shadow-xs: none;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
+    --shadow-md: 0 2px 8px rgb(0 0 0 / 0.7);
+    --shadow-lg: 0 8px 28px rgb(0 0 0 / 0.8);
+
+    color-scheme: dark;
+}
+
+/* --------------------------------------------------------------- density */
+[data-density="compact"] {
+    --control-height-sm: 22px;
+    --control-height: 26px;
+    --control-height-lg: 32px;
+    --row-height: 26px;
+    --list-row-padding-y: 4px;
+    --panel-padding: 12px;
+    --message-gap: 16px;
+    --space-6: 12px;
+    --space-7: 16px;
+    --space-8: 20px;
+}
+
+[data-density="comfortable"] {
+    --control-height-sm: 24px;
+    --control-height: 30px;
+    --control-height-lg: 36px;
+    --row-height: 30px;
+    --list-row-padding-y: 6px;
+    --panel-padding: 16px;
+    --message-gap: 24px;
+}
+
+[data-density="spacious"] {
+    --control-height-sm: 28px;
+    --control-height: 34px;
+    --control-height-lg: 40px;
+    --row-height: 36px;
+    --list-row-padding-y: 9px;
+    --panel-padding: 22px;
+    --message-gap: 32px;
+    --space-6: 20px;
+    --space-7: 24px;
+    --space-8: 30px;
+}
+
+/* ------------------------------------------------------------- font size */
+[data-font-size="small"] {
+    --font-scale: 0.92;
+}
+
+[data-font-size="medium"] {
+    --font-scale: 1;
+}
+
+[data-font-size="large"] {
+    --font-scale: 1.09;
+}

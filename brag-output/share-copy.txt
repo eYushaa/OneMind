@@ -1,0 +1,4 @@
+One orchestrator. Four coding agents. A focus timer you can run.
+
+See how OneMind splits a small project into four roles in this scripted desktop demo.
+https://github.com/eYushaa/OneMind
