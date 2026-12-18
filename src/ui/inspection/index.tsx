@@ -52,6 +52,7 @@ import { activeWorkspace } from "~/stores/workspaces";
 import { conversationsState } from "~/stores/conversations";
 import { settings } from "~/stores/settings";
 import { status as agentStatus, tools } from "~/stores/agent";
+import { TeamChat } from "./TeamChat";
 import type { InspectionTab } from "~/stores/ui";
 import type {
     EnvironmentInfo,
@@ -64,6 +65,7 @@ import { estimateTokens } from "~/lib/tokens";
 
 export const SettingsPanelTabs: Component<{ tab: InspectionTab }> = (props) => (
     <Switch>
+        <Match when={props.tab === "team"}><TeamChat /></Match>
         <Match when={props.tab === "files"}>
             <FilesTab />
         </Match>

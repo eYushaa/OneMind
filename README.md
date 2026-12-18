@@ -10,19 +10,19 @@ A desktop workspace for coding with a team of AI agents.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![Watch the 25-second demo](brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![Watch the 36-second demo](brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ Watch the 25-second demo**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](brag-output/brag.mp4)
+[**▶ Watch the 36-second demo**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](brag-output/brag.mp4)
 
 </div>
 
 ## From a prompt to a working timer
 
-Pick a model and describe the project. The lead agent can assign roles to assistants on the same provider. Each assistant returns a draft or review. The lead combines their work and requests permission for changes.
+The lead model assigns roles to assistants on the same provider. In Agent mode each can write its own file. Assistants can ask one another questions, share interfaces and hand off work. Follow the conversation in the right panel under **Crew**.
 
-In the film, four assistants split the markup, styles, countdown and controls. The demo uses a scripted local provider and the real OneMind engine. Try the resulting timer → [Still](film/index.html)
+The demo replays local AI messages and shows four agents building a focus timer. The parallel typing scene animates excerpts from the final code. Open the sample with its CSS and JavaScript files in the same folder → [Still](film/index.html)
 
-![OneMind](brag-output/composition/assets/run23.png)
+![OneMind](brag-output/composition/assets/run34.png)
 
 ## Set up OneMind on Windows
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## Your first session
 
 1. Choose a project folder. In **Settings → Providers**, connect a provider and refresh its models. Select a model in chat.
-2. Add assistants under that provider and choose a model for each. Ask the lead to divide a project into independent tasks.
+2. Add assistants under that provider and choose a model for each. Ask the lead to divide a project into independent tasks. You can add agents as needed. Up to 16 model calls can run in parallel. Each round may incur provider charges. File actions use the workspace permission settings.
 3. Use `/web` to research a topic. **Settings → Permissions → Web access → Ask** lets you review the query before sending it.
 
 ## Data and permissions

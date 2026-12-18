@@ -304,6 +304,7 @@ export interface ApprovalRequest {
 }
 
 export type AgentEventKind =
+    | { type: "teamMessage"; sender: string; recipient: string; kind: "assignment" | "chat" | "file"; body: string }
     | { type: "stateChanged"; status: string }
     | { type: "textDelta"; text: string; messageId: string }
     | { type: "reasoningDelta"; text: string; messageId: string }

@@ -10,19 +10,19 @@ AI エージェントのチームと一緒にコードを書くデスクトッ�
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![25 秒のデモを見る](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![36 秒のデモを見る](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ 25 秒のデモを見る**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+[**▶ 36 秒のデモを見る**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
 
 </div>
 
 ## アイデアから動くタイマーへ
 
-モデルを選び、作りたいものを説明します。メインエージェントは、同じプロバイダーのアシスタントに役割を割り当てます。各アシスタントがコードの下書きやレビューを担当し、メインエージェントが結果をまとめて変更の許可を求めます。
+メインモデルが同じプロバイダー内のアシスタントに役割を割り当てます。Agent モードでは各自が担当ファイルを書き、質問や引き継ぎを行えます。会話は右側の **Crew** タブに表示されます。
 
-動画では 4 人のアシスタントが HTML、スタイル、カウントダウン、ボタン操作を分担します。デモでは実際の OneMind エンジンと、用意した応答を返すローカルプロバイダーを使用しています。完成したタイマーを試す → [Still](../../film/index.html)
+動画では 4 人のエージェントがタイマーを作ります。ローカルモデルの会話を再生し、完成したコードの抜粋で並行入力を表現しています。CSS と JavaScript は HTML と同じフォルダーに置いてください → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run23.png)
+![OneMind](../../brag-output/composition/assets/run34.png)
 
 ## Windows でのセットアップ
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## 最初のセッション
 
 1. プロジェクトフォルダーを開きます。**Settings → Providers** でプロバイダーを接続し、一覧を更新してチャットでモデルを選びます。
-2. 同じプロバイダーにアシスタントを追加し、それぞれにモデルを設定します。メインエージェントにプロジェクトを独立した作業に分けるよう依頼します。
+2. 同じプロバイダーにアシスタントを追加し、それぞれにモデルを設定します。メインエージェントにプロジェクトを独立した作業に分けるよう依頼します。 必要に応じてエージェントを追加できます。同時に実行できるモデル呼び出しは最大 16 件です。各ラウンドで料金が発生する場合があります。ファイル操作にはワークスペースの権限が適用されます。
 3. ウェブ検索には `/web` を使います。**Settings → Permissions → Web access → Ask** を選択すると、送信前に検索内容を確認できます。
 
 ## データと権限

@@ -10,19 +10,19 @@
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![观看 25 秒演示](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![观看 36 秒演示](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ 观看 25 秒演示**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+[**▶ 观看 36 秒演示**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
 
 </div>
 
 ## 从一个想法到可运行的计时器
 
-选好模型，描述项目。主智能体可以为同一服务商下的助手分配角色。助手负责编写代码草稿或审查代码，主智能体汇总结果，并在修改前请求授权。
+主模型为同一服务商下的助手分配角色。在 Agent 模式下，各助手可以编写自己的文件，相互提问并交接工作。在右侧的 **Crew** 标签页中查看对话。
 
-视频中的四个助手分别负责编写页面结构、样式、倒计时逻辑和按钮控制代码。演示使用真实的 OneMind 引擎和返回预设响应的本地服务。试用生成的计时器 → [Still](../../film/index.html)
+视频展示四个智能体合作制作计时器，回放本地模型生成的对话，并用最终代码片段呈现并行输入动画。运行示例时，请将 CSS 和 JavaScript 文件放在同一目录中 → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run23.png)
+![OneMind](../../brag-output/composition/assets/run34.png)
 
 ## 在 Windows 上安装
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## 首次使用
 
 1. 打开项目文件夹。在 **Settings → Providers** 中连接服务商，刷新模型列表，然后在聊天中选择模型。
-2. 在同一服务商下添加助手，分别选择模型。让主智能体将项目拆分为独立任务。
+2. 在同一服务商下添加助手，分别选择模型。让主智能体将项目拆分为独立任务。 可按需添加智能体，最多同时发起 16 个模型请求。每轮可能产生费用。文件操作遵循工作区权限。
 3. 使用 `/web` 发起搜索。选择 **Settings → Permissions → Web access → Ask**，即可在发送前确认搜索内容。
 
 ## 数据与权限

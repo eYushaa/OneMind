@@ -1,5 +1,5 @@
 import {writeFileSync} from 'node:fs'
-const sr=48000, samples=25*sr, buf=new Float32Array(samples)
+const sr=48000, samples=36*sr, buf=new Float32Array(samples)
 let seed=21
 const pi=Math.PI, sin=Math.sin
 function tone(start,f,length,gain,attack=.012,noise=false){
@@ -11,19 +11,21 @@ function tone(start,f,length,gain,attack=.012,noise=false){
   }
 }
 const chords=[[146.83,220,277.18,329.63],[110,164.81,220,277.18],[123.47,185,220,293.66],[98,146.83,220,246.94],[110,164.81,246.94,329.63],[146.83,220,277.18,369.99]]
-for(const [i,start] of [0,3.65,8.6,13.8,17.1,22.3].entries()){
-  let notes=chords[i]
+for(const [i,start] of [0,3.65,8.6,12.1,16,19.4,23.5,28,33.3].entries()){
+  let notes=chords[[0,1,2,3,4,0,2,1,5][i]]
   notes.forEach((f,k)=>tone(start+k*.058,f,6,.105,.145))
   tone(start,notes[0]/2,3,.23,.04)
   for(let j=0;j<8;j++){
-    if(i===5&&j>3)break
+    if(i===8&&j>3)break
     tone(start+j*.5,notes[[0,2,3,1,2,3,1,2][j]]*2,1.7,j%2?.045:.085)
-    if(i>0&&i<5)tone(start+j*.5,65,.24,.17)
+    if(i>0&&i<8)tone(start+j*.5,65,.24,.17)
   }
 }
 for(let j=0;j<40;j++)tone(6.73+j*.032,800+j%7*64,.05,.065,.001,true)
 for(let j=0;j<4;j++)tone(9+j*.55,[440,554,660,880][j],.55,.09)
-for(let t of [4.35,5.76,8.34,15.13,19.22]){tone(t,1250,.11,.19,.001,true);tone(t+.06,880,.52,.075)}
+for(let t of [4.35,5.76,8.34,12.4,30.22]){tone(t,1250,.11,.19,.001,true);tone(t+.06,880,.52,.075)}
+for(let i=0;i<102;i++)tone(12.8+i*.04,740+36*(i%9),.046,.029,.001,true)
+for(let t of [19.35,21.15,23.5,25.58]){tone(t,740,.3,.07);tone(t+.07,988,.36,.055)}
 const wav=Buffer.alloc(44+samples*2)
 wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16)
 wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(sr,24);wav.writeUInt32LE(sr*2,28)

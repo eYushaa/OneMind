@@ -10,19 +10,19 @@ Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![25 saniyelik filmi izle](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![36 saniyelik filmi izle](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ 25 saniyelik filmi izle**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+[**▶ 36 saniyelik filmi izle**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
 
 </div>
 
 ## Bir fikirden çalışan bir sayaca
 
-Modeli seç ve projeni anlat. Ana ajan aynı sağlayıcıdaki yardımcılara roller dağıtabilir. Yardımcılar kod taslaklarını veya inceleme sonuçlarını iletir. Ana ajan bunları birleştirir ve değişiklikler için izin ister.
+Ana model, aynı sağlayıcıdaki ajanlara görev dağıtır. Agent modunda her ajan kendi dosyasını yazabilir. Birbirlerine soru sorabilir, fonksiyon adlarını paylaşabilir ve işi devredebilirler. Sağ paneldeki **Crew** sekmesinden konuşmalarını izleyebilirsin.
 
-Filmde dört yardımcı HTML, stil, geri sayım ve düğme kodunu paylaşıyor. Örnek, önceden hazırlanmış yanıtlar veren yerel bir sağlayıcıyla gerçek OneMind motorunda çalıştırıldı. Ortaya çıkan sayacı dene → [Still](../../film/index.html)
+Filmde yerel yapay zekâların ürettiği sohbet yeniden oynatılıyor. Dört ajanın paralel kod yazdığı sahne, son koddan kesitlerle canlandırıldı. Sayacı açarken CSS ve JavaScript dosyalarını aynı klasörde tut → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run23.png)
+![OneMind](../../brag-output/composition/assets/run34.png)
 
 ## Windows’ta kurulum
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## İlk oturum
 
 1. Proje klasörünü seç. **Settings → Providers** bölümünde bir sağlayıcı bağla ve model listesini yenile. Sohbette bir model seç.
-2. Aynı sağlayıcının altına yardımcılar ekle ve her birine bir model ata. Ana ajandan projeyi bağımsız görevlere bölmesini iste.
+2. Aynı sağlayıcının altına yardımcılar ekle ve her birine bir model ata. Ana ajandan projeyi bağımsız görevlere bölmesini iste. İhtiyacın kadar ajan ekleyebilirsin. Aynı anda en fazla 16 model çağrısı yapılır. Her tur ek kullanım ücreti doğurabilir. Dosya işlemlerinde çalışma alanının izinleri geçerlidir.
 3. Araştırma yapmak için `/web` kullan. Sorguyu gönderilmeden önce görmek için **Settings → Permissions → Web access → Ask** seçeneğini kullan.
 
 ## Veriler ve izinler

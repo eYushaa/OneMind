@@ -9,6 +9,12 @@ use serde::{Deserialize, Serialize};
     tag = "type"
 )]
 pub enum AgentEventKind {
+    TeamMessage {
+        sender: String,
+        recipient: String,
+        body: String,
+        kind: String,
+    },
     StateChanged {
         status: String,
     },

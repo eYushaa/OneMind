@@ -11,6 +11,7 @@ import { createSignal } from "solid-js";
 export type ShellSurface = "conversation" | "settings" | "onboarding" | "about";
 
 export type InspectionTab =
+    | "team"
     | "files"
     | "changes"
     | "editor"
@@ -26,6 +27,7 @@ export const INSPECTION_TABS: {
     label: string;
     title: string;
 }[] = [
+        { id: "team", label: "Crew", title: "Agent chat" },
         { id: "files", label: "Files", title: "Workspace files" },
         { id: "changes", label: "Changes", title: "File changes and checkpoints" },
         { id: "editor", label: "Editor", title: "File editor" },

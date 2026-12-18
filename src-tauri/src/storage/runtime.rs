@@ -325,6 +325,7 @@ impl Database {
 
     pub fn append_agent_event(&self, run_id: &str, payload: &AgentEventKind) -> Result<AgentEvent> {
         let event_type = match payload {
+            AgentEventKind::TeamMessage { .. } => "team_message",
             AgentEventKind::StateChanged { .. } => "state_changed",
             AgentEventKind::TextDelta { .. } => "text_delta",
             AgentEventKind::ReasoningDelta { .. } => "reasoning_delta",

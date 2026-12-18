@@ -12,7 +12,7 @@
 import type { Component, JSX } from "solid-js";
 import { For, createMemo, createSignal, onCleanup } from "solid-js";
 import {
-    AlertTriangle,
+    AlertTriangle, MessagesSquare,
     Boxes,
     Brain,
     Braces,
@@ -33,6 +33,7 @@ import {
 } from "~/stores/settings";
 
 const TAB_ICONS: Record<InspectionTab, () => JSX.Element> = {
+    team: () => <MessagesSquare size={14} />,
     files: () => <FileText size={13} stroke-width={1.75} />,
     changes: () => <FileDiff size={13} stroke-width={1.75} />,
     editor: () => <Braces size={13} stroke-width={1.75} />,

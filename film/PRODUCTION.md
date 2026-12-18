@@ -2,13 +2,15 @@
 
 [Watch the film](../brag-output/brag.mp4) · [Poster](../brag-output/brag.jpg) · [Storyboard](../brag-output/brag-plan.md) · [Brief](../brag-output/composition-brief.md) · [Share copy](../brag-output/share-copy.txt)
 
-This 25-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Still. It works offline.
+This 36-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Still. Keep style.css, timer.js and controls.js beside it. It works offline.
 
 ## What is on screen
 
-The model menu uses a sample catalog. The video replays a recorded OneMind test run through the production frontend. A local, scripted provider receives four assistant requests. It returns the HTML, CSS, countdown logic and controls in [timer.json](timer.json). The lead assembles the four reports in order and requests a file write. The test approves that write in a fresh temporary workspace.
+The model menu uses a sample catalog. Four separate Qwen2.5 1.5B Instruct sessions generated the chat and draft code locally with node-llama-cpp. Code was corrected and integrated before the replay. The selected messages, including the jokes, are model outputs. The application has no canned chat lines.
 
-The film compresses the timeline and skips the permission pause. The menu illustrates model selection. No hosted model was queried. The camera and cursor are animated over captures of the actual interface and generated timer.
+The film uses a repeatable test provider with [recorded material](timer.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under the active provider. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
+
+The four-way typing scene animates excerpts from the final files. It does not measure generation speed. The Crew tab and timer are captures of the running UI. Camera moves, timing and pointer motion are added in the composition. The model picker illustrates available providers. No hosted model was queried.
 
 ## Render from the included captures
 

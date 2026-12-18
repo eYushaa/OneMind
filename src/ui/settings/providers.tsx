@@ -100,7 +100,7 @@ const ProviderTeam: Component<{ provider: ProviderWithModels }> = (props) => {
     return <section class="om-team">
         <div class="om-team__head"><strong>Agents · {agents().length}</strong>
             <Button size="sm" disabled={!models().length} icon={<Plus size={13} />} onClick={add}>Add agent</Button></div>
-        <span class="type-caption">When this provider leads a run, the lead model assigns roles and reviews each report. Agents use this provider’s active key for additional model calls and can incur charges.</span>
+        <span class="type-caption">The lead model assigns roles. Agents can exchange messages and write assigned files in Agent mode, subject to workspace permissions. Each round uses this provider’s active key and can incur charges. Follow the conversation in Crew.</span>
         <For each={agents()}>{agent => <div class="om-team__row">
             <input class="om-input" aria-label="Agent name" maxlength={60} value={agent.name}
                 onChange={e => { const name = e.currentTarget.value.trim() || agent.name; e.currentTarget.value = name; void change(agent.id, {name}); }} />

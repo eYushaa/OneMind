@@ -1,4 +1,5 @@
-One orchestrator. Four coding agents. A focus timer you can run.
+One orchestrator. Any team size.
 
-See how OneMind splits a small project into four roles in this scripted desktop demo.
+Watch four coding agents build a focus timer, hand off files and tease each other in Crew. This 36-second OneMind demo replays locally generated AI messages.
+
 https://github.com/eYushaa/OneMind

@@ -40,3 +40,5 @@ film/.brag/
 *.pcm
 
 film/final.jpg
+film/grid.local.png
+brag-output/.*.hf-transaction-*/

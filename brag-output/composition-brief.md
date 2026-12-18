@@ -1,5 +1,5 @@
 # Still, made with OneMind
 
-LOOK — White field, black Inter, full-size UI details and a violet focus ring. Use the built SolidJS interface in light mode. Animate camera crops and a pointer over isolated captures at double resolution. Use marks from the provider picker. Keep the activity list readable. Follow the 25-second plan at 1920 × 1080 and 30 fps. The score is original, without narration.
+LOOK — White field, near-black Inter and warm gray message bubbles. Use the built SolidJS interface in light mode, with authentic provider marks. Keep the timer's violet ring as the focal point. Animate four concurrent code excerpts in a two-by-two layout. Zoom from the running workspace to the right panel for the agent messages.
 
-The model picker illustrates available providers. The subsequent desktop engine run uses a scripted local provider returning four code fragments from film/timer.json. The lead assembles those reports. OneMind writes the file in a temporary workspace with test approval. Replay only the task events, omit the approval pause and label the demo. The timer is captured from the resulting HTML. No third-party model inference or performance comparison is implied.
+Render 36 seconds at 1920 × 1080, 30 fps. The original score has short cues for model selection, typing, chat arrivals and the first timer click. No narration. See [production notes](../film/PRODUCTION.md) for model generation and capture details.

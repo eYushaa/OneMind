@@ -4,9 +4,9 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900}
 body{margin:0;background:#fff}canvas{display:block}
 </style></head><body>
-<div id="root" data-no-timeline="true" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="25" data-fps="30">
-<canvas id="screen" width="1920" height="1080" class="clip" data-start="0" data-duration="25" data-track-index="0"></canvas>
-<audio id="score" class="clip" data-track-index="1" data-start="0" data-duration="25" src="assets/score.wav"></audio>
+<div id="root" data-no-timeline="true" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="36" data-fps="30">
+<canvas id="screen" width="1920" height="1080" class="clip" data-start="0" data-duration="36" data-track-index="0"></canvas>
+<audio id="score" class="clip" data-track-index="1" data-start="0" data-duration="36" src="assets/score.wav"></audio>
 </div>
 <script>
 const W=1920,H=1080,c=document.querySelector('canvas').getContext('2d')
@@ -37,7 +37,7 @@ function mark(x,y,size){c.drawImage(logo,x-size/2,y-size/2,size,size)}
 
 // Camera coordinates are in production UI pixels. Captures are at 2x.
 const shots={}
-for(const key of 'home picker selected prompt run4 run5 run6 run7 run10 run14 run19 run23 timer go tick tock'.split(' ')){
+for(const key of 'home picker selected prompt run4 run5 run6 run7 run23 run30 run31 run32 run33 run34 timer go tick tock'.split(' ')){
   const img=new Image(); img.src='assets/'+key+'.png'; shots[key]=img
 }
 const mix=(a,b,t)=>a+(b-a)*t
@@ -62,6 +62,62 @@ function headline(s,x,y,size,u,align='center'){
   const p=ease(u/.68)
   layer(x,y+38*(1-p),1,p,()=>text(s,0,0,size,ink,600,align))
 }
+const excerpts=[["    <main>","        <header>","            <b>✳</b> Still","        </header>","        <section>","            <div id=\"timer\">","                <small>FOCUS</small><output id=\"output\">25:00</output>"],["body {","  background-color: white;","  display: flex;","  justify-content: center;","  align-items: center;","  height: 100vh;","  margin: 0;"],["let left = 1500;","let running = false;","","function update() {","    const minutes = Math.floor(left / 60);","    const seconds = left % 60;","    const progress = (left / 1500) * 100;"],["startButton.addEventListener('click', () => {","    if (!left) left = 1500;","    running = !running;","    end = Date.now() + left * 1000;","    startButton.textContent = running ? 'Pause' : 'Start';","    update();","});"]]
+function editors(t) {
+  const gone=smooth((t-17.48)/.52)
+  layer(960,540,1+.07*gone,1-gone,()=>{
+    c.translate(-960,-540)
+    headline('Coding in parallel.',960,115,88,t-12)
+    const names=['Ada','Milo','Leo','Ivy'],files=['index.html','style.css','timer.js','controls.js']
+    for(let i=0;i<4;i++){
+      const u=t-12.12-i*.105
+      const p=ease(u/.62),typing=clamp((u-.42)/(3.65+i*.19))
+      const lines=excerpts[i], all=lines.join('\n')
+      const index=Math.ceil(all.length*typing)
+      const palette=['#725f9d','#42756a','#466887','#986854'],color=palette[i]
+      layer(525+870*(i%2),391+397*Math.floor(i/2)+75*(1-p),.94+.06*p,p,()=>{
+        box(-414,-180,828,364,27,'#ffffff',42)
+        box(-414,-180,828,364,27,'#15121f05')
+        dot(-358,-130,23,color)
+        text(names[i][0],-358,-130,23,'white')
+        text(names[i],-318,-130,30,ink,600,'left')
+        text(files[i],367,-130,26,'#76737e',450,'right')
+        box(-376,-87,752,1,0,'#e5e3e9')
+        const rows=all.slice(0,index).split('\n')
+        rows.forEach((line,n)=>{
+          if(n>6)return
+          c.font='23px Consolas, monospace';c.letterSpacing='0px';c.textAlign='left';c.textBaseline='middle'
+          c.fillStyle='#aaa9b3';c.fillText(String(n+1),-369,-51+n*31)
+          c.fillStyle=line.trim().match(/^(<|let|function|const|body|running)/)?color:ink
+          const str=line.replace(/^        /,'').replaceAll('    ','  ')
+          c.fillText(str,-313,-51+n*31,674)
+          if(n===rows.length-1 && typing<1)box(-310+Math.min(674,c.measureText(str).width),-64+n*31,3,25,1,color)
+        })
+      })
+    }
+  })
+}
+function talk(t){
+  const appear=ease((t-17.8)/.65),out=smooth((t-27.62)/.5),z=smooth((t-18.78)/.92)
+  layer(960,540+110*(1-appear),1,appear*(1-out),()=>{
+    c.translate(-960,-540)
+    layer(0,0,1,z,()=>{
+      headline('They talk.',144,419,110,t-19.14,'left')
+      headline('And talk back.',144,544,110,t-21.6,'left')
+      layer(151,683,1,smooth((t-23)/.72),()=>text('A local AI conversation, replayed.',0,0,38,'#72717b',400,'left'))
+    })
+    const w=mix(1248,669,z),h=mix(926,984,z),mid=mix(960,1400,z)
+    const which=t<19.35?30:t<21.15?31:t<23.5?32:t<25.58?33:34
+    windowShot(mid-w/2,540-h/2,w,h,mix(1.04,1.59,z),mix(600,994,z),mix(445,522,z),()=>{
+      c.drawImage(shots['run'+which],0,0,1200,890)
+      if(z>.98 && which>=32){
+        const fade=c.createLinearGradient(0,212,0,266)
+        fade.addColorStop(0,'#f2f1ed');fade.addColorStop(1,'#f2f1ed00')
+        c.fillStyle=fade;c.fillRect(790,212,410,54)
+      }
+    })
+  })
+}
 function frame(t){
   if(t<.032)t=1.4
   c.fillStyle='white';c.fillRect(0,0,W,H)
@@ -71,7 +127,7 @@ function frame(t){
     layer(960,535-out*120,1+.05*out,1-out,()=>{
       layer(-340,0,.6+.4*p,p,()=>mark(0,0,182),-.2*(1-p))
       headline('OneMind',124,0,147,t-.08)
-      layer(0,190,1,smooth((t-.45)/.42),()=>text('One orchestrator. Four coding agents.',0,0,55,'#676771',400))
+      layer(0,190,1,smooth((t-.45)/.42),()=>text('One orchestrator. Any team size.',0,0,55,'#676771',400))
     })
   }
   if(t>=2.18&&t<8.8){
@@ -107,14 +163,12 @@ function frame(t){
       }
     })
   }
-  if(t>=8.6&&t<17.4){
-    const a=ease((t-8.6)/.7),exit=smooth((t-16.9)/.5)
-    const complete=smooth((t-13.75)/.64)
+  if(t>=8.6&&t<12.31){
+    const a=ease((t-8.6)/.7),exit=smooth((t-11.81)/.5)
     layer(960,540+100*(1-a)-100*exit,1,a*(1-exit),()=>{
       c.translate(-960,-540)
-      layer(0,0,1,1-complete,()=>headline('OneMind assigns the roles.',960,179,90,t-8.63))
-      layer(0,0,1,complete,()=>headline('Four parts. One file.',960,179,90,t-13.85))
-      const s=t<9.53?4:t<10.08?5:t<10.63?6:t<12.92?7:t<13.51?10:t<14.36?14:t<15.13?19:23
+      headline('OneMind assigns the roles.',960,179,90,t-8.63)
+      const s=t<9.53?4:t<10.08?5:t<10.63?6:7
       const zoom=1.93+.058*smooth((t-9)/4)
       windowShot(153,328,1614,552,zoom,731,339,()=>{
         shot('run'+s)
@@ -124,10 +178,14 @@ function frame(t){
           box(362,265+39*i,738,36,7,'rgba(103,79,221,'+pulse*.11+')')
         }
       })
-      text('Scripted demo in OneMind',960,994,29,'#78787e',400)
+      text('OneMind  /  Local demo',960,994,29,'#78787e',400)
     })
   }
-  if(t>=17.1&&t<22.54){
+  if(t>=12&&t<18)editors(t)
+  if(t>=17.8&&t<28.12)talk(t)
+  if(t<28)return
+  t-=11
+  if(t>=17&&t<22.54){
     const a=ease((t-17.1)/.78),b=smooth((t-22)/.54),p=smooth((t-18.2)/1.02)
     layer(960,540+98*(1-a),.91+.09*a,a*(1-b),()=>{
       c.translate(-960,-540)

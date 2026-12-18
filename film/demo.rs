@@ -66,7 +66,7 @@ fn film_four_agents() {
         })
         .unwrap();
     let server = std::thread::spawn(move || {
-        for turn in 0..7 {
+        for turn in 0..10 {
             let (mut socket, _) = listener.accept().unwrap();
             socket
                 .set_read_timeout(Some(Duration::from_secs(5)))
@@ -89,45 +89,44 @@ fn film_four_agents() {
 
             let payload: Value = serde_json::from_str(&body).unwrap();
             let last = payload["messages"].as_array().unwrap().last().unwrap();
-            let jobs = json!([
+            let demo: Value = serde_json::from_str(include_str!("timer.json")).unwrap();
+            let mut jobs = json!([
               {"agent":1,"role":"HTML","task":"Build the timer layout"},
               {"agent":2,"role":"CSS","task":"Style the progress ring"},
               {"agent":3,"role":"JavaScript","task":"Write the countdown logic"},
               {"agent":4,"role":"Controls","task":"Wire up start, pause and reset"}
             ]);
+            for k in 0..4 {
+                jobs[k]["file"] = demo["files"][k].clone();
+            }
             let delta = match turn {
                 0 => json!({"content":format!("<onemind-team>{jobs}</onemind-team>")}),
-                1..=4 => {
-                    let parts: Vec<String> =
-                        serde_json::from_str(include_str!("timer.json")).unwrap();
+                1..=8 => {
+                    let msg = &payload["messages"][1]["content"];
                     let k = jobs
                         .as_array()
                         .unwrap()
                         .iter()
-                        .position(|j| j["task"] == last["content"])
+                        .position(|j| j["task"] == *msg)
                         .unwrap();
-                    json!({"content":parts[k]})
-                }
-                5 => {
-                    let mut reports: Vec<Value> = serde_json::from_str(
-                        last["content"]
+                    let peer = k ^ 1;
+                    let mut action = json!({"report":demo["files"][k]});
+                    if turn <= 4 {
+                        action["content"] = demo["code"][k].clone();
+                    } else {
+                        assert!(last["content"]
                             .as_str()
                             .unwrap()
-                            .split_once('\n')
-                            .unwrap()
-                            .1,
-                    )
-                    .unwrap();
-                    assert_eq!(reports.len(), 4);
-                    reports.sort_by_key(|v| v["agent"].as_u64());
-                    let html = reports
-                        .iter()
-                        .map(|r| r["report"].as_str().unwrap())
-                        .collect::<Vec<_>>()
-                        .join("\n");
-                    json!({"tool_calls":[{"index":0,"id":"timer","type":"function","function":{"name":"write_file","arguments":json!({"path":"index.html","content":html}).to_string()}}]})
+                            .contains(demo["messages"][peer].as_str().unwrap()));
+                    }
+                    if (turn <= 4 && (k == 0 || k == 3)) || (turn > 4 && (k == 1 || k == 2)) {
+                        action["to"] = json!(peer + 1);
+                        action["message"] = demo["messages"][k].clone();
+                    }
+                    json!({"content":format!("<onemind-work>{action}</onemind-work>")})
                 }
                 _ => {
+                    assert!(body.contains("discussion"));
                     json!({"content":"Still is ready. Open index.html to start a 25-minute focus session."})
                 }
             };
@@ -162,15 +161,16 @@ fn film_four_agents() {
         .unwrap();
     let start = Instant::now();
 
-    let mut approved = false;
+    let mut approved = std::collections::HashSet::new();
     while matches!(
         db.get_run(&id).unwrap().status.as_str(),
         "running" | "waiting"
     ) {
         for event in db.list_agent_events(&id).unwrap() {
             if let AgentEventKind::ApprovalRequested { approval } = event.payload {
-                if !approved {
-                    assert_eq!(approval.arguments["path"], "index.html");
+                if approved.insert(approval.id.clone()) {
+                    assert!(["index.html", "style.css", "timer.js", "controls.js"]
+                        .contains(&approval.arguments["path"].as_str().unwrap()));
                     engine
                         .resolve_approval(
                             &approval.id,
@@ -181,7 +181,6 @@ fn film_four_agents() {
                             },
                         )
                         .unwrap();
-                    approved = true;
                 }
             }
         }
@@ -191,9 +190,31 @@ fn film_four_agents() {
     let events = db.list_agent_events(&id).unwrap();
     assert_eq!(db.get_run(&id).unwrap().status, "completed");
     server.join().unwrap();
-    let html = std::fs::read_to_string(folder.join("index.html")).unwrap();
-    assert!(html.contains("toggle.onclick"));
-    assert_eq!(events.iter().filter(|e| matches!(&e.payload, AgentEventKind::ToolCallCompleted{ok:true,output,..} if output.get("report").is_some())).count(),4);
+    assert_eq!(
+        events
+            .iter()
+            .filter(|e| matches!(&e.payload,AgentEventKind::TeamMessage{kind,..} if kind=="chat"))
+            .count(),
+        4
+    );
+    let demo: Value = serde_json::from_str(include_str!("timer.json")).unwrap();
+    for (k, name) in demo["files"].as_array().unwrap().iter().enumerate() {
+        let file = name.as_str().unwrap();
+        let body = std::fs::read_to_string(folder.join(file)).unwrap();
+        assert_eq!(
+            body.replace("\r\n", "\n"),
+            demo["code"][k].as_str().unwrap().replace("\r\n", "\n")
+        );
+        if std::env::var("ONEMIND_CAPTURE").as_deref() == Ok("1") {
+            std::fs::write(
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../film")
+                    .join(file),
+                body,
+            )
+            .unwrap();
+        }
+    }
     if std::env::var("ONEMIND_CAPTURE").as_deref() == Ok("1") {
         let out = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../film");
         std::fs::write(
@@ -201,6 +222,5 @@ fn film_four_agents() {
             serde_json::to_vec(&events).unwrap(),
         )
         .unwrap();
-        std::fs::write(out.join("index.html"), html).unwrap();
     }
 }

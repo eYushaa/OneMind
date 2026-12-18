@@ -1112,3 +1112,22 @@
 .om-file-editor textarea { flex:1; min-width:0; resize:none; color:inherit; }
 .om-file-editor pre { text-align:right; overflow:hidden; color:var(--text-tertiary); background:var(--surface-inset); }
 .om-command-output { white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; font-family:"JetBrains Mono Variable", monospace; }
+
+.om-crew { display:flex; flex-direction:column; height:100%; gap:12px; min-height:0; }
+.om-crew-empty { margin:auto; text-align:center; max-width:250px; color:var(--text-secondary); line-height:1.6; }
+.om-crew-empty strong { display:block; margin-top:12px; }
+.om-crew-roster { display:flex; overflow:auto; gap:8px; padding-block:6px 12px; border-bottom:1px solid var(--border-subtle); flex:none; }
+.om-crew-roster span { flex:none; width:56px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; text-align:center; font-size:11px; }
+.om-crew b { display:grid; place-content:center; flex:none; width:29px; height:29px; border-radius:50%; color:var(--text-secondary); background:color-mix(in srgb, hsl(var(--h) 15% 53%) 17%, var(--surface)); border:1px solid var(--border-subtle); font-weight:500; }
+.om-crew-roster b { width:38px; height:38px; font-size:16px; margin:4px auto 8px;  }
+.om-crew-log { overflow:auto; flex:1; padding:0 4px; scrollbar-width:thin; }
+.om-crew-msg { display:flex; gap:9px; margin:18px 0; align-items:flex-start; max-width:95%; overflow-wrap:anywhere; }
+.om-crew-msg header { display:flex; flex-wrap:wrap; gap:4px; font-size:11px; color:var(--text-tertiary); align-items:baseline; padding:0 4px 5px; }
+.om-crew-msg header strong { color:var(--text-primary); font-size:12px; }
+.om-crew-msg time { margin-left:auto; font-size:10px; }
+.om-crew-msg p { margin:0; font-size:13px; line-height:1.5; padding:10px 14px; border-radius:4px 17px 17px 17px; white-space:pre-wrap; background:var(--surface-raised); border:1px solid var(--border-subtle); }
+.om-crew-msg[data-lead="true"] { flex-direction:row-reverse; margin-left:auto; }
+.om-crew-msg[data-lead="true"] p { border-radius:17px 4px 17px 17px; background:color-mix(in srgb,#9c90bb 14%,var(--surface-raised)); color:var(--text-primary); }
+.om-crew-file,.om-crew small { display:flex; justify-content:center; align-items:center; gap:6px; color:var(--text-tertiary); font-size:11px; overflow-wrap:anywhere; }
+.om-crew-file { margin:9px 0; }
+.om-crew-file svg { color:var(--text-secondary); flex:none; }

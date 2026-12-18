@@ -10,19 +10,19 @@ Eine Desktop-App zum Programmieren mit einem Team aus KI-Agenten.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![25 Sekunden ansehen](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![36 Sekunden ansehen](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ 25 Sekunden ansehen**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+[**▶ 36 Sekunden ansehen**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
 
 </div>
 
 ## Von der Idee zum funktionierenden Timer
 
-Wähle ein Modell und beschreibe dein Projekt. Der leitende Agent kann Assistenten desselben Anbieters Rollen zuweisen. Sie liefern Entwürfe oder prüfen Code. Der leitende Agent führt die Ergebnisse zusammen und bittet um Freigabe für Änderungen.
+Das leitende Modell verteilt Aufgaben an Assistenten desselben Anbieters. Im Agent-Modus kann jeder eine eigene Datei schreiben. Fragen, Absprachen und Übergaben erscheinen rechts unter **Crew**.
 
-Im Film übernehmen vier Assistenten HTML, Gestaltung, Zeitmessung und Bedienelemente. Die Demo läuft mit der OneMind-Engine und einem lokalen Anbieter mit vorgegebenen Antworten. Probiere den Timer aus → [Still](../../film/index.html)
+Die Demo zeigt vier Agenten beim Bau eines Timers. Sie spielt lokal erzeugte KI-Nachrichten ab und animiert Auszüge aus dem fertigen Code. Lass die CSS- und JavaScript-Dateien im selben Ordner → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run23.png)
+![OneMind](../../brag-output/composition/assets/run34.png)
 
 ## Installation unter Windows
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## Erste Schritte
 
 1. Öffne einen Projektordner. Verbinde unter **Settings → Providers** einen Anbieter, aktualisiere die Modellliste und wähle im Chat ein Modell.
-2. Füge diesem Anbieter Assistenten hinzu und wähle für jeden ein Modell. Bitte den leitenden Agenten, das Projekt in unabhängige Aufgaben aufzuteilen.
+2. Füge diesem Anbieter Assistenten hinzu und wähle für jeden ein Modell. Bitte den leitenden Agenten, das Projekt in unabhängige Aufgaben aufzuteilen. Du kannst weitere Agenten hinzufügen. Bis zu 16 Modellaufrufe laufen parallel. Jede Runde kann Kosten verursachen. Für Dateien gelten die Berechtigungen des Arbeitsbereichs.
 3. Mit `/web` startest du eine Recherche. Unter **Settings → Permissions → Web access → Ask** kannst du die Anfrage vor dem Versand prüfen.
 
 ## Daten und Berechtigungen

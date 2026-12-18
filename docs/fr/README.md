@@ -10,19 +10,19 @@ Un espace de travail sur votre ordinateur pour coder avec une équipe d’agents
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![Voir la démo de 25 secondes](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
+[![Voir la démo de 36 secondes](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
 
-[**▶ Voir la démo de 25 secondes**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
+[**▶ Voir la démo de 36 secondes**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
 
 </div>
 
 ## D’une idée à un minuteur fonctionnel
 
-Choisissez un modèle et décrivez le projet. L’agent principal peut répartir les rôles entre les assistants du même fournisseur. Ils proposent du code ou le relisent. L’agent principal rassemble leurs contributions et demande votre accord pour les modifications.
+Le modèle principal répartit les rôles entre les assistants du même fournisseur. En mode Agent, chacun peut écrire son propre fichier. Suivez leurs questions et leurs échanges dans **Crew**, à droite.
 
-Dans le film, quatre assistants se partagent la structure HTML, le style, le décompte et les commandes. La démo utilise le moteur OneMind et un fournisseur local aux réponses prédéfinies. Essayez le minuteur obtenu → [Still](../../film/index.html)
+La démo rejoue les échanges générés par une IA locale et montre quatre agents réalisant un minuteur. La saisie animée reprend des extraits du code final. Conservez les fichiers CSS et JavaScript dans le même dossier → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run23.png)
+![OneMind](../../brag-output/composition/assets/run34.png)
 
 ## Installation sous Windows
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## Première session
 
 1. Ouvrez le dossier du projet. Dans **Settings → Providers**, connectez un fournisseur, actualisez la liste des modèles et choisissez un modèle dans le chat.
-2. Ajoutez des assistants chez ce fournisseur et choisissez un modèle pour chacun. Demandez à l’agent principal de répartir les tâches indépendantes.
+2. Ajoutez des assistants chez ce fournisseur et choisissez un modèle pour chacun. Demandez à l’agent principal de répartir les tâches indépendantes. Ajoutez autant d’agents que nécessaire. Jusqu’à 16 appels peuvent s’exécuter en parallèle. Chaque tour peut être facturé. Les autorisations du projet s’appliquent aux fichiers.
 3. Utilisez `/web` pour vos recherches. Avec **Settings → Permissions → Web access → Ask**, vous pouvez vérifier chaque requête avant son envoi.
 
 ## Données et autorisations

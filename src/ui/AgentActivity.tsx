@@ -5,6 +5,7 @@ import {
     Globe, ListChecks, ShieldCheck, ArrowUpRight, Pause, Play, Search, Square, TerminalSquare, Wrench, X,
 } from "lucide-solid";
 
+import { updateInspectionTab } from "~/stores/ui";
 import { diffStats, type ActivityItem } from "~/lib/activity";
 import { approvalArguments } from "~/lib/activity";
 import { Button, Chip, IconButton } from "~/ui/primitives";
@@ -27,6 +28,9 @@ export const AgentActivity: Component = () => {
             <section class="om-activity" aria-label="OneMind activity">
                 <header class="om-activity__header">
                     <span class="om-activity__identity">OneMind activity</span>
+                    <Show when={conversationsState().events.some(e=>e.payload.type==="teamMessage")}>
+                        <button class="om-btn om-btn--ghost" onClick={()=>updateInspectionTab("team")}>Agent chat ↗</button>
+                    </Show>
                     <Show when={conversationsState().activeRun}>
                         {(run) => <Chip tone={runIsActive() ? "accent" : run().status === "failed" ? "error" : "default"}>{run().state}</Chip>}
                     </Show>
