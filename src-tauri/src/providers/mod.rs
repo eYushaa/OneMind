@@ -17,6 +17,14 @@ pub mod registry;
 
 pub use registry::PROVIDER_KINDS;
 
+const PROVIDER_CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
+const PROVIDER_REQUEST_TIMEOUT: Duration = Duration::from_secs(180);
+/// Maximum time to wait for response headers (the first byte of a streaming reply).
+const PROVIDER_RESPONSE_TIMEOUT: Duration = Duration::from_secs(60);
+/// Maximum silent gap while reading a streaming response before it is treated as stalled.
+const PROVIDER_STREAM_IDLE_TIMEOUT: Duration = Duration::from_secs(60);
+const PROVIDER_MAX_ATTEMPTS: u32 = 3;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum ProviderKind {
@@ -260,17 +268,36 @@ pub trait ModelProvider: Send + Sync {
 pub struct HttpProvider {
     kind: ProviderKind,
     client: reqwest::Client,
+    response_timeout: Duration,
+    stream_idle_timeout: Duration,
 }
 
 impl HttpProvider {
     pub fn new(kind: ProviderKind) -> Result<Self> {
+        Self::with_timeouts(
+            kind,
+            PROVIDER_RESPONSE_TIMEOUT,
+            PROVIDER_STREAM_IDLE_TIMEOUT,
+        )
+    }
+
+    fn with_timeouts(
+        kind: ProviderKind,
+        response_timeout: Duration,
+        stream_idle_timeout: Duration,
+    ) -> Result<Self> {
         let client = reqwest::Client::builder()
-            .connect_timeout(Duration::from_secs(15))
-            .timeout(Duration::from_secs(180))
+            .connect_timeout(PROVIDER_CONNECT_TIMEOUT)
+            .timeout(PROVIDER_REQUEST_TIMEOUT)
             .user_agent("OneMind/0.1")
             .build()
             .map_err(|error| AppError::Unavailable(error.to_string()))?;
-        Ok(Self { kind, client })
+        Ok(Self {
+            kind,
+            client,
+            response_timeout,
+            stream_idle_timeout,
+        })
     }
 
     fn base_url(connection: &ProviderConnection) -> Result<String> {
@@ -307,12 +334,32 @@ impl HttpProvider {
         request
     }
 
+    fn response_timeout_error(&self, connection: &ProviderConnection, model: Option<&str>) -> AppError {
+        let model = model.map(|model| format!(" (model {model})")).unwrap_or_default();
+        AppError::Timeout(format!(
+            "provider '{}' did not return a response within {}{}; it may be overloaded or unavailable",
+            connection.config.display_name,
+            describe_duration(self.response_timeout),
+            model
+        ))
+    }
+
+    fn stream_stalled_error(&self, connection: &ProviderConnection, model: &str) -> AppError {
+        AppError::Timeout(format!(
+            "provider '{}' stopped streaming for {} before finishing model {}; the partial reply was kept",
+            connection.config.display_name,
+            describe_duration(self.stream_idle_timeout),
+            model
+        ))
+    }
+
     async fn send_with_retry(
         &self,
         connection: &ProviderConnection,
         method: reqwest::Method,
         url: &str,
         body: Option<Value>,
+        model: Option<&str>,
         cancellation: &CancellationToken,
     ) -> Result<reqwest::Response> {
         let mut attempt = 0_u32;
@@ -329,11 +376,19 @@ impl HttpProvider {
                 () = cancellation.cancelled() => {
                     return Err(AppError::Cancelled("provider request cancelled".into()));
                 }
-                result = builder.send() => result
+                result = tokio::time::timeout(self.response_timeout, builder.send()) => result,
             };
             let response = match result {
-                Ok(response) => response,
-                Err(error) if attempt < 3 && (error.is_timeout() || error.is_connect() || error.is_request()) => {
+                Ok(Ok(response)) => response,
+                // A timeout means the provider is silent. Retrying multiplies the wait
+                // while the user is left looking at "Thinking", so surface it immediately.
+                Ok(Err(error)) if error.is_timeout() => {
+                    return Err(self.response_timeout_error(connection, model));
+                }
+                Ok(Err(error))
+                    if attempt + 1 < PROVIDER_MAX_ATTEMPTS
+                        && (error.is_connect() || error.is_request()) =>
+                {
                     attempt += 1;
                     let delay = 1_u64 << attempt.min(3);
                     tokio::select! {
@@ -344,8 +399,8 @@ impl HttpProvider {
                     }
                     continue;
                 }
-                Err(error) if error.is_timeout() => return Err(AppError::Timeout(error.to_string())),
-                Err(error) => return Err(AppError::Unavailable(error.to_string())),
+                Ok(Err(error)) => return Err(AppError::Unavailable(error.to_string())),
+                Err(_) => return Err(self.response_timeout_error(connection, model)),
             };
             let status = response.status();
             if status.is_success() {
@@ -357,17 +412,21 @@ impl HttpProvider {
                 .and_then(|value| value.to_str().ok())
                 .and_then(|value| value.parse::<u64>().ok())
                 .unwrap_or(1_u64 << attempt.min(3));
-            let response_body = response.text().await.unwrap_or_default();
+            let response_body = match tokio::time::timeout(self.response_timeout, response.text()).await {
+                Ok(Ok(body)) => body,
+                Ok(Err(error)) => error.to_string(),
+                Err(_) => "timed out while reading the provider error response".into(),
+            };
             let message = provider_error_message(&response_body);
             if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
-                if attempt >= 3 {
+                if attempt + 1 >= PROVIDER_MAX_ATTEMPTS {
                     return Err(AppError::RateLimited(message));
                 }
             } else if status == reqwest::StatusCode::UNAUTHORIZED
                 || status == reqwest::StatusCode::FORBIDDEN
             {
                 return Err(AppError::Authentication(message));
-            } else if status.is_server_error() && attempt < 3 {
+            } else if status.is_server_error() && attempt + 1 < PROVIDER_MAX_ATTEMPTS {
                 // Retry below.
             } else {
                 return Err(AppError::Unavailable(format!("HTTP {status}: {message}")));
@@ -533,6 +592,7 @@ impl HttpProvider {
                 reqwest::Method::GET,
                 &Self::endpoint(connection, path)?,
                 None,
+                None,
                 &CancellationToken::new(),
             )
             .await?;
@@ -595,29 +655,52 @@ impl ModelProvider for HttpProvider {
     ) -> Result<TokenUsage> {
         let body = self.completion_body(&request)?;
         let url = self.completion_url(connection, &request.model)?;
+        let model = request.model.clone();
         let response = self
             .send_with_retry(
                 connection,
                 reqwest::Method::POST,
                 &url,
                 Some(body),
+                Some(&model),
                 &cancellation,
             )
             .await?;
         let mut stream = response.bytes_stream();
         let mut buffer = Vec::new();
         let mut parser = StreamParser::new(self.kind.wire_format());
-        while let Some(chunk) = tokio::select! {
-            () = cancellation.cancelled() => {
-                return Err(AppError::Cancelled("model stream cancelled".into()));
-            }
-            chunk = stream.next() => chunk
-        } {
-            let bytes = chunk.map_err(|error| AppError::Unavailable(error.to_string()))?;
+        let mut produced = false;
+        loop {
+            let next = tokio::select! {
+                () = cancellation.cancelled() => {
+                    return Err(AppError::Cancelled("model stream cancelled".into()));
+                }
+                next = tokio::time::timeout(self.stream_idle_timeout, stream.next()) => next,
+            };
+            let chunk = match next {
+                Ok(Some(chunk)) => chunk,
+                Ok(None) => break,
+                Err(_) => return Err(self.stream_stalled_error(connection, &model)),
+            };
+            let bytes = match chunk {
+                Ok(bytes) => bytes,
+                Err(error) if error.is_timeout() => {
+                    return Err(self.stream_stalled_error(connection, &model));
+                }
+                Err(error) => {
+                    return Err(AppError::Unavailable(format!(
+                        "provider '{}' stream failed: {error}",
+                        connection.config.display_name
+                    )));
+                }
+            };
             buffer.extend_from_slice(&bytes);
             let frames = take_frames(&mut buffer, self.kind.wire_format() == WireFormat::Ollama);
             for frame in frames {
                 for event in parser.push(&frame)? {
+                    if provider_event_has_content(&event) {
+                        produced = true;
+                    }
                     let _ = events.send(event);
                 }
             }
@@ -626,12 +709,24 @@ impl ModelProvider for HttpProvider {
             buffer.push(b'\n');
             for frame in take_frames(&mut buffer, self.kind.wire_format() == WireFormat::Ollama) {
                 for event in parser.push(&frame)? {
+                    if provider_event_has_content(&event) {
+                        produced = true;
+                    }
                     let _ = events.send(event);
                 }
             }
         }
         for event in parser.finish()? {
+            if provider_event_has_content(&event) {
+                produced = true;
+            }
             let _ = events.send(event);
+        }
+        if !produced {
+            return Err(AppError::Unavailable(format!(
+                "provider '{}' returned an empty response for model {model}",
+                connection.config.display_name
+            )));
         }
         let _ = events.send(ProviderEvent::Done);
         Ok(parser.usage)
@@ -640,6 +735,27 @@ impl ModelProvider for HttpProvider {
 
 pub fn provider_for(kind: ProviderKind) -> Result<Arc<dyn ModelProvider>> {
     Ok(Arc::new(HttpProvider::new(kind)?))
+}
+
+fn describe_duration(duration: Duration) -> String {
+    let seconds = duration.as_secs_f64();
+    if seconds >= 60.0 && (seconds % 60.0).abs() < f64::EPSILON {
+        format!("{}m", (seconds / 60.0) as u64)
+    } else if seconds >= 1.0 {
+        format!("{}s", seconds.round() as u64)
+    } else {
+        format!("{}ms", duration.as_millis())
+    }
+}
+
+fn provider_event_has_content(event: &ProviderEvent) -> bool {
+    match event {
+        ProviderEvent::TextDelta { text } | ProviderEvent::ReasoningDelta { text } => {
+            !text.is_empty()
+        }
+        ProviderEvent::ToolCall { .. } => true,
+        ProviderEvent::Usage { .. } | ProviderEvent::Done => false,
+    }
 }
 
 fn provider_error_message(body: &str) -> String {
@@ -1187,5 +1303,310 @@ mod tests {
         assert_eq!(gemini[1]["parts"][0]["functionResponse"]["name"], "read_file");
         let anthropic = anthropic_messages(&request);
         assert_eq!(anthropic[1]["content"][0]["tool_use_id"], "call-1");
+    }
+
+    fn test_connection(base_url: String) -> ProviderConnection {
+        ProviderConnection {
+            config: ProviderConfig {
+                id: "provider".into(),
+                kind: "nvidia".into(),
+                display_name: "Mock Provider".into(),
+                base_url: Some(base_url),
+                enabled: true,
+                is_default: false,
+                status: "configured".into(),
+                credential_profile_id: None,
+                has_credential: true,
+            },
+            api_key: Some("test-key".into()),
+        }
+    }
+
+    fn test_request() -> CompletionRequest {
+        CompletionRequest {
+            model: "vendor/model".into(),
+            messages: vec![ChatMessage::user("Merhaba!")],
+            system: None,
+            tools: Vec::new(),
+            max_output_tokens: 256,
+            temperature: None,
+        }
+    }
+
+    async fn read_request_head(stream: &mut tokio::net::TcpStream) -> String {
+        use tokio::io::AsyncReadExt;
+        let mut buffer = Vec::new();
+        let mut chunk = [0_u8; 4096];
+        loop {
+            let read = match stream.read(&mut chunk).await {
+                Ok(0) | Err(_) => break,
+                Ok(read) => read,
+            };
+            buffer.extend_from_slice(&chunk[..read]);
+            if let Some(index) = buffer.windows(4).position(|window| window == b"\r\n\r\n") {
+                let head = String::from_utf8_lossy(&buffer[..index]).to_string();
+                let length = head
+                    .lines()
+                    .find_map(|line| {
+                        let (name, value) = line.split_once(':')?;
+                        name.eq_ignore_ascii_case("content-length")
+                            .then(|| value.trim().parse::<usize>().ok())?
+                    })
+                    .unwrap_or(0);
+                let expected = index + 4 + length;
+                while buffer.len() < expected {
+                    match stream.read(&mut chunk).await {
+                        Ok(0) | Err(_) => break,
+                        Ok(read) => buffer.extend_from_slice(&chunk[..read]),
+                    }
+                }
+                return head;
+            }
+        }
+        String::new()
+    }
+
+    #[test]
+    fn durations_are_described_in_readable_units() {
+        assert_eq!(describe_duration(Duration::from_millis(150)), "150ms");
+        assert_eq!(describe_duration(Duration::from_secs(60)), "1m");
+        assert_eq!(describe_duration(Duration::from_secs(90)), "90s");
+    }
+
+    #[tokio::test]
+    async fn silent_provider_times_out_without_retrying() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let requests = Arc::new(AtomicUsize::new(0));
+        let counted = Arc::clone(&requests);
+        let server = tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                let _ = read_request_head(&mut stream).await;
+                counted.fetch_add(1, Ordering::SeqCst);
+                // Hold the socket open without sending headers, like a stalled gateway.
+                tokio::time::sleep(Duration::from_secs(5)).await;
+            }
+        });
+        let provider = HttpProvider::with_timeouts(
+            ProviderKind::Nvidia,
+            Duration::from_millis(150),
+            Duration::from_millis(150),
+        )
+        .unwrap();
+        let (sender, _receiver) = mpsc::unbounded_channel();
+        let started = std::time::Instant::now();
+        let error = provider
+            .stream_completion(
+                &test_connection(format!("http://{address}")),
+                test_request(),
+                sender,
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert!(matches!(error, AppError::Timeout(_)), "unexpected error: {error:?}");
+        assert!(error.to_string().contains("did not return a response"), "{error}");
+        assert!(error.to_string().contains("Mock Provider"), "{error}");
+        assert!(started.elapsed() < Duration::from_secs(2));
+        tokio::time::sleep(Duration::from_millis(50)).await;
+        assert_eq!(requests.load(Ordering::SeqCst), 1, "a silent provider must not be retried");
+        server.abort();
+    }
+
+    #[tokio::test]
+    async fn rate_limit_retries_are_capped_and_reported() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use tokio::io::AsyncWriteExt;
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let requests = Arc::new(AtomicUsize::new(0));
+        let counted = Arc::clone(&requests);
+        let server = tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                let _ = read_request_head(&mut stream).await;
+                counted.fetch_add(1, Ordering::SeqCst);
+                let body = r#"{"error":{"message":"too many requests"}}"#;
+                let response = format!(
+                    "HTTP/1.1 429 Too Many Requests\r\nContent-Type: application/json\r\nContent-Length: {}\r\nRetry-After: 0\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                );
+                let _ = stream.write_all(response.as_bytes()).await;
+                let _ = stream.shutdown().await;
+            }
+        });
+        let provider = HttpProvider::with_timeouts(
+            ProviderKind::Nvidia,
+            Duration::from_millis(500),
+            Duration::from_millis(500),
+        )
+        .unwrap();
+        let (sender, _receiver) = mpsc::unbounded_channel();
+        let error = provider
+            .stream_completion(
+                &test_connection(format!("http://{address}")),
+                test_request(),
+                sender,
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert!(matches!(error, AppError::RateLimited(_)), "unexpected error: {error:?}");
+        assert!(error.to_string().contains("too many requests"), "{error}");
+        assert_eq!(requests.load(Ordering::SeqCst), PROVIDER_MAX_ATTEMPTS as usize);
+        server.abort();
+    }
+
+    #[tokio::test]
+    async fn server_errors_fail_after_bounded_attempts() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use tokio::io::AsyncWriteExt;
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let requests = Arc::new(AtomicUsize::new(0));
+        let counted = Arc::clone(&requests);
+        let server = tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                let _ = read_request_head(&mut stream).await;
+                counted.fetch_add(1, Ordering::SeqCst);
+                let body = r#"{"error":{"message":"upstream exploded"}}"#;
+                let response = format!(
+                    "HTTP/1.1 502 Bad Gateway\r\nContent-Type: application/json\r\nContent-Length: {}\r\nRetry-After: 0\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                );
+                let _ = stream.write_all(response.as_bytes()).await;
+                let _ = stream.shutdown().await;
+            }
+        });
+        let provider = HttpProvider::with_timeouts(
+            ProviderKind::Nvidia,
+            Duration::from_millis(500),
+            Duration::from_millis(500),
+        )
+        .unwrap();
+        let (sender, _receiver) = mpsc::unbounded_channel();
+        let error = provider
+            .stream_completion(
+                &test_connection(format!("http://{address}")),
+                test_request(),
+                sender,
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert!(matches!(error, AppError::Unavailable(_)), "unexpected error: {error:?}");
+        assert!(error.to_string().contains("upstream exploded"), "{error}");
+        assert_eq!(requests.load(Ordering::SeqCst), PROVIDER_MAX_ATTEMPTS as usize);
+        server.abort();
+    }
+
+    #[tokio::test]
+    async fn streamed_reply_is_parsed_end_to_end() {
+        use tokio::io::AsyncWriteExt;
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            if let Ok((mut stream, _)) = listener.accept().await {
+                let _ = read_request_head(&mut stream).await;
+                let body = concat!(
+                    "data: {\"choices\":[{\"delta\":{\"content\":\"Merhaba\"}}]}\n\n",
+                    "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":5,\"completion_tokens\":2}}\n\n",
+                    "data: [DONE]\n\n"
+                );
+                let response = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                );
+                let _ = stream.write_all(response.as_bytes()).await;
+                let _ = stream.shutdown().await;
+            }
+        });
+        let provider = HttpProvider::with_timeouts(
+            ProviderKind::Nvidia,
+            Duration::from_millis(500),
+            Duration::from_millis(500),
+        )
+        .unwrap();
+        let (sender, mut receiver) = mpsc::unbounded_channel();
+        let usage = provider
+            .stream_completion(
+                &test_connection(format!("http://{address}")),
+                test_request(),
+                sender,
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(usage.input_tokens, 5);
+        assert_eq!(usage.output_tokens, 2);
+        let mut events = Vec::new();
+        while let Ok(event) = receiver.try_recv() {
+            events.push(event);
+        }
+        assert!(events.iter().any(|event| matches!(event, ProviderEvent::TextDelta { text } if text == "Merhaba")));
+        assert!(matches!(events.last(), Some(ProviderEvent::Done)));
+        server.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn stalled_stream_times_out_and_keeps_partial_reply() {
+        use tokio::io::AsyncWriteExt;
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            if let Ok((mut stream, _)) = listener.accept().await {
+                let _ = read_request_head(&mut stream).await;
+                let chunk = "data: {\"choices\":[{\"delta\":{\"content\":\"partial\"}}]}\n\n";
+                let head = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n{:x}\r\n{}\r\n",
+                    chunk.len(),
+                    chunk
+                );
+                let _ = stream.write_all(head.as_bytes()).await;
+                let _ = stream.flush().await;
+                tokio::time::sleep(Duration::from_secs(5)).await;
+            }
+        });
+        let provider = HttpProvider::with_timeouts(
+            ProviderKind::Nvidia,
+            Duration::from_millis(500),
+            Duration::from_millis(150),
+        )
+        .unwrap();
+        let (sender, mut receiver) = mpsc::unbounded_channel();
+        let started = std::time::Instant::now();
+        let error = provider
+            .stream_completion(
+                &test_connection(format!("http://{address}")),
+                test_request(),
+                sender,
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap_err();
+        assert!(matches!(error, AppError::Timeout(_)), "unexpected error: {error:?}");
+        assert!(error.to_string().contains("stopped streaming"), "{error}");
+        assert!(started.elapsed() < Duration::from_secs(2));
+        let mut partial = String::new();
+        while let Ok(event) = receiver.try_recv() {
+            if let ProviderEvent::TextDelta { text } = event {
+                partial.push_str(&text);
+            }
+        }
+        assert_eq!(partial, "partial");
+        server.abort();
     }
 }

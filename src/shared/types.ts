@@ -305,7 +305,7 @@ export interface ApprovalRequest {
 
 export type AgentEventKind =
     | { type: "teamMessage"; sender: string; recipient: string; kind: "assignment" | "chat" | "file"; body: string }
-    | { type: "stateChanged"; status: string }
+    | { type: "stateChanged"; status: string; errorMessage?: string | null }
     | { type: "textDelta"; text: string; messageId: string }
     | { type: "reasoningDelta"; text: string; messageId: string }
     | { type: "toolCallRequested"; toolCallId: string; toolName: string; arguments: Record<string, unknown> }
@@ -315,7 +315,7 @@ export type AgentEventKind =
     | { type: "questionRequested"; questionId: string; question: string; options: string[] }
     | { type: "approvalRequested"; approval: ApprovalRequest }
     | { type: "approvalResolved"; approvalId: string; allow: boolean; scope: string }
-    | { type: "messageUpdated"; messageId: string; status: MessageStatus }
+    | { type: "messageUpdated"; messageId: string; status: MessageStatus; errorMessage?: string | null }
     | { type: "runNotice"; message: string; level: string };
 
 export interface AgentEvent {
@@ -336,6 +336,7 @@ export interface AgentRun {
     modelId: string | null;
     providerId: string | null;
     recoveryNote: string | null;
+    errorMessage?: string | null;
     createdAt: number;
     updatedAt: number;
 }

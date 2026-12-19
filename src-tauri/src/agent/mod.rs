@@ -315,7 +315,7 @@ impl LocalAgentEngine {
         let mut research = web::Research::default();
         let mut step = 0_usize;
         let run_result = async {
-            self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into() })?;
+            self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into(), error_message: None })?;
             loop {
                 if cancellation.is_cancelled() {
                     return Err(AppError::Cancelled("run cancelled".into()));
@@ -443,8 +443,8 @@ impl LocalAgentEngine {
                     self.set_state(app, run_id, "running", AgentState::Generating, None, None)?;
                     let previous_id = message_id.clone();
                     message_id = self.db.create_streaming_message(&request.conversation_id, Some(&model.id))?;
-                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: previous_id, status: "complete".into() })?;
-                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into() })?;
+                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: previous_id, status: "complete".into(), error_message: None })?;
+                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into(), error_message: None })?;
                     continue;
                 }
                 if published == 0 && !step_text.is_empty() {
@@ -454,7 +454,7 @@ impl LocalAgentEngine {
                 if calls.is_empty() {
                     let queued = self.db.take_queued_messages(run_id)?;
                     self.db.finish_message(&message_id, "complete", Some(&final_usage), None)?;
-                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "complete".into() })?;
+                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "complete".into(), error_message: None })?;
                     if queued.is_empty() {
                         return Ok(());
                     }
@@ -465,7 +465,7 @@ impl LocalAgentEngine {
                         messages.push(ChatMessage::user(prompt));
                     }
                     message_id = self.db.create_streaming_message(&request.conversation_id, Some(&model.id))?;
-                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into() })?;
+                    self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id: message_id.clone(), status: "streaming".into(), error_message: None })?;
                     continue;
                 }
                 messages.push(ChatMessage {
@@ -511,9 +511,12 @@ impl LocalAgentEngine {
                 }
             }
         }.await;
-        if run_result.is_err() {
-            self.db.finish_message(&message_id, if cancellation.is_cancelled() { "cancelled" } else { "error" }, Some(&final_usage), run_result.as_ref().err().map(ToString::to_string).as_deref())?;
-            self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id, status: if cancellation.is_cancelled() { "cancelled".into() } else { "error".into() } })?;
+        if let Err(error) = &run_result {
+            let cancelled = cancellation.is_cancelled() || matches!(error, AppError::Cancelled(_));
+            let status = if cancelled { "cancelled" } else { "error" };
+            let message = error.to_string();
+            self.db.finish_message(&message_id, status, Some(&final_usage), Some(&message))?;
+            self.emit(app, run_id, AgentEventKind::MessageUpdated { message_id, status: status.into(), error_message: Some(message) })?;
         }
         run_result
     }
@@ -717,7 +720,7 @@ impl LocalAgentEngine {
 
     fn set_state(&self, app: &AppHandle, run_id: &str, status: &str, state: AgentState, error: Option<&str>, recovery: Option<&str>) -> Result<()> {
         self.db.set_run_state(run_id, status, state.as_str(), error, recovery)?;
-        self.emit(app, run_id, AgentEventKind::StateChanged { status: state.as_str().into() })?;
+        self.emit(app, run_id, AgentEventKind::StateChanged { status: state.as_str().into(), error_message: error.map(str::to_string) })?;
         Ok(())
     }
 

@@ -35,6 +35,12 @@ const ICONS: Record<Suggestion["icon"], () => any> = {
 
 export const ConversationView: Component = () => {
     const messages = createMemo(() => conversationsState().messages);
+    const runError = createMemo(() => {
+        const run = conversationsState().activeRun;
+        if (!run || run.status !== "failed" || !run.errorMessage) return null;
+        const shown = conversationsState().messages.some((message) => message.status === "error" && message.errorMessage === run.errorMessage);
+        return shown ? null : run.errorMessage;
+    });
     const hasThread = createMemo(() => messages().length > 0 || conversationsState().activeRun !== null);
     const [jumpVisible, setJumpVisible] = createSignal(false);
     let scrollRef: HTMLDivElement | undefined;
@@ -68,6 +74,7 @@ export const ConversationView: Component = () => {
                     <Show when={conversationsState().queued.length > 0}><Notice tone="info">{conversationsState().queued.length} message{conversationsState().queued.length === 1 ? "" : "s"} queued for this run.</Notice></Show>
                     <Show when={conversationsState().messagesLoading}><div class="om-message__pending"><Spinner /> Loading messages…</div></Show>
                     <Show when={conversationsState().error}>{(message) => <Notice tone="error">{message()}</Notice>}</Show>
+                    <Show when={runError()}>{(message) => <Notice tone="error">{message()}</Notice>}</Show>
                     <Show when={conversationsState().notice}>{(message) => <Notice tone="info">{message()}</Notice>}</Show>
                 </div>
             </div>

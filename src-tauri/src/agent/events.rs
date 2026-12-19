@@ -17,6 +17,8 @@ pub enum AgentEventKind {
     },
     StateChanged {
         status: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        error_message: Option<String>,
     },
     TextDelta {
         text: String,
@@ -77,6 +79,8 @@ pub enum AgentEventKind {
         #[serde(alias = "message_id")]
         message_id: String,
         status: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        error_message: Option<String>,
     },
     RunNotice {
         message: String,
@@ -115,10 +119,38 @@ mod tests {
                 json!({"type":"usage","input_tokens":1,"output_tokens":2,"cached_tokens":0,"cost_usd":0.5,"estimated":true}),
                 json!({"type":"usage","inputTokens":1,"outputTokens":2,"cachedTokens":0,"costUsd":0.5,"estimated":true}),
             ),
+            (
+                json!({"type":"messageUpdated","messageId":"m","status":"streaming"}),
+                json!({"type":"messageUpdated","messageId":"m","status":"streaming"}),
+            ),
+            (
+                json!({"type":"stateChanged","status":"generating"}),
+                json!({"type":"stateChanged","status":"generating"}),
+            ),
         ] {
             let event: AgentEventKind = serde_json::from_value(legacy).unwrap();
             assert_eq!(serde_json::to_value(event).unwrap(), expected);
             serde_json::from_value::<AgentEventKind>(expected).unwrap();
         }
+    }
+
+    #[test]
+    fn terminal_events_carry_error_message() {
+        let message: AgentEventKind = serde_json::from_value(
+            json!({"type":"messageUpdated","messageId":"m","status":"error","errorMessage":"provider timed out"}),
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::to_value(message).unwrap(),
+            json!({"type":"messageUpdated","messageId":"m","status":"error","errorMessage":"provider timed out"})
+        );
+        let state: AgentEventKind = serde_json::from_value(
+            json!({"type":"stateChanged","status":"failed","errorMessage":"provider timed out"}),
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::to_value(state).unwrap(),
+            json!({"type":"stateChanged","status":"failed","errorMessage":"provider timed out"})
+        );
     }
 }

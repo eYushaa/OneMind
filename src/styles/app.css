@@ -2188,6 +2188,11 @@ select:is(.om-input, .om-select) option {
     color: var(--text-secondary);
 }
 
+.om-activity__notice[data-level="error"] {
+    color: var(--error-text);
+    background: var(--error-subtle);
+}
+
 .om-diff {
     margin: 0 0 var(--space-3);
     padding: var(--space-3);

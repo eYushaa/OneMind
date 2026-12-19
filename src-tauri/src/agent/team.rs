@@ -110,6 +110,7 @@ impl LocalAgentEngine {
         let mut hashes = HashMap::new();
         let mut completed = HashMap::new();
         let mut blocked = std::collections::HashSet::new();
+        let mut failed = std::collections::HashSet::new();
         let team_start = Instant::now();
         let mut transcript = Vec::new();
         for job in &jobs {
@@ -218,7 +219,13 @@ impl LocalAgentEngine {
                 let u = match result {
                     Ok(u) => u,
                     Err(e) => {
-                        reports.insert(agent, json!({"agent":agent,"error":e.to_string()}));
+                        let message = e.to_string();
+                        failed.insert(agent);
+                        reports.insert(agent, json!({"agent":agent,"error":message}));
+                        self.emit(app, run_id, AgentEventKind::RunNotice {
+                            message: format!("{sender} failed: {message}"),
+                            level: "error".into(),
+                        })?;
                         continue;
                     }
                 };
@@ -339,7 +346,7 @@ impl LocalAgentEngine {
                     reports.insert(agent,json!({"agent":agent,"report":action.report.unwrap_or_default(),"file":completed.get(&agent)}));
                 }
             }
-            pending_ids = inbox.keys().copied().collect();
+            pending_ids = inbox.keys().copied().filter(|agent| !failed.contains(agent)).collect();
             pending_ids.sort_unstable();
         }
         let mut outputs = Vec::new();

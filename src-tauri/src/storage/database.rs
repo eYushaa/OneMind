@@ -953,6 +953,43 @@ mod tests {
     }
 
     #[test]
+    fn run_error_message_round_trips() {
+        let db = Database::open_in_memory().unwrap();
+        let conversation = db
+            .create_conversation(&NewConversation {
+                workspace_id: None,
+                title: None,
+                model_id: None,
+                provider_id: None,
+                mode: None,
+                permission_profile: None,
+                kind: None,
+            })
+            .unwrap();
+        let run_id = db
+            .create_run(&conversation.id, None, "Merhaba!", "agent", None, None)
+            .unwrap();
+        assert_eq!(db.get_run(&run_id).unwrap().error_message, None);
+        db.set_run_state(
+            &run_id,
+            "failed",
+            "failed",
+            Some("provider timed out after 60s"),
+            Some("Partial output kept."),
+        )
+        .unwrap();
+        let run = db.get_run(&run_id).unwrap();
+        assert_eq!(run.status, "failed");
+        assert_eq!(
+            run.error_message.as_deref(),
+            Some("provider timed out after 60s")
+        );
+        db.set_run_state(&run_id, "running", "generating", None, None)
+            .unwrap();
+        assert_eq!(db.get_run(&run_id).unwrap().error_message, None);
+    }
+
+    #[test]
     fn settings_reset_and_workspace_paths() {
         let db = Database::open_in_memory().unwrap();
         db.set_setting("appearance.theme", "\"dark\"", "application")

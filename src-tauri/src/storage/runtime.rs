@@ -24,6 +24,7 @@ pub struct AgentRunRecord {
     pub model_id: Option<String>,
     pub provider_id: Option<String>,
     pub recovery_note: Option<String>,
+    pub error_message: Option<String>,
     pub created_at: i64,
     pub updated_at: i64,
 }
@@ -305,12 +306,14 @@ impl Database {
     pub fn get_run(&self, id: &str) -> Result<AgentRunRecord> {
         let conn = self.raw_lock();
         conn.query_row(
-            "SELECT id, conversation_id, workspace_id, status, state, goal, mode, model_id, provider_id, recovery_note, created_at, updated_at FROM agent_runs WHERE id=?1",
+            "SELECT id, conversation_id, workspace_id, status, state, goal, mode, model_id, provider_id, recovery_note,
+                    CASE WHEN error_json IS NULL THEN NULL ELSE COALESCE(json_extract(error_json, '$.message'), error_json) END,
+                    created_at, updated_at FROM agent_runs WHERE id=?1",
             params![id],
             |row| Ok(AgentRunRecord {
                 id: row.get(0)?, conversation_id: row.get(1)?, workspace_id: row.get(2)?, status: row.get(3)?, state: row.get(4)?,
                 goal: row.get(5)?, mode: row.get(6)?, model_id: row.get(7)?, provider_id: row.get(8)?, recovery_note: row.get(9)?,
-                created_at: row.get(10)?, updated_at: row.get(11)?,
+                error_message: row.get(10)?, created_at: row.get(11)?, updated_at: row.get(12)?,
             }),
         ).optional()?.ok_or_else(|| AppError::not_found(format!("agent run {id}")))
     }

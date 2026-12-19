@@ -146,6 +146,33 @@ export async function initAgentEvents(): Promise<void> {
     return subscription;
 }
 
+const TERMINAL_RUN_STATES = new Set(["completed", "failed", "cancelled"]);
+
+function applyMessageStatus(message: Message, status: MessageStatus, errorMessage?: string | null): void {
+    message.status = status;
+    if (status === "streaming") {
+        message.errorMessage = null;
+    } else if (errorMessage) {
+        message.errorMessage = errorMessage;
+    } else if (status !== "error") {
+        message.errorMessage = null;
+    }
+}
+
+function applyRunState(run: AgentRun, status: string, errorMessage?: string | null): void {
+    run.state = status;
+    if (TERMINAL_RUN_STATES.has(status)) {
+        run.status = status;
+        run.errorMessage = errorMessage ?? null;
+    } else if (status === "paused") {
+        run.status = "paused";
+    } else if (status === "waiting-for-approval" || status === "waiting-for-input") {
+        run.status = "waiting";
+    } else {
+        run.status = "running";
+    }
+}
+
 async function synchronizeRun(runId: string): Promise<void> {
     const events = await listRunEvents(runId);
     const run = await getRun(runId);
@@ -155,9 +182,14 @@ async function synchronizeRun(runId: string): Promise<void> {
             draft.activeRun = run;
         }
         for (const event of events) {
-            if (!seenEvents.has(`${event.runId}:${event.sequence}`)) {
-                seenEvents.add(`${event.runId}:${event.sequence}`);
-                draft.events.push(event);
+            const key = `${event.runId}:${event.sequence}`;
+            if (seenEvents.has(key)) continue;
+            seenEvents.add(key);
+            draft.events.push(event);
+            const payload = event.payload;
+            if (payload.type === "messageUpdated") {
+                const message = draft.messages.find((candidate) => candidate.id === payload.messageId);
+                if (message) applyMessageStatus(message, payload.status, payload.errorMessage);
             }
         }
         draft.events.sort((a, b) => a.sequence - b.sequence);
@@ -176,22 +208,21 @@ function applyAgentEvent(event: AgentEvent): void {
             draft.timeline = reduceAgentEvent(draft.timeline, event);
         }
         if (payload.type === "stateChanged" && draft.activeRun) {
-            draft.activeRun.state = payload.status;
-            if (["completed", "failed", "cancelled"].includes(payload.status)) {
-                draft.activeRun.status = payload.status;
+            applyRunState(draft.activeRun, payload.status, payload.errorMessage);
+            if (TERMINAL_RUN_STATES.has(payload.status)) {
                 draft.queued = [];
                 draft.notice = null;
             }
-            else if (payload.status === "paused") draft.activeRun.status = "paused";
-            else if (payload.status === "waiting-for-approval" || payload.status === "waiting-for-input") draft.activeRun.status = "waiting";
-            else draft.activeRun.status = "running";
         } else if (payload.type === "textDelta" || payload.type === "reasoningDelta" ||
             (payload.type === "messageUpdated" && payload.status === "streaming")) {
             if (payload.type !== "messageUpdated") {
                 const stream = payload.type === "textDelta" ? answers : thoughts;
                 stream.push(payload.messageId, payload.text);
             }
-            if (!draft.messages.some((message) => message.id === payload.messageId)) {
+            const existing = draft.messages.find((message) => message.id === payload.messageId);
+            if (existing) {
+                if (payload.type === "messageUpdated") applyMessageStatus(existing, "streaming");
+            } else {
                 const now = event.createdAt;
                 draft.messages.push({
                     id: payload.messageId, conversationId: draft.activeId ?? "", parentMessageId: null,
@@ -202,7 +233,7 @@ function applyAgentEvent(event: AgentEvent): void {
             }
         } else if (payload.type === "messageUpdated") {
             const message = draft.messages.find((candidate) => candidate.id === payload.messageId);
-            if (message) message.status = payload.status;
+            if (message) applyMessageStatus(message, payload.status, payload.errorMessage);
         } else if (payload.type === "runNotice") {
             draft.notice = payload.message;
         }
