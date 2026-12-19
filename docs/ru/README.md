@@ -10,7 +10,7 @@
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · **Русский** · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Скачать для Windows · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
+## Как работает команда
+
+- **Разделение задач** — Оркестратор распределяет роли. Агенты могут одновременно писать код в разных файлах и сообщать коллегам, когда нужная функция готова.
+- **Обсуждение** — В панели **Crew** видно, кто попросил о доработке и что ответили другие агенты. Ответы в чате появляются по мере генерации.
+- **Проверка изменений** — Включите **Ask before changes**, чтобы проверять предложенные правки файлов. Текст поискового запроса можно одобрить отдельно до отправки.
+
+### Попробуйте с командой
+
+> Создайте планировщик доставки. Поручите трём агентам оценку маршрутов, карту и экспорт в CSV. Сначала согласуйте формат данных остановки, затем проверьте, что произойдёт при удалении одной из них.
+
 ## Установка в Windows
 
-Установите Git, Node.js с npm, стабильную версию Rust, Visual Studio C++ Build Tools и WebView2.
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### Сборка EXE
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Скачать для Windows](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · Запустите установщик и откройте OneMind. Интерфейс на английском языке.
 
 ## Первый запуск
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## Данные и разрешения
 
 История чатов хранится в локальной базе SQLite, а ключи API — в системном хранилище учётных данных. Облачные модели получают запросы и контекст. Поиск передаёт запросы внешним сервисам. Для локальных моделей подключите Ollama или LM Studio.
-
-## Разработка
-
-Интерфейс на английском языке. `npm run dev` запускает только веб-интерфейс. Для настольных инструментов используйте `npm run tauri:dev`.
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

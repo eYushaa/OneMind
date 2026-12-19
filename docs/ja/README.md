@@ -10,7 +10,7 @@
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · **日本語**
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Windows 版をダウンロード · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
+## チームの連携
+
+- **作業を分担** — オーケストレーターが役割を振り分けます。各エージェントは別々のファイルで並行してコードを書き、関数が完成したら、それを待つ仲間に知らせることができます。
+- **会話を追う** — **Crew** で誰が変更を依頼し、仲間がどう応じたかを確認できます。チャットには生成中の回答が順次表示されます。
+- **変更を確認** — **Ask before changes** を有効にすると、ファイルの変更案を事前に確認できます。ウェブ検索のクエリも送信前に個別に確認できます。
+
+### チームで試す
+
+> 配送計画アプリを作ってください。3 人のエージェントでルートの評価、地図、CSV 出力を分担してください。まず配送先のデータ形式を統一し、次に配送先を 1 件削除したときの動作をテストしてください。
+
 ## Windows でのセットアップ
 
-Git、npm を含む Node.js、安定版 Rust、Visual Studio C++ Build Tools、WebView2 をインストールします。
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### 実行ファイルのビルド
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Windows 版をダウンロード](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · インストーラーを実行して OneMind を開きます。画面の表示言語は英語です。
 
 ## 最初のセッション
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## データと権限
 
 会話はローカルの SQLite に、API キーは OS の資格情報ストアに保存されます。クラウドモデルには入力内容と関連するコンテキストが送信されます。検索語は外部サービスに送信されます。ローカルモデルには Ollama または LM Studio を接続できます。
-
-## 開発
-
-アプリの表示言語は英語です。`npm run dev` はフロントエンドのプレビュー専用です。デスクトップ機能を使うには `npm run tauri:dev` を実行します。
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

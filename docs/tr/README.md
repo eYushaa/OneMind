@@ -10,7 +10,7 @@ Ekibine ne yapmak istediğini anlat. Ajanların fikir alışverişini, kod payla
 
 [English](../../README.md) · **Türkçe** · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Windows için indir · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ Filmde yerel yapay zekâ mesajları ve kod animasyonlarıyla bir teslimat planla
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
+## Ekip nasıl çalışır?
+
+- **İşi paylaş** — Orkestratör rolleri dağıtır. Ajanlar farklı dosyalarda aynı anda kod yazabilir ve bir fonksiyon hazır olduğunda onu bekleyen ekip arkadaşına haber verebilir.
+- **Konuşmaları takip et** — **Crew** panelinde kimin neye ihtiyaç duyduğunu ve diğer ajanların nasıl yanıt verdiğini gör. Sohbette yanıtları yazıldıkça oku.
+- **Değişiklikleri incele** — Dosya değişikliklerini onaylamadan önce görmek için **Ask before changes** seçeneğini aç. Web aramalarında gönderilecek sorguyu ayrıca kontrol edebilirsin.
+
+### Ekibinle dene
+
+> Bir teslimat planlayıcısı yapın. Biriniz rota puanlamasını, biriniz haritayı, biriniz CSV çıktısını üstlenin. Önce ortak bir durak veri biçiminde anlaşın. Sonra bir durağı kaldırınca ne olduğunu test edin.
+
 ## Windows’ta kurulum
 
-Git, npm içeren Node.js, kararlı Rust sürümü, Visual Studio C++ Build Tools ve WebView2’yi kur.
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### EXE oluşturma
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Windows için indir](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · Kurulum dosyasını çalıştırıp OneMind’ı aç. Arayüz İngilizcedir.
 
 ## İlk oturum
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## Veriler ve izinler
 
 Sohbetler yerel SQLite veritabanında, API anahtarları sistemin kimlik bilgisi kasasında saklanır. Bulut modellerine istemler ve ilgili bağlam gönderilir. Web sorguları dış servislere iletilir. Yerel model için Ollama veya LM Studio bağlayabilirsin.
-
-## Geliştirme
-
-Arayüz İngilizcedir. `npm run dev` yalnızca arayüzü açar. Masaüstü araçları için `npm run tauri:dev` kullan.
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

@@ -10,7 +10,7 @@ Confiez un projet à votre équipe et suivez sur votre ordinateur les échanges 
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · **Français** · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Télécharger pour Windows · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ La démo reprend des dialogues générés en local et anime le code d’un plani
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
+## Le travail en équipe
+
+- **Répartir les tâches** — L’orchestrateur attribue les rôles. Les agents peuvent travailler en parallèle sur plusieurs fichiers et prévenir leurs collègues dès qu’une fonction est prête.
+- **Suivre les échanges** — Dans **Crew**, voyez qui demande une modification et comment les autres agents répondent. Les réponses apparaissent au fil de la rédaction.
+- **Vérifier les modifications** — Activez **Ask before changes** pour examiner les modifications de fichiers proposées. Vous pouvez aussi vérifier le texte exact des recherches web avant envoi.
+
+### À essayer en équipe
+
+> Créez un planificateur de livraisons. Confiez le calcul des itinéraires, la carte et l’export CSV à trois agents. Convenez du format des arrêts, puis testez la suppression d’un arrêt.
+
 ## Installation sous Windows
 
-Installez Git, Node.js avec npm, Rust stable, les outils de compilation Visual Studio C++ et WebView2.
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### Créer le fichier EXE
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Télécharger pour Windows](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · Lancez le programme d’installation et ouvrez OneMind. L’interface est en anglais.
 
 ## Première session
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## Données et autorisations
 
 Les conversations sont conservées dans une base SQLite locale et les clés API dans le coffre du système. Les modèles distants reçoivent vos demandes et leur contexte. La recherche envoie les requêtes à des services externes. Pour un modèle local, connectez Ollama ou LM Studio.
-
-## Développement
-
-L’interface est en anglais. `npm run dev` lance uniquement l’interface web. Pour les outils de bureau, utilisez `npm run tauri:dev`.
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

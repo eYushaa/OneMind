@@ -10,7 +10,7 @@
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · **العربية** · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ تنزيل لنظام Windows · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -30,31 +30,19 @@ https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
 <div dir="rtl">
 
+## كيف يعمل الفريق؟
+
+- **توزيع المهام** — يوزّع المنسّق الأدوار. يستطيع الوكلاء كتابة الشيفرة بالتوازي في ملفات مختلفة وإبلاغ زملائهم عند جاهزية دالة يحتاجونها.
+- **متابعة الحوار** — شاهد في **Crew** من طلب تعديلًا وكيف ردّ بقية الفريق. تظهر الردود في المحادثة أثناء كتابتها.
+- **مراجعة التغييرات** — فعّل **Ask before changes** لمراجعة تعديلات الملفات المقترحة. يمكنك أيضًا مراجعة نص استعلام البحث قبل إرساله.
+
+### جرّب مع فريقك
+
+> أنشئوا تطبيقًا لتخطيط التوصيل. وزّعوا تقييم المسارات والخريطة والتصدير إلى CSV على ثلاثة وكلاء. اتفقوا أولًا على تنسيق بيانات المحطات ثم اختبروا ما يحدث عند حذف محطة.
+
 ## التثبيت على Windows
 
-ثبّت Git وNode.js مع npm والإصدار المستقر من Rust وأدوات Visual Studio C++ Build Tools وWebView2.
-
-</div>
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-<div dir="rtl">
-
-### إنشاء الملف التنفيذي
-
-</div>
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
-
-<div dir="rtl">
+[تنزيل لنظام Windows](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · شغّل برنامج التثبيت ثم افتح OneMind. الواجهة باللغة الإنجليزية.
 
 ## جلستك الأولى
 
@@ -66,21 +54,7 @@ npm run build:windows
 
 تُحفظ المحادثات محليًا في SQLite ومفاتيح API في مخزن بيانات اعتماد النظام. تتلقى النماذج السحابية طلباتك والسياق المرفق بها. تُرسل استعلامات البحث إلى خدمات خارجية. لتشغيل نموذج محلي اربط Ollama أو LM Studio.
 
-## التطوير
-
-واجهة التطبيق بالإنجليزية. يعرض `npm run dev` الواجهة فقط. لتشغيل أدوات سطح المكتب استخدم `npm run tauri:dev`.
-
 </div>
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

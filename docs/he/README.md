@@ -10,7 +10,7 @@
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · **עברית** · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ הורדה ל־Windows · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -30,31 +30,19 @@ https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
 <div dir="rtl">
 
+## איך הצוות עובד
+
+- **חלוקת משימות** — הסוכן הראשי מחלק תפקידים. הסוכנים יכולים לכתוב קוד במקביל בקבצים שונים ולעדכן זה את זה כשפונקציה נחוצה מוכנה לשימוש.
+- **מעקב אחר השיחה** — בחלונית **Crew** אפשר לראות מי ביקש שינוי ואיך שאר הצוות הגיב. התשובות בצ׳אט מופיעות תוך כדי כתיבה.
+- **בקרת שינויים** — הפעילו את **Ask before changes** כדי לבדוק שינויים מוצעים בקבצים. אפשר לאשר בנפרד את הנוסח המדויק של שאילתת חיפוש לפני שליחתה.
+
+### נסו עם הצוות
+
+> בנו יישום לתכנון משלוחים. חלקו בין שלושה סוכנים את דירוג המסלולים, המפה והייצוא ל־CSV. הסכימו תחילה על מבנה נתונים אחיד לתחנות ואז בדקו מה קורה כשמסירים תחנה.
+
 ## התקנה ב־Windows
 
-יש להתקין Git, גרסת Node.js עם npm, גרסה יציבה של Rust, את Visual Studio C++ Build Tools ואת WebView2.
-
-</div>
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-<div dir="rtl">
-
-### בניית קובץ EXE
-
-</div>
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
-
-<div dir="rtl">
+[הורדה ל־Windows](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · הפעילו את קובץ ההתקנה ופתחו את OneMind. הממשק באנגלית.
 
 ## הפעלה ראשונה
 
@@ -66,21 +54,7 @@ npm run build:windows
 
 השיחות נשמרות במסד SQLite מקומי ומפתחות API במאגר האישורים של מערכת ההפעלה. מודלים בענן מקבלים את הבקשות ואת ההקשר המצורף להן. שאילתות חיפוש נשלחות לשירותים חיצוניים. להפעלה מקומית אפשר לחבר את Ollama או LM Studio.
 
-## פיתוח
-
-הממשק באנגלית. הפקודה `npm run dev` מפעילה את הממשק בלבד. להפעלת כלי שולחן העבודה משתמשים בפקודה `npm run tauri:dev`.
-
 </div>
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

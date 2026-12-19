@@ -1,6 +1,6 @@
 [package]
 name = "onemind"
-version = "0.1.0"
+version = "1.0.0"
 description = "OneMind — local-first agentic desktop workspace"
 authors = ["OneMind"]
 edition = "2021"

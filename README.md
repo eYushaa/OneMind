@@ -10,7 +10,7 @@ Give your team a brief. Watch agents trade ideas, share code and build together 
 
 **English** · [Türkçe](docs/tr/README.md) · [Deutsch](docs/de/README.md) · [Français](docs/fr/README.md) · [Русский](docs/ru/README.md) · [العربية](docs/ar/README.md) · [简体中文](docs/zh-CN/README.md) · [עברית](docs/he/README.md) · [日本語](docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Download for Windows · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ The demo replays local AI messages and animates code from a delivery planner. Co
 
 ![OneMind](brag-output/composition/assets/room4.png)
 
+## How the team works
+
+- **Divide the work** — The orchestrator assigns roles. Agents can write separate files in parallel and share a function as soon as another agent needs it.
+- **Follow the conversation** — See who asked for a change and how teammates responded in **Crew**. Watch replies stream into chat.
+- **Review changes** — Choose **Ask before changes** to review proposed file edits. Review web searches separately, down to the exact query.
+
+### Try this with your team
+
+> Build a delivery planner. Have one agent work on route scoring, another on the map and a third on CSV export. Agree on a shared stop format first, then test what happens when a stop is removed.
+
 ## Set up OneMind on Windows
 
-Install Git, Node.js with npm, stable Rust, Visual Studio C++ Build Tools and WebView2.
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### Build the executable
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Download for Windows](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · Run the installer and open OneMind. The interface is in English.
 
 ## Your first session
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## Data and permissions
 
 Conversations stay in local SQLite storage. API keys use the system credential vault. Each selected provider can receive delegated tasks, file contents and peer replies. Usage is billed separately by provider. Web search sends queries to external services. For local inference, connect Ollama or LM Studio.
-
-## Development
-
-The interface is in English. `npm run dev` previews the frontend only. Use `npm run tauri:dev` for desktop tools.
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 

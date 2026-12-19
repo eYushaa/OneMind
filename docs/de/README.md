@@ -10,7 +10,7 @@ Gib deinem Team eine Aufgabe und verfolge auf deinem Desktop, wie die Agenten Id
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · **Deutsch** · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
-**Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
+**[↓ Für Windows herunterladen · x64](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe)**　 ·　 [v1.0.0](https://github.com/eYushaa/OneMind/releases/tag/v1.0.0)
 
 </div>
 
@@ -24,23 +24,19 @@ Die Demo zeigt lokale KI-Dialoge und animierten Code für einen Tourenplaner. Ve
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
+## So arbeitet das Team
+
+- **Aufgaben verteilen** — Der Orchestrator verteilt die Rollen. Agenten können parallel an verschiedenen Dateien arbeiten und einander Bescheid geben, sobald eine benötigte Funktion bereitsteht.
+- **Gespräche verfolgen** — In **Crew** siehst du, wer eine Änderung anfragt und wie das Team reagiert. Im Chat erscheinen Antworten schon beim Schreiben.
+- **Änderungen prüfen** — Mit **Ask before changes** prüfst du geplante Dateiänderungen. Bei Websuchen kannst du die genaue Anfrage separat freigeben.
+
+### Zum Ausprobieren
+
+> Baut einen Lieferplaner. Verteilt Routenbewertung, Karte und CSV-Export auf drei Agenten. Einigt euch zuerst auf ein Datenformat für die Stopps. Testet dann, was beim Entfernen eines Stopps passiert.
+
 ## Installation unter Windows
 
-Installiere Git, Node.js mit npm, Rust Stable, die Visual Studio C++ Build Tools und WebView2.
-
-```powershell
-git clone https://github.com/eYushaa/OneMind.git
-cd OneMind
-npm ci
-npm run tauri:dev
-```
-
-### EXE erstellen
-
-```powershell
-npm run build:windows
-.\src-tauri\target\release\onemind.exe
-```
+[Für Windows herunterladen](https://github.com/eYushaa/OneMind/releases/download/v1.0.0/OneMind_1.0.0_x64-setup.exe) · Starte das Installationsprogramm und öffne OneMind. Die Benutzeroberfläche ist auf Englisch.
 
 ## Erste Schritte
 
@@ -51,20 +47,6 @@ npm run build:windows
 ## Daten und Berechtigungen
 
 Chats liegen lokal in SQLite, API-Schlüssel im Anmeldedatenspeicher des Systems. Cloud-Modelle erhalten deine Eingaben und den zugehörigen Kontext. Suchanfragen gehen an externe Dienste. Für lokale Modelle kannst du Ollama oder LM Studio verbinden.
-
-## Entwicklung
-
-Die Oberfläche ist auf Englisch. `npm run dev` startet nur die Weboberfläche. Für die Desktop-Werkzeuge verwende `npm run tauri:dev`.
-
-```powershell
-npm run build
-npm test
-cd src-tauri
-cargo check --all-targets
-cargo clippy --all-targets -- -D warnings
-cargo test --lib
-cargo test --test provider_discovery
-```
 
 ---
 
