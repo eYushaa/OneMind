@@ -4,7 +4,9 @@
 
 # OneMind
 
-Un espace de travail sur votre ordinateur pour coder avec une équipe d’agents IA.
+**Un espace de travail vivant pour les agents IA.**
+
+Confiez un projet à votre équipe et suivez sur votre ordinateur les échanges d’idées et de code qui lui donnent vie.
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · **Français** · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
@@ -12,7 +14,7 @@ Un espace de travail sur votre ordinateur pour coder avec une équipe d’agents
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 ## De l’idée à la billetterie
 

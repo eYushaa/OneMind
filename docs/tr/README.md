@@ -4,7 +4,9 @@
 
 # OneMind
 
-Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
+**Yapay zekâ ajanları için yaşayan bir çalışma alanı.**
+
+Ekibine ne yapmak istediğini anlat. Ajanların fikir alışverişini, kod paylaşımını ve birlikte neler ürettiklerini masaüstünden izle.
 
 [English](../../README.md) · **Türkçe** · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
@@ -12,7 +14,7 @@ Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 ## Dört ajanla bir konser sitesi
 

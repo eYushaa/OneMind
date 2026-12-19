@@ -89,11 +89,20 @@ export const Composer: Component<ComposerProps> = (props) => {
 
     const fetching = () => Object.values(providersState().discovery).some((item) => item.loading);
     const modelPlaceholder = () => enabledModels().length ? "Choose a model" : fetching() ? "Loading models…" : "No model selected";
+    const teamLabel = createMemo(() => {
+        const provider = selectedModel()?.providerId;
+        if (!provider) return "";
+        const models = new Set(enabledModels().filter(m => m.providerId === provider).map(m => m.id));
+        const count = settings().team.filter(a =>
+            a.enabled && a.id && a.providerId === provider && models.has(a.modelId)
+        ).length;
+        return count === 1 ? "1 agent" : count + " agents";
+    });
     const modelTitle = () => {
         const model = selectedModel();
         if (!model) return modelPlaceholder();
         return [
-            selectedProvider()?.displayName, model.displayName,
+            selectedProvider()?.displayName, model.displayName, teamLabel() + " available",
             model.modelKey !== model.displayName && model.modelKey,
             model.contextWindow && `${model.contextWindow.toLocaleString()} context`,
             model.supportsTools && "Tools", model.supportsVision && "Vision", model.isLocal && "Local",
@@ -508,8 +517,15 @@ export const Composer: Component<ComposerProps> = (props) => {
 
                     <span class="om-composer__select om-composer__model" title={modelTitle()}>
                         <ProviderMark kind={providersState().items.find(p => p.id === selectedModel()?.providerId)?.kind} />
-                        <span class="om-composer__model-label" aria-hidden="true">
-                            {selectedModel()?.displayName ?? modelPlaceholder()}
+                        <span class="om-composer__model-info">
+                            <span class="om-composer__model-label" aria-hidden="true">
+                                {selectedModel()?.displayName ?? modelPlaceholder()}
+                            </span>
+                            <Show when={selectedModel()}>
+                                <span class="om-composer__team" role="status">
+                                    <span>{selectedProvider()?.displayName}</span> · {teamLabel()}
+                                </span>
+                            </Show>
                         </span>
                         <ChevronDown size={13} stroke-width={1.75} />
                         <select class="om-select" aria-label="Selected model"

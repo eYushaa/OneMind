@@ -6,7 +6,7 @@ This 49-second demo uses the [Brag](https://github.com/latent-spaces/brag) workf
 
 ## What is on screen
 
-The model menu uses a sample catalog. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the ticket site and poster for the film. The prompt and question are staged inputs. The permission view is condensed.
+The model menu uses a sample catalog with two OpenAI assistants and four NVIDIA assistants. The composer counts enabled agents whose configured models are available under the selected provider. The count describes the available team, independent of how many tasks are running. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the ticket site and poster for the film. The prompt and question are staged inputs. The permission card is a crop of the collapsed application view. The capture checks its height, expands the code, tests invalid input and returns to the collapsed state.
 
 The film uses a repeatable test provider with [recorded material](echo.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under the active provider. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
 

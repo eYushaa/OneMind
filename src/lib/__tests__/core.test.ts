@@ -221,8 +221,10 @@ describe("agent streaming and activity", () => {
     });
 
     it("validates modified approval arguments and switches only enabled models", () => {
-        expect(approvalArguments('{"path":"safe.ts"}', {})).toEqual({ path: "safe.ts" });
-        expect(approvalArguments("not-json", {})).toBeNull();
+        expect(approvalArguments('{"path":"safe.ts"}')).toEqual({ path: "safe.ts" });
+        expect(approvalArguments("not-json")).toBeNull();
+        expect(approvalArguments("[]")).toBeNull();
+        expect(approvalArguments("null")).toBeNull();
         const models = [
             { id: "disabled", providerId: "p", enabled: false },
             { id: "enabled", providerId: "p", enabled: true },

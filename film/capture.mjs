@@ -8,11 +8,14 @@ try{
 const page=await browser.newPage({viewport:{width:1360,height:900},deviceScaleFactor:2})
 const events=JSON.parse(fs.readFileSync('events.local'))
 const prompt="Build a concert site with seat selection and live pricing."
-const providers=[['OpenAI','openai','GPT-4o'],['NVIDIA','nvidia','Nemotron 3'],['OpenRouter','openrouter','Qwen'],['Ollama','ollama','Llama']].map(([displayName,kind,key],i)=>({id:kind,kind,displayName,enabled:true,hasCredential:true,models:[{providerId:kind,id:'m'+i,displayName:key,modelKey:key,enabled:true,supportsTools:true}]}))
+const providers=[['OpenAI','openai','GPT-6.3 Astra'],['NVIDIA','nvidia','Nemotron 3.5 Lightning'],['OpenRouter','openrouter','Qwen4 35B A3B'],['Ollama','ollama','Gemma 4 31B']].map(([displayName,kind,key],i)=>({id:kind,kind,displayName,enabled:true,hasCredential:true,models:[{providerId:kind,id:'m'+i,displayName:key,modelKey:key,enabled:true,supportsTools:true}]}))
+const team=['Ada','Milo','Leo','Ivy','Finn','Zoe'].map((name,i)=>({
+  id:name,name,providerId:i<4?'nvidia':'openai',modelId:i<4?'m1':'m0',enabled:true
+}))
 const workspace={id:'ws',name:'Echo',rootPath:'C:\\Studio\\Echo',isActive:true,kind:'folder',trusted:true}
 const chat={id:'c',title:'Echo · Concert tickets',workspaceId:'ws',mode:'agent',permissionProfile:'ask-before-changes',updatedAt:Date.now(),createdAt:Date.now()}
 const final=events.find(e=>e.payload.type==='textDelta').payload.text
-const state={list_providers:providers,discover_models:providers.flatMap(p=>p.models),list_conversations:[chat],list_workspaces:[workspace],get_active_workspace:workspace,get_settings:Object.entries({'appearance.theme':'light','onboarding.completed':true,'providers.selectedModelId':'m1','behavior.restoreLastConversation':true,'layout.inspectionPanelOpen':false}).map(([key,value])=>({key,value})),get_agent_status:{available:true},get_diagnostics:{schemaVersion:3,toolchainOk:true,tableCounts:[]},get_usage_summary:{messages:0},get_task_plan:null}
+const state={list_providers:providers,discover_models:providers.flatMap(p=>p.models),list_conversations:[chat],list_workspaces:[workspace],get_active_workspace:workspace,get_settings:Object.entries({'agent.team':team,'appearance.theme':'light','onboarding.completed':true,'providers.selectedModelId':'m1','behavior.restoreLastConversation':true,'layout.inspectionPanelOpen':false}).map(([key,value])=>({key,value})),get_agent_status:{available:true},get_diagnostics:{schemaVersion:3,toolchainOk:true,tableCounts:[]},get_usage_summary:{messages:0},get_task_plan:null}
 await page.addInitScript(({state,events,prompt,final})=>{
   const n=Number(location.search.slice(1))
   const done=n>=23,run=events[0].runId
@@ -60,12 +63,14 @@ const load=async n=>{
 await page.clock.setFixedTime(new Date(new Date().setHours(9,30,0,0)))
 await load(0)
 const sel=page.locator('select[aria-label="Selected model"]')
+await page.locator('.om-composer__team').filter({hasText:'2 agents'}).waitFor({timeout:4000})
 await snap('studio',{choice:'.om-composer__model',input:'textarea'})
 await sel.click()
 await page.waitForTimeout(400)
 await snap('models',{option:'.om-composer__model option:nth-child(2)'})
 await page.keyboard.press('Escape')
 await sel.selectOption('m1')
+await page.locator('.om-composer__team').filter({hasText:'4 agents'}).waitFor({timeout:4000})
 const input=page.locator('textarea').first()
 await input.focus()
 await snap('compose')
@@ -75,11 +80,24 @@ await page.locator('.om-composer__send').click()
 for(const n of [1,4,5,6,7,20,23,30,31,32,33,34]){
  await load(n)
  const name=n===1?'question':n===20?'permission':n===23?'delivered':n>=30?'room'+(n-30):'task'+(n-3)
- const selectors=n===1?{q:'.om-question',first:'.om-question button'}:n===20?{approve:'.om-approval__actions button',card:'.om-approval'}:n>=30?{panel:'.om-crew',last:'.om-crew-msg:last-of-type'}:{list:'.om-activity'}
+ const selectors=n===1?{q:'.om-question',first:'.om-question button'}:n===20?{approve:'.om-approval__actions button:last-child',card:'.om-approval'}:n>=30?{panel:'.om-crew',last:'.om-crew-msg:last-of-type'}:{list:'.om-activity'}
  await snap(name,selectors)
  if(n===1)await page.locator('.om-question button').first().click()
- if(n===20)assert.match(await page.locator(".om-approval p").first().innerText(), /Allow OneMind to create index.html/)
- if(n===20)await page.getByText('Allow once',{exact:true}).first().click()
+ if(n===20){
+   const card=page.locator('.om-approval').first()
+   assert.match(await card.innerText(),/Create index.html/)
+   assert(positions.permission.card.height<100)
+   const summary=card.locator('.om-approval__summary')
+   await summary.click()
+   assert.match(await card.locator('pre').innerText(),/Solar Drift/)
+   await card.getByText('Modify',{exact:true}).click()
+   await card.locator('textarea').fill('[]')
+   await card.getByText('Apply & allow',{exact:true}).click()
+   await card.locator('.om-approval__error').waitFor({timeout:2000})
+   await card.getByText('Cancel',{exact:true}).click()
+   await summary.click()
+   await card.getByText('Allow once',{exact:true}).click()
+ }
 }
 await page.goto('http://localhost/echo')
 const seat=id=>page.locator('button[aria-label="'+id+'"]')

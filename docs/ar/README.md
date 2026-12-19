@@ -4,7 +4,9 @@
 
 # OneMind
 
-مساحة عمل على سطح المكتب للبرمجة مع فريق من وكلاء الذكاء الاصطناعي.
+**مساحة عمل تنبض بالحياة لوكلاء الذكاء الاصطناعي.**
+
+صف لفريقك ما تريد بناءه، وتابع من سطح المكتب كيف يتبادل الوكلاء الأفكار والشيفرة وينجزون المشروع معًا.
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · **العربية** · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
@@ -12,7 +14,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 <div dir="rtl">
 

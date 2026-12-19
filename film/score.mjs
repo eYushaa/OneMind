@@ -74,12 +74,12 @@ function cue(k,t,vol=.2,speed=1,pan=0,len=5){
  const size=Math.min(a.length/speed,len*sr)
  for(let j=0;j<size;j++)mix(Math.round(t*sr)+j,a[Math.floor(j*speed)]*vol*Math.min(1,(size-j)/1500),pan)
 }
-for(const t of [3.3,5.7,9,12.3,14.65,17.8,21.9,24.15,29.4,38.4,45.6])cue('sweep',t-.1,.125,1.14+rnd()*.32,rnd()-.5)
-for(const t of [7.3,8.69,11.94,14.3,23.91,40.16,41.39,43.03])cue('click',t,.28,.94+rnd()*.16)
-for(const [t,count,step,vol,pan] of [[9.65,57,.033,.18,0],[18.22,95,.033,.082,0],[30.92,54,.038,.122,-.46],[35.56,15,.045,.117,.46]]){
+for(const t of [3.3,5.7,10,12.8,14.65,17.8,21.9,24.15,29.4,38.4,45.6])cue('sweep',t-.1,.125,1.14+rnd()*.32,rnd()-.5)
+for(const t of [7.45,8.75,12.66,14.4,23.91,40.16,41.39,43.03])cue('click',t,.28,.94+rnd()*.16)
+for(const [t,count,step,vol,pan] of [[10.69,57,.026,.18,0],[18.22,95,.033,.082,0],[30.92,54,.038,.122,-.46],[35.56,15,.045,.117,.46]]){
  for(let i=0;i<count;i++)cue(1+Math.floor(rnd()*24),t+i*step+rnd()*.01,vol*(.7+.62*rnd()),.92+rnd()*.23,pan||(i%4-1.5)*.36)
 }
-for(const t of [11.94,21.56,23.91])cue('space',t,.15,1.28,0,.2)
+for(const t of [12.66,21.56,23.91])cue('space',t,.15,1.28,0,.2)
 for(const [i,t] of [15.17,15.56,15.95,16.34,25.16,26.11,27.24,28.32].entries())cue('chime',t,.105,[.78,.9,1.05,1.2][i%4],(i%4-1.5)*.2)
 cue('sweep',34.99,.09,1.34)
 for(const t of [36.72,40.16,41.39,43.08])cue('chime',t,.095,t<41?1:1.27)

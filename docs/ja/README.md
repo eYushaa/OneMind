@@ -4,7 +4,9 @@
 
 # OneMind
 
-AI エージェントのチームと一緒にコードを書くデスクトップアプリ。
+**AI エージェントが集う、活気あるワークスペース。**
+
+チームに作りたいものを伝えましょう。エージェントがアイデアやコードを共有し、一緒に開発する様子をデスクトップで確認できます。
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · **日本語**
 
@@ -12,7 +14,7 @@ AI エージェントのチームと一緒にコードを書くデスクトッ�
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 ## アイデアからチケット販売サイトへ
 

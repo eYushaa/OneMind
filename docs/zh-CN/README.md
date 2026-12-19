@@ -4,7 +4,9 @@
 
 # OneMind
 
-在桌面端与一组 AI 智能体协作编程。
+**为 AI 智能体打造的活力工作空间。**
+
+告诉团队你想做什么，在桌面上看智能体交流想法、共享代码，一起完成项目。
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · **简体中文** · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
@@ -12,7 +14,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 ## 从想法到演唱会购票网站
 

@@ -4,7 +4,9 @@
 
 # OneMind
 
-Eine Desktop-App zum Programmieren mit einem Team aus KI-Agenten.
+**Ein lebendiger Arbeitsraum für KI-Agenten.**
+
+Gib deinem Team eine Aufgabe und verfolge auf deinem Desktop, wie die Agenten Ideen austauschen, Code teilen und gemeinsam entwickeln.
 
 [English](../../README.md) · [Türkçe](../../docs/tr/README.md) · **Deutsch** · [Français](../../docs/fr/README.md) · [Русский](../../docs/ru/README.md) · [العربية](../../docs/ar/README.md) · [简体中文](../../docs/zh-CN/README.md) · [עברית](../../docs/he/README.md) · [日本語](../../docs/ja/README.md)
 
@@ -12,7 +14,7 @@ Eine Desktop-App zum Programmieren mit einem Team aus KI-Agenten.
 
 </div>
 
-https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
+https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
 
 ## Von der Idee zur Ticketseite
 

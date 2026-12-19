@@ -111,12 +111,12 @@ export function diffStats(output: Record<string, unknown> | null): { added: numb
     return { added, removed, diff: candidate };
 }
 
-export function approvalArguments(value: string, fallback: Record<string, unknown>): Record<string, unknown> | null {
+export function approvalArguments(value: string): Record<string, unknown> | null {
     try {
         const parsed = JSON.parse(value) as unknown;
         return parsed && typeof parsed === "object" && !Array.isArray(parsed)
             ? parsed as Record<string, unknown>
-            : fallback;
+            : null;
     } catch {
         return null;
     }

@@ -138,46 +138,80 @@ const WebApproval: Component<{ approval: ApprovalRequest }> = (props) => {
 };
 
 const ApprovalCard: Component<{ approval: ApprovalRequest }> = (props) => {
+    const file = () => ["create_file", "write_file"].includes(props.approval.toolName);
+    const [expanded, setExpanded] = createSignal(!file());
     const [modifying, setModifying] = createSignal(false);
-    const [argumentsText, setArgumentsText] = createSignal(JSON.stringify(props.approval.arguments, null, 2));
+    const [busy, setBusy] = createSignal(false);
+    const [argumentsText, setArgumentsText] = createSignal("");
     const [error, setError] = createSignal<string | null>(null);
     const resolution = () => conversationsState().timeline.resolvedApprovals[props.approval.id];
-    const allow = (scope: ApprovalScope) => void resolveApproval(props.approval.id, true, scope);
-    const modify = () => {
-        const parsed = approvalArguments(argumentsText(), props.approval.arguments);
-        if (!parsed) { setError("Modified arguments must be a valid JSON object."); return; }
-        setError(null);
-        void resolveApproval(props.approval.id, true, "once", parsed);
+    const args = () => props.approval.arguments;
+    const preview = () => file() && typeof args().content === "string"
+        ? String(args().content) : JSON.stringify(args(), null, 2);
+    const decide = async (allow: boolean, scope: ApprovalScope = "once") => {
+        if (busy() || resolution()) return;
+        const changes = allow && modifying() ? approvalArguments(argumentsText()) : undefined;
+        if (changes === null) { setError("Enter a valid JSON object."); return; }
+        setBusy(true);
+        try {
+            if (await resolveApproval(props.approval.id, allow, scope, changes)) {
+                setExpanded(false);
+                setModifying(false);
+            }
+        } finally { setBusy(false); }
     };
     return (
-        <article class="om-approval">
-            <header class="om-approval__head">
-                <CircleAlert size={15} />
-                <strong>Approval required</strong>
-                <Chip tone="warning">{props.approval.risk}</Chip>
-            </header>
-            <Show when={props.approval.toolName === "create_file"} fallback={
-                <p>Allow OneMind to run <strong>{props.approval.toolName.replaceAll("_", " ")}</strong>?</p>
-            }>
-                <p>Allow OneMind to create <strong>{String(props.approval.arguments.path ?? "this file")}</strong>?</p>
-            </Show>
-            <pre class="om-approval__arguments">{JSON.stringify(props.approval.arguments, null, 2)}</pre>
-            <Show when={resolution()} fallback={
-                <>
-                    <Show when={modifying()}>
+        <article class="om-approval" classList={{ "om-approval--file": file() }}>
+            <div class="om-approval__row">
+                <button type="button" class="om-approval__summary" aria-expanded={expanded()}
+                    disabled={busy() || modifying()} onClick={() => setExpanded(!expanded())}>
+                    <span class="om-approval__icon">
+                        {file() ? <FilePlus2 size={18} /> : <CircleAlert size={18} />}
+                    </span>
+                    <span class="om-approval__label">
+                        <strong>{file()
+                            ? (props.approval.toolName === "create_file" ? "Create " : "Write to ") + String(args().path ?? "file")
+                            : "Run " + props.approval.toolName.replaceAll("_", " ")}{!resolution() && "?"}</strong>
+                        <span>{props.approval.risk} · {expanded() ? "Hide details" : "View details"}
+                            {expanded() ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                        </span>
+                    </span>
+                </button>
+                <Show when={resolution()} fallback={
+                    <div class="om-approval__actions">
+                        <Button size="sm" variant="ghost" disabled={busy()} onClick={() => void decide(false)}>Deny</Button>
+                        <Show when={!modifying()}>
+                            <Button size="sm" variant="primary" disabled={busy()} onClick={() => void decide(true)}>Allow once</Button>
+                        </Show>
+                    </div>
+                }>
+                    {(value) => <div class="om-approval__resolved">{value().allow ? <Check size={13} /> : <X size={13} />} {value().allow ? "Allowed" : "Denied"} · {value().scope}</div>}
+                </Show>
+            </div>
+            <Show when={expanded()}>
+                <div class="om-approval__details">
+                    <Show when={modifying()} fallback={<pre class="om-approval__arguments">{preview()}</pre>}>
                         <textarea class="om-input om-approval__editor" rows={7} value={argumentsText()} onInput={(event) => setArgumentsText(event.currentTarget.value)} aria-label="Modified tool arguments" />
                     </Show>
                     <Show when={error()}>{(message) => <p class="om-approval__error">{message()}</p>}</Show>
-                    <div class="om-approval__actions">
-                        <Button size="sm" variant="primary" onClick={() => allow("once")}>Allow once</Button>
-                        <Button size="sm" onClick={() => allow("session")}>Allow session</Button>
-                        <Button size="sm" onClick={() => allow("workspace")}>Allow workspace</Button>
-                        <Button size="sm" variant="ghost" onClick={() => modifying() ? modify() : setModifying(true)}>{modifying() ? "Apply & allow" : "Modify"}</Button>
-                        <Button size="sm" variant="danger" icon={<X size={12} />} onClick={() => void resolveApproval(props.approval.id, false, "once")}>Deny</Button>
-                    </div>
-                </>
-            }>
-                {(value) => <div class="om-approval__resolved">{value().allow ? <Check size={13} /> : <X size={13} />} {value().allow ? "Allowed" : "Denied"} · {value().scope}</div>}
+                    <Show when={!resolution()}>
+                        <div class="om-approval__actions">
+                            <Button size="sm" variant="ghost" disabled={busy()} onClick={() => {
+                                if (!modifying()) setArgumentsText(JSON.stringify(args(), null, 2));
+                                setError(null);
+                                setModifying(!modifying());
+                            }}>{modifying() ? "Cancel" : "Modify"}</Button>
+                            <Show when={modifying()} fallback={
+                                <>
+                                    <Button size="sm" disabled={busy()} onClick={() => void decide(true, "session")}>Allow session</Button>
+                                    <Button size="sm" disabled={busy()} onClick={() => void decide(true, "workspace")}>Allow workspace</Button>
+                                </>
+                            }>
+                                <Button size="sm" variant="primary" disabled={busy()} onClick={() => void decide(true)}>Apply &amp; allow</Button>
+                            </Show>
+                        </div>
+                    </Show>
+                </div>
             </Show>
         </article>
     );
