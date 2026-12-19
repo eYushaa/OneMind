@@ -1,3 +1,4 @@
+import { AgentRoster } from "../AgentRoster";
 import { ProviderMark } from "../ProviderMark";
 import type { Component } from "solid-js";
 import { For, Show, createMemo, createSignal } from "solid-js";
@@ -9,7 +10,7 @@ import {
     discoverModels, enabledModels, loadProviders, providersState, saveCredentialProfile,
     saveProvider, selectCredentialProfile, selectModel, selectedModel, testProvider, updateModel,
 } from "~/stores/providers";
-import { settings, updateSettings } from "~/stores/settings";
+import { settings } from "~/stores/settings";
 import type { ModelRole } from "~/shared/settings";
 import type { ProviderWithModels } from "~/shared/types";
 
@@ -84,42 +85,6 @@ const ProviderForm: Component<{ provider: ProviderWithModels | null; onClose: ()
     </div>;
 };
 
-const ProviderTeam: Component<{ provider: ProviderWithModels }> = (props) => {
-    const agents = createMemo(() => settings().team.filter(row => row.providerId === props.provider.id));
-    const models = createMemo(() => props.provider.models.filter(model => model.enabled));
-    const change = (id: string, patch: Partial<(ReturnType<typeof settings>["team"])[number]> | null) =>
-        updateSettings({ team: settings().team.flatMap(row => row.id !== id ? [row] : patch ? [{...row, ...patch}] : []) });
-    const add = () => {
-        const model = models().find(m => m.id === selectedModel()?.id) ?? models()[0];
-        if (!model) return;
-        let index = agents().length + 1;
-        while (agents().some(a => a.name === "Agent " + index)) index++;
-        void updateSettings({ team: [...settings().team, { id: crypto.randomUUID(), name: "Agent " + index,
-            modelId: model.id, enabled: true, providerId: props.provider.id }] });
-    };
-    return <section class="om-team">
-        <div class="om-team__head"><strong>Agents · {agents().length}</strong>
-            <Button size="sm" disabled={!models().length} icon={<Plus size={13} />} onClick={add}>Add agent</Button></div>
-        <span class="type-caption">The lead model assigns roles. Agents can exchange messages and write assigned files in Agent mode, subject to workspace permissions. Each round uses this provider’s active key and can incur charges. Follow the conversation in Crew.</span>
-        <For each={agents()}>{agent => <div class="om-team__row">
-            <input class="om-input" aria-label="Agent name" maxlength={60} value={agent.name}
-                onChange={e => { const name = e.currentTarget.value.trim() || agent.name; e.currentTarget.value = name; void change(agent.id, {name}); }} />
-            <div class="om-team__select" title={models().find(m => m.id === agent.modelId)?.modelKey}>
-                <span>{models().find(m => m.id === agent.modelId)?.displayName ?? "Choose model"}</span>
-                <select class="om-input" aria-label={agent.name + " model"} value={agent.modelId}
-                onChange={e => void change(agent.id, {modelId:e.currentTarget.value})}>
-                <Show when={!models().some(m => m.id === agent.modelId)}><option value="" selected disabled>Choose model</option></Show>
-                <For each={models()}>{model => <option selected={agent.modelId === model.id} value={model.id}>{model.displayName}</option>}</For>
-                </select>
-            </div>
-            <Toggle checked={agent.enabled} onChange={enabled => void change(agent.id, {enabled})} label={agent.enabled ? "On" : "Off"} />
-            <Button size="sm" variant="ghost" aria-label={"Remove " + agent.name} onClick={() => {
-                if (!settings().confirmDestructiveActions || window.confirm("Remove " + agent.name + "?")) void change(agent.id,null);
-            }}><Trash2 size={13} /></Button>
-        </div>}</For>
-    </section>;
-};
-
 const ProviderModelPicker: Component<{ provider: ProviderWithModels }> = (props) => {
     const [query, setQuery] = createSignal("");
     const discovery = () => providersState().discovery[props.provider.id];
@@ -173,7 +138,7 @@ const ProviderCard: Component<{ provider: ProviderWithModels; onEdit: () => void
     return <article class="om-provider-card">
         <header><span class="om-provider-badge"><ProviderMark kind={props.provider.kind} /></span><div><strong>{props.provider.displayName}</strong><span>{props.provider.baseUrl}</span></div><Chip tone={props.provider.status === "reachable" ? "success" : "default"}>{props.provider.status}</Chip></header>
         <div class="om-provider-card__meta"><Chip>{props.provider.kind}</Chip><Chip>{props.provider.models.length} models</Chip><Show when={props.provider.hasCredential}><Chip tone="success">key stored</Chip></Show><Show when={providersState().kinds.find((kind) => kind.kind === props.provider.kind)?.isLocal}><Chip>local</Chip></Show></div>
-        <Show when={props.provider.enabled}><ProviderModelPicker provider={props.provider} /><ProviderTeam provider={props.provider} /></Show>
+        <Show when={props.provider.enabled}><ProviderModelPicker provider={props.provider} /><AgentRoster provider={props.provider} lead={selectedModel()?.providerId === props.provider.id ? selectedModel() : null} /></Show>
         <div class="om-credential-profiles">
             <span class="type-overline">Credential profiles</span>
             <For each={props.provider.credentialProfiles}>{(profile) => <div class="om-credential-profile">

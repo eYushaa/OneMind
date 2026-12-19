@@ -7,6 +7,7 @@ pub(super) struct Member {
     id: String,
     provider_id: String,
     model_id: String,
+    orchestrator_model_id: Option<String>,
     name: String,
     enabled: bool,
 }
@@ -58,17 +59,24 @@ For implementation include "file" in each job, e.g. "file":"src/clock.ts". Write
 }
 
 impl LocalAgentEngine {
-    pub(super) fn team(&self, provider: &str) -> Result<Vec<Member>> {
+    pub(super) fn team(&self, lead: &crate::providers::ModelDescriptor) -> Result<Vec<Member>> {
         let raw = self.db.get_setting("agent.team")?.unwrap_or_default();
         let mut members = serde_json::from_str::<Vec<Member>>(&raw).unwrap_or_default();
         members.retain(|m| {
             m.enabled
                 && !m.id.is_empty()
-                && m.provider_id == provider
+                && match m.orchestrator_model_id.as_deref() {
+                    Some(id) => id == lead.id,
+                    None => m.provider_id == lead.provider_id,
+                }
+                && self
+                    .db
+                    .get_provider(&m.provider_id)
+                    .is_ok_and(|p| p.enabled)
                 && self
                     .db
                     .get_model(&m.model_id)
-                    .is_ok_and(|model| model.enabled && model.provider_id == provider)
+                    .is_ok_and(|model| model.enabled && model.provider_id == m.provider_id)
         });
         Ok(members)
     }
@@ -78,7 +86,6 @@ impl LocalAgentEngine {
         &self,
         app: &AppHandle,
         run_id: &str,
-        connection: &ProviderConnection,
         team: &[Member],
         jobs: Vec<Job>,
         cancel: &CancellationToken,
@@ -92,7 +99,7 @@ impl LocalAgentEngine {
         let parallel = self
             .setting_number("agent.maxParallelAgents", 2)?
             .clamp(1, 16) as usize;
-        let provider = provider_for(ProviderKind::parse(&connection.config.kind)?)?;
+        let mut routes = HashMap::new();
         let mut owners = std::collections::HashSet::new();
         let mut members = Vec::new();
         let mut pending_ids = Vec::new();
@@ -108,8 +115,15 @@ impl LocalAgentEngine {
         for job in &jobs {
             let member = &team[job.agent - 1];
             let model = self.db.get_model(&member.model_id)?;
-            if !model.enabled || model.provider_id != connection.config.id {
+            if !model.enabled || model.provider_id != member.provider_id {
                 return Err(AppError::invalid("Agent model unavailable"));
+            }
+            if !routes.contains_key(&model.provider_id) {
+                let (connection, kind) = self.model_connection(&model)?;
+                routes.insert(
+                    model.provider_id.clone(),
+                    (Arc::new(connection), provider_for(kind)?),
+                );
             }
             let id = new_id();
             let name = format!("{} · {}", member.name, job.role);
@@ -120,7 +134,7 @@ impl LocalAgentEngine {
                 }
                 files.insert(job.agent, file.clone());
             }
-            self.emit(app,run_id,AgentEventKind::ToolCallRequested{tool_call_id:id.clone(),tool_name:name.clone(),arguments:json!({"task":job.task,"model":model.model_key,"file":files.get(&job.agent)})})?;
+            self.emit(app,run_id,AgentEventKind::ToolCallRequested{tool_call_id:id.clone(),tool_name:name.clone(),arguments:json!({"task":job.task,"model":model.model_key,"provider":routes[&model.provider_id].0.config.display_name,"file":files.get(&job.agent)})})?;
             self.team_message(
                 app,
                 run_id,
@@ -167,29 +181,27 @@ impl LocalAgentEngine {
                         as u32,
                     temperature: None,
                 };
-                work.push((agent, model.id.clone(), req));
+                let (connection, provider) = routes[&model.provider_id].clone();
+                let id = model.id.clone();
+                work.push(async move {
+                    let (tx, mut rx) = mpsc::unbounded_channel();
+                    let mut answer = String::new();
+                    let receive = async {
+                        while let Some(event) = rx.recv().await {
+                            if let ProviderEvent::TextDelta { text } = event {
+                                answer.push_str(&text);
+                            }
+                        }
+                    };
+                    let (result, _) = tokio::join!(
+                        provider.stream_completion(&connection, req, tx, cancel.clone()),
+                        receive
+                    );
+                    (agent, id, answer, result)
+                });
             }
             // Model calls overlap. Apply writes one at a time through the normal approval pipeline.
             let pending = stream::iter(work)
-                .map(|(agent, id, req)| {
-                    let provider = provider.clone();
-                    async move {
-                        let (tx, mut rx) = mpsc::unbounded_channel();
-                        let mut answer = String::new();
-                        let receive = async {
-                            while let Some(event) = rx.recv().await {
-                                if let ProviderEvent::TextDelta { text } = event {
-                                    answer.push_str(&text);
-                                }
-                            }
-                        };
-                        let (result, _) = tokio::join!(
-                            provider.stream_completion(connection, req, tx, cancel.clone()),
-                            receive
-                        );
-                        (agent, id, answer, result)
-                    }
-                })
                 .buffer_unordered(parallel)
                 .collect::<Vec<_>>();
             let remaining =
@@ -215,7 +227,7 @@ impl LocalAgentEngine {
                     run.workspace_id.as_deref(),
                     &run.conversation_id,
                     run_id,
-                    &connection.config.id,
+                    &team[agent - 1].provider_id,
                     &id,
                     &u,
                     cost,

@@ -46,9 +46,21 @@ fn film_four_agents() {
         .unwrap();
     let team: Vec<_> = ["Ada", "Milo", "Leo", "Ivy"]
         .iter()
-        .map(
-            |n| json!({"id":n,"providerId":provider.id,"modelId":model.id,"name":n,"enabled":true}),
-        )
+        .enumerate()
+        .map(|(i, n)| {
+            let mut worker = provider.clone();
+            worker.id = new_id();
+            worker.display_name = format!("Worker {i}");
+            worker.is_default = false;
+            worker.base_url = Some(format!("http://{}/worker-{i}/v1", listener.local_addr().unwrap()));
+            db.save_provider(&worker, None, || Ok(())).unwrap();
+            let mut assigned = model.clone();
+            assigned.id = new_id();
+            assigned.provider_id = worker.id.clone();
+            assigned.model_key = format!("agent-{i}");
+            db.upsert_model(&assigned).unwrap();
+            json!({"id":n,"orchestratorModelId":model.id,"providerId":worker.id,"modelId":assigned.id,"name":n,"enabled":true})
+        })
         .collect();
     db.set_setting("agent.team", &json!(team).to_string(), "global")
         .unwrap();
@@ -89,12 +101,12 @@ fn film_four_agents() {
 
             let payload: Value = serde_json::from_str(&body).unwrap();
             let last = payload["messages"].as_array().unwrap().last().unwrap();
-            let demo: Value = serde_json::from_str(include_str!("echo.json")).unwrap();
+            let demo: Value = serde_json::from_str(include_str!("relay.json")).unwrap();
             let mut jobs = json!([
-              {"agent":1,"role":"HTML","task":"Build the concert page and ticket"},
-              {"agent":2,"role":"CSS","task":"Design the poster and seat map"},
-              {"agent":3,"role":"JavaScript","task":"Calculate ticket totals"},
-              {"agent":4,"role":"Controls","task":"Connect seats to the ticket preview"}
+              {"agent":1,"role":"HTML","task":"Build the dispatch dashboard"},
+              {"agent":2,"role":"CSS","task":"Style the map and stop list"},
+              {"agent":3,"role":"JavaScript","task":"Find the shortest round trip"},
+              {"agent":4,"role":"Controls","task":"Connect routing, ETAs and CSV export"}
             ]);
             for k in 0..4 {
                 jobs[k]["file"] = demo["files"][k].clone();
@@ -109,6 +121,8 @@ fn film_four_agents() {
                         .iter()
                         .position(|j| j["task"] == *msg)
                         .unwrap();
+                    assert!(headers.starts_with(&format!("POST /worker-{k}/v1/chat/completions ")));
+                    assert_eq!(payload["model"], format!("agent-{k}"));
                     let peer = k ^ 1;
                     let mut action = json!({"report":demo["files"][k]});
                     if turn > 4 {
@@ -116,7 +130,7 @@ fn film_four_agents() {
                         let mail: Value = serde_json::from_str(raw).unwrap();
                         assert_eq!(mail[0]["message"], demo["messages"][peer]);
                         if k == 3 {
-                            assert_eq!(mail[0]["file"], "pricing.js");
+                            assert_eq!(mail[0]["file"], "route.js");
                         }
                     }
                     // Leo implements the requested API before replying. Ivy waits for that reply.
@@ -131,7 +145,7 @@ fn film_four_agents() {
                 }
                 _ => {
                     assert!(body.contains("discussion"));
-                    json!({"content":"Echo is ready. Pick two seats and preview your tickets."})
+                    json!({"content":"Relay is ready. Optimize the run and export the manifest."})
                 }
             };
             let first = format!("data: {}\n\n", json!({"choices":[{"delta":delta}]}));
@@ -147,6 +161,9 @@ fn film_four_agents() {
         Arc::new(UnavailableSecretStore),
         std::env::temp_dir(),
     );
+    assert_eq!(engine.team(&model).unwrap().len(), 4);
+    let other = db.get_model(team[0]["modelId"].as_str().unwrap()).unwrap();
+    assert!(engine.team(&other).unwrap().is_empty());
     assert!(tokio::runtime::Handle::try_current().is_err());
     let id = engine
         .start(
@@ -155,7 +172,7 @@ fn film_four_agents() {
                 conversation_id: conversation.id.clone(),
                 workspace_id: None,
                 prompt:
-                    "Build a concert site with seat selection and live pricing. One price, $48 per seat."
+                    "Build a delivery planner with route optimization and CSV export. Return to depot."
                         .into(),
                 mode: AgentMode::Agent,
                 model_id: Some(model.id),
@@ -174,7 +191,7 @@ fn film_four_agents() {
         for event in db.list_agent_events(&id).unwrap() {
             if let AgentEventKind::ApprovalRequested { approval } = event.payload {
                 if approved.insert(approval.id.clone()) {
-                    assert!(["index.html", "style.css", "pricing.js", "seats.js"]
+                    assert!(["index.html", "style.css", "route.js", "dispatch.js"]
                         .contains(&approval.arguments["path"].as_str().unwrap()));
                     engine
                         .resolve_approval(
@@ -202,7 +219,7 @@ fn film_four_agents() {
             .count(),
         4
     );
-    let demo: Value = serde_json::from_str(include_str!("echo.json")).unwrap();
+    let demo: Value = serde_json::from_str(include_str!("relay.json")).unwrap();
     for (k, name) in demo["files"].as_array().unwrap().iter().enumerate() {
         let file = name.as_str().unwrap();
         let body = std::fs::read_to_string(folder.join(file)).unwrap();

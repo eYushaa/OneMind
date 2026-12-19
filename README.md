@@ -14,13 +14,13 @@ Give your team a brief. Watch agents trade ideas, share code and build together 
 
 </div>
 
-https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
+https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
-## From a brief to a concert website
+## One team across providers
 
-The lead model assigns roles to assistants on the same provider. In Agent mode each can write its own file. Assistants can ask one another questions, share interfaces and hand off work. Follow the conversation in the right panel under **Crew**.
+Choose the orchestrator, click the agent count under its name and use **Add agent**. Each teammate can use a different provider and model. Follow handoffs in **Crew**.
 
-The demo replays local AI messages and shows four agents building a concert site with seat selection, live pricing and a ticket preview. The parallel typing scene animates excerpts from the final code. Open the sample with its CSS and JavaScript files in the same folder → [Echo](film/index.html)
+The demo replays local AI messages and animates code from a delivery planner. Compare 120 possible routes, change the stops and export a CSV manifest. → [Relay](film/index.html)
 
 ![OneMind](brag-output/composition/assets/room4.png)
 
@@ -45,12 +45,12 @@ npm run build:windows
 ## Your first session
 
 1. Choose a project folder. In **Settings → Providers**, connect a provider and refresh its models. Select a model in chat.
-2. Add assistants under that provider and choose a model for each. Ask the lead to divide a project into independent tasks. You can add agents as needed. Up to 16 model calls can run in parallel. Each round may incur provider charges. File actions use the workspace permission settings.
+2. Click the agent count beneath the selected orchestrator and choose a model for each. Ask the lead to divide a project into independent tasks. You can add agents as needed. Up to 16 model calls can run in parallel. Each round may incur provider charges. File actions use the workspace permission settings.
 3. Use `/web` to research a topic. **Settings → Permissions → Web access → Ask** lets you review the query before sending it.
 
 ## Data and permissions
 
-Conversations stay in local SQLite storage. API keys use the system credential vault. Cloud models receive the prompts and context you send. Web search sends queries to external services. For local inference, connect Ollama or LM Studio.
+Conversations stay in local SQLite storage. API keys use the system credential vault. Each selected provider can receive delegated tasks, file contents and peer replies. Usage is billed separately by provider. Web search sends queries to external services. For local inference, connect Ollama or LM Studio.
 
 ## Development
 

@@ -14,13 +14,13 @@ Confiez un projet à votre équipe et suivez sur votre ordinateur les échanges 
 
 </div>
 
-https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
+https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
-## De l’idée à la billetterie
+## Une équipe, plusieurs fournisseurs
 
-Le modèle principal répartit les rôles entre les assistants du même fournisseur. En mode Agent, chacun peut écrire son propre fichier. Suivez leurs questions et leurs échanges dans **Crew**, à droite.
+Choisissez le modèle principal et cliquez sur le nombre d’agents sous son nom. Avec **Add agent**, choisissez un fournisseur et un modèle pour chaque agent. Suivez les échanges dans **Crew**.
 
-La démo rejoue les échanges générés par une IA locale et montre quatre agents qui créent une billetterie avec choix des places et calcul du prix. La saisie animée reprend des extraits du code final. Conservez les fichiers CSS et JavaScript dans le même dossier → [Echo](../../film/index.html)
+La démo reprend des dialogues générés en local et anime le code d’un planificateur de tournées. Comparez 120 itinéraires, modifiez les arrêts et exportez la liste au format CSV. → [Relay](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## Première session
 
 1. Ouvrez le dossier du projet. Dans **Settings → Providers**, connectez un fournisseur, actualisez la liste des modèles et choisissez un modèle dans le chat.
-2. Ajoutez des assistants chez ce fournisseur et choisissez un modèle pour chacun. Demandez à l’agent principal de répartir les tâches indépendantes. Ajoutez autant d’agents que nécessaire. Jusqu’à 16 appels peuvent s’exécuter en parallèle. Chaque tour peut être facturé. Les autorisations du projet s’appliquent aux fichiers.
+2. Choisissez un fournisseur et un modèle pour chaque agent. Demandez à l’agent principal de répartir les tâches indépendantes. Ajoutez autant d’agents que nécessaire. Jusqu’à 16 appels peuvent s’exécuter en parallèle. Chaque tour peut être facturé. Les autorisations du projet s’appliquent aux fichiers.
 3. Utilisez `/web` pour vos recherches. Avec **Settings → Permissions → Web access → Ask**, vous pouvez vérifier chaque requête avant son envoi.
 
 ## Données et autorisations

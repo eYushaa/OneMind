@@ -1,3 +1,4 @@
+import { AgentRoster } from "./AgentRoster";
 import { ProviderMark } from "./ProviderMark";
 /**
  * Message composer with live model/mode/permission selection, native file
@@ -89,12 +90,20 @@ export const Composer: Component<ComposerProps> = (props) => {
 
     const fetching = () => Object.values(providersState().discovery).some((item) => item.loading);
     const modelPlaceholder = () => enabledModels().length ? "Choose a model" : fetching() ? "Loading models…" : "No model selected";
+    let teamDialog!: HTMLDialogElement;
+    const lead = createMemo(() => {
+        const roles = settings().roleAssignments;
+        const override = mode() === "plan" ? roles.planning : mode() === "review" ? roles.review : null;
+        return enabledModels().find(m => m.id === (override ?? roles.main)) ?? selectedModel();
+    });
+    const leadProvider = () => providersState().items.find(p => p.id === lead()?.providerId);
     const teamLabel = createMemo(() => {
-        const provider = selectedModel()?.providerId;
-        if (!provider) return "";
-        const models = new Set(enabledModels().filter(m => m.providerId === provider).map(m => m.id));
+        const model = lead();
+        if (!model) return "";
+        const models = new Map(enabledModels().map(m => [m.id, m.providerId]));
         const count = settings().team.filter(a =>
-            a.enabled && a.id && a.providerId === provider && models.has(a.modelId)
+            a.enabled && a.id && models.get(a.modelId) === a.providerId &&
+            (a.orchestratorModelId ? a.orchestratorModelId === model.id : a.providerId === model.providerId)
         ).length;
         return count === 1 ? "1 agent" : count + " agents";
     });
@@ -368,6 +377,15 @@ export const Composer: Component<ComposerProps> = (props) => {
 
     return (
         <div class={outerClass()}>
+            <dialog ref={teamDialog} class="om-crew-dialog" aria-label="Orchestrator team">
+                <Show when={leadProvider()}>{p => <>
+                    <header><ProviderMark kind={p().kind} />
+                        <div><small>Orchestrator · {p().displayName}</small><strong>{lead()?.displayName}</strong></div>
+                        <button type="button" onClick={() => teamDialog.close()}>Done</button>
+                    </header>
+                    <AgentRoster provider={p()} lead={lead()} />
+                </>}</Show>
+            </dialog>
             <div class="om-composer__inner">
                 <Show when={menuOpen() !== "none"}>
                     <ComposerMenu
@@ -522,9 +540,9 @@ export const Composer: Component<ComposerProps> = (props) => {
                                 {selectedModel()?.displayName ?? modelPlaceholder()}
                             </span>
                             <Show when={selectedModel()}>
-                                <span class="om-composer__team" role="status">
-                                    <span>{selectedProvider()?.displayName}</span> · {teamLabel()}
-                                </span>
+                                <button type="button" class="om-composer__team" aria-label="Manage agent team" aria-haspopup="dialog" onClick={() => teamDialog.showModal()}>
+                                    <span>{leadProvider()?.displayName}</span> · {teamLabel()} <ChevronDown size={10} />
+                                </button>
                             </Show>
                         </span>
                         <ChevronDown size={13} stroke-width={1.75} />

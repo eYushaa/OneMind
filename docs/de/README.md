@@ -14,13 +14,13 @@ Gib deinem Team eine Aufgabe und verfolge auf deinem Desktop, wie die Agenten Id
 
 </div>
 
-https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
+https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
-## Von der Idee zur Ticketseite
+## Ein Team mit mehreren Anbietern
 
-Das leitende Modell verteilt Aufgaben an Assistenten desselben Anbieters. Im Agent-Modus kann jeder eine eigene Datei schreiben. Fragen, Absprachen und Übergaben erscheinen rechts unter **Crew**.
+Wähle das leitende Modell und klicke darunter auf die Anzahl der Agenten. Mit **Add agent** kannst du für jeden Agenten einen eigenen Anbieter und ein Modell wählen. Verfolge die Übergaben in **Crew**.
 
-Die Demo zeigt vier Agenten beim Bau einer Konzertseite mit Sitzwahl und Preisberechnung. Sie spielt lokal erzeugte KI-Nachrichten ab und animiert Auszüge aus dem fertigen Code. Lass die CSS- und JavaScript-Dateien im selben Ordner → [Echo](../../film/index.html)
+Die Demo zeigt lokale KI-Dialoge und animierten Code für einen Tourenplaner. Vergleiche 120 Routen, ändere die Stopps und exportiere die Liste als CSV. → [Relay](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## Erste Schritte
 
 1. Öffne einen Projektordner. Verbinde unter **Settings → Providers** einen Anbieter, aktualisiere die Modellliste und wähle im Chat ein Modell.
-2. Füge diesem Anbieter Assistenten hinzu und wähle für jeden ein Modell. Bitte den leitenden Agenten, das Projekt in unabhängige Aufgaben aufzuteilen. Du kannst weitere Agenten hinzufügen. Bis zu 16 Modellaufrufe laufen parallel. Jede Runde kann Kosten verursachen. Für Dateien gelten die Berechtigungen des Arbeitsbereichs.
+2. Wähle für jeden Agenten einen Anbieter und ein Modell. Bitte den leitenden Agenten, das Projekt in unabhängige Aufgaben aufzuteilen. Du kannst weitere Agenten hinzufügen. Bis zu 16 Modellaufrufe laufen parallel. Jede Runde kann Kosten verursachen. Für Dateien gelten die Berechtigungen des Arbeitsbereichs.
 3. Mit `/web` startest du eine Recherche. Unter **Settings → Permissions → Web access → Ask** kannst du die Anfrage vor dem Versand prüfen.
 
 ## Daten und Berechtigungen

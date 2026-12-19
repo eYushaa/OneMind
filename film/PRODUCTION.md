@@ -1,16 +1,16 @@
-# OneMind · Echo
+# OneMind · Relay
 
 [Watch the film](../README.md#onemind) · [Poster](../brag-output/brag.jpg) · [Storyboard](../brag-output/brag-plan.md) · [Brief](../brag-output/composition-brief.md) · [Share copy](../brag-output/share-copy.txt)
 
-This 49-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Echo. Keep style.css, pricing.js and seats.js beside it. It works offline.
+This 49-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Relay. Keep style.css, route.js and dispatch.js beside it. It works offline.
 
 ## What is on screen
 
-The model menu uses a sample catalog with two OpenAI assistants and four NVIDIA assistants. The composer counts enabled agents whose configured models are available under the selected provider. The count describes the available team, independent of how many tasks are running. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the ticket site and poster for the film. The prompt and question are staged inputs. The permission card is a crop of the collapsed application view. The capture checks its height, expands the code, tests invalid input and returns to the collapsed state.
+The sample menu shows NVIDIA as orchestrator with agents from OpenAI, NVIDIA, OpenRouter and Ollama. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the route planner and map for the film. The prompt and question are staged inputs. The permission card is a crop of the collapsed application view. The capture checks its height, expands the code, tests invalid input and returns to the collapsed state.
 
-The film uses a repeatable test provider with [recorded material](echo.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under the active provider. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
+The film uses a repeatable test provider with [recorded material](relay.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under each individual agent. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
 
-At 00:29 Ivy asks how to price the selection. Leo writes pricing.js and sends the function name. Ivy writes seats.js after the test verifies the incoming message and filename. The animation shows the array with B5 and B6 selected. The site capture tests blocked seats, a $48 subtotal, a $96 ticket preview, deselection and an empty basket. The preview is local and does not issue tickets.
+At 00:29 Ivy asks Leo for a routing function. The integration test sends requests to four distinct local endpoints and checks the model and path for each call. Ivy waits for Leo’s message and filename before writing dispatch.js. The animation condenses the search function. Relay evaluates all 120 permutations of five stops using grid distance on an illustrative map. The capture checks the return trip, changes a stop and verifies CSV export.
 
 The four-way typing scene animates excerpts from the final files. It does not measure generation speed. The Crew tab and site are captures of the running UI. Camera moves, timing and pointer motion are added in the composition. The model picker illustrates available providers. No hosted model was queried.
 

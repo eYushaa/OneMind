@@ -1,40 +1,33 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Echo · Solar Drift</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Route planner</title>
 <link rel="stylesheet" href="style.css">
-<header><b>✳ echo</b><span>Concerts　 /　 San Francisco</span><small>Ticket preview</small></header>
+<header>
+  <b><i>↗</i> Relay</b>
+  <span>Dispatch　 /　 Route planner</span>
+  <button id="reset">↺　Reset</button>
+</header>
 <main>
-  <article>
-    <div class="sky"></div>
-    <strong>Solar<br>Drift</strong>
-    <aside>LIVE<br>IN SF</aside>
-    <footer>PIER 19 <span>JUL 18　 /　 8 PM</span></footer>
-  </article>
   <section>
-    <label>01　 /　 SEAT SELECTION</label>
-    <h1>Pick your seats.</h1>
-    <p>Solar Drift　 ·　 Pier 19　 ·　 July 18</p>
-    <div class="stage">STAGE</div>
-    <div id="map"></div>
-    <div class="key">○　Open　　 <em>●　Selected</em>　　 <i>●　Taken</i></div>
-    <hr>
-    <div class="row"><span id="choice">$48 per seat</span><output>$0</output></div>
-    <button id="preview" disabled>Preview tickets　↗</button>
+    <small>THURSDAY　 /　 09:00</small>
+    <h1>Morning run</h1>
+    <p id="summary"></p>
+    <div id="stops"></div>
+    <div id="metrics"></div>
+    <button id="optimize">Optimize route　↗</button>
+    <button id="save" hidden>Export manifest　↓</button>
   </section>
-  <section hidden id="tickets">
-    <label>02　 /　 TICKET PREVIEW</label>
-    <h1>See you there.</h1>
-    <div class="pass">
-      <b>✳ echo</b><h2>Solar Drift</h2>
-      <p>Pier 19　 /　 July 18　 /　 8 PM</p>
-      <h3></h3><div class="bars"></div>
-      <small>DEMO　 /　 NOT VALID FOR ENTRY</small>
-    </div>
-    <button id="back">←　Change seats</button>
-  </section>
+  <figure>
+    <svg viewBox="0 0 840 740" aria-label="Delivery route">
+      <g id="streets"></g>
+      <g id="route"></g>
+    </svg>
+    <div id="badge"></div>
+    <footer>Port Verde　 ·　 Simulated city map</footer>
+  </figure>
 </main>
-<script src="pricing.js"></script>
-<script src="seats.js"></script>
+<script src="route.js"></script>
+<script src="dispatch.js"></script>
 </html>

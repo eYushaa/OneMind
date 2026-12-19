@@ -119,11 +119,12 @@ export async function saveProvider(args: SaveProviderArgs): Promise<ProviderWith
 }
 
 export async function deleteProvider(id: string): Promise<boolean> {
+    const leadIds = new Set(allModels().filter(m => m.providerId === id).map(m => m.id));
     setState({ busyId: id, error: null });
     try {
         await backendDeleteProvider(id);
-        if (settings().team.some(agent => agent.providerId === id))
-            await updateSettings({team:settings().team.filter(agent => agent.providerId !== id)});
+        const team = settings().team.filter(a => a.providerId !== id && !leadIds.has(a.orchestratorModelId ?? ""));
+        if (team.length !== settings().team.length) await updateSettings({ team });
         pending.delete(id);
         setState(produce((draft) => { delete draft.discovery[id]; }));
         setState(produce((draft) => { draft.items = draft.items.filter((item) => item.id !== id); }));

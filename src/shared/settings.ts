@@ -190,7 +190,7 @@ export interface SettingsDocument {
     maxTokens: number;
     maxSeconds: number;
     roleAssignments: ModelRoleAssignments;
-    team: { id: string; providerId: string; modelId: string; name: string; enabled: boolean }[];
+    team: { id: string; orchestratorModelId?: string; providerId: string; modelId: string; name: string; enabled: boolean }[];
     maxParallelAgents: number;
     includeAgentsMd: boolean;
     autoCompactContext: boolean;
@@ -553,6 +553,7 @@ export function coerceSettings(
         team: (() => {
             const rows = get(SETTING_KEYS.team);
             return Array.isArray(rows) ? rows.filter(row => row && typeof row.id === "string" &&
+                (row.orchestratorModelId === undefined || typeof row.orchestratorModelId === "string") &&
                 typeof row.providerId === "string" && typeof row.modelId === "string" &&
                 typeof row.name === "string" && typeof row.enabled === "boolean") : [];
         })(),

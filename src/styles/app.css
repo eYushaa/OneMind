@@ -2521,3 +2521,33 @@ div.om-thinking { display: flex; align-items: center; gap: 8px; }
 
 .om-provider-mark { width: 16px; height: 16px; object-fit: contain; flex: none; }
 :is([data-theme="dark"],[data-theme="true-black"]) .om-provider-mark:is([data-kind="ollama"],[data-kind="anthropic"],[data-kind="openai"],[data-kind="lm-studio"],[data-kind="groq"]) { filter: invert(1); }
+
+button.om-composer__team {
+    position: relative;
+    z-index: 1;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    align-items: center;
+}
+button.om-composer__team:hover { color: var(--accent-strong); }
+.om-crew-dialog {
+    margin: auto;
+    width: min(640px, 94vw);
+    max-height: 85vh;
+    padding: 22px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    box-shadow: 0 16px 70px #17132924;
+}
+.om-crew-dialog::backdrop { background: #1b192431; }
+.om-crew-dialog header { display:flex; gap:12px; align-items:center; padding-bottom:18px; }
+.om-crew-dialog header div { display:grid; gap:3px; flex:1; min-width:0; overflow-wrap:anywhere; }
+.om-crew-dialog header strong { font-size:18px; }
+.om-crew-dialog header small { color:var(--text-secondary); }
+.om-crew-dialog header button { background:var(--text-primary); color:var(--surface-raised); border:0; padding:8px 16px; border-radius:10px; cursor:pointer; }
+.om-crew-dialog .om-team { border-bottom:0; padding-bottom:0; gap:12px; }
+.om-crew-dialog .om-team__row { padding:5px 0; }

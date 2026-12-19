@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>OneMind — From a brief to the box office</title>
+<html lang="en"><head><meta charset="utf-8"><title>OneMind — A living workspace for AI agents</title>
 <style>
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900}
 body{background:white;margin:0}canvas{display:block}
@@ -10,7 +10,7 @@ body{background:white;margin:0}canvas{display:block}
 </main>
 <script>
 const c=document.querySelector('canvas').getContext('2d'),images={}
-for(const key of 'icon echo one two ticket studio models compose brief question task1 task2 task3 task4 permission delivered room0 room1 room2 room3 room4'.split(' ')){
+for(const key of 'icon relay fast changed revised teamBefore teamMenu teamAfter studio models compose brief question task1 task2 task3 task4 permission delivered room0 room1 room2 room3 room4'.split(' ')){
   const img=new Image(); images[key]=img;img.src='assets/'+key+'.png'
 }
 const ink='#15171d',soft='#626876',accent='#695998',line='#e5e6eb',tau=2*Math.PI
@@ -60,7 +60,7 @@ function pointer(x,y,time){
 function badge(index,name,x=960,y=100){
  label(index+'    /    '+name,x,y,24,620,soft,'center',.095)
 }
-const files=["index.html","style.css","pricing.js","seats.js"]
+const files=["index.html","style.css","route.js","dispatch.js"]
 const people=['Ada','Milo','Leo','Ivy']
 const tones=['#ad6445','#46766e','#5a62a1','#795972']
 function orbit(p,radius){
@@ -72,13 +72,13 @@ function orbit(p,radius){
   },theta*.08)
  }
 }
-const dialog=["The user's 'tiny request' could fill a stadium.","Charge 'em for front row seats.","Ivy, use `totalFor(seats)` from pricing.js, two seats cost $96.","Leo, how do I calculate the total for selected seats?"],api="const price = 48\nfunction totalFor(seats) {\n  return seats.length * price\n}"
+const dialog=["Calling a delivery platform a 'tiny map' is like saying your car is just a wheel.","Now, how about we drive the van next time?","Use bestRoute(stops) from route.js.","Leo, which function returns the shortest route?"],api="function bestRoute(stops) {\n  let best = stops.slice()\n  // Compare every stop order\n  visit([], stops)\n  return best\n}"
 function handoff(t){
  const enter=pop(t/.66),exit=between(t,15.55,16.32)
  const reply=pop((t-7.25)/.65),linked=between(t,10.9,11.92)
  const progress=between(t,11.9,13.28),result=between(t,13.1,13.95)
  group(960,540+68*(1-enter)-48*exit,1,enter*(1-exit),()=>{
-   intro('Two seats. One total.',0,-406,86,t)
+   intro('Five stops. 120 possible routes.',0,-406,86,t)
    const bubble=(i,str,y,p)=>{
      group(0,y+32*(1-p),1,p,()=>{
        plate(-704,-56,1408,112,35,i===3?'#f5f2f6':'#eff1f8')
@@ -88,7 +88,7 @@ function handoff(t){
    }
    bubble(3,dialog[3],-244,pop((t-.45)/.58))
    const js=(str,x,y,color=ink)=>{
-     c.font='30px Consolas, monospace';c.textAlign='left';c.textBaseline='middle';c.letterSpacing='0px'
+     c.font='27px Consolas, monospace';c.textAlign='left';c.textBaseline='middle';c.letterSpacing='0px'
      c.fillStyle=color;c.fillText(str,x,y)
      return c.measureText(str).width
    }
@@ -100,18 +100,18 @@ function handoff(t){
        label(files[i],350,-102,30,480,soft,'right')
        plate(-351,-53,702,2,1,line)
        if(ivy){
-         js('const seats = ["B5", "B6"]',-348,-4,soft)
-         const x=-348+js('const total = ',-348,52)
-         const call='totalFor(seats)',n=Math.floor(call.length*unit((t-11.82)/1.3))
+         js('// Find the shortest round trip',-348,-4,soft)
+         const x=-348+js('const order = ',-348,52)
+         const call='bestRoute(stops)',n=Math.floor(call.length*unit((t-11.82)/1.3))
          plate(x-6,26,337,49,10,'#f2f1f7')
          const w=js(call.slice(0,n),x,52,accent)
          if(!result&&Math.cos(t*8)>0)plate(x+w+2,33,3,36,1,accent)
          group(-348,111,1,1-linked,()=>label('Waiting for Leo',0,0,25,490,soft,'left',0))
-         group(-348,111,1,result,()=>label('$96',0,0,29,610,'#387263','left',0))
+         group(-348,111,1,result,()=>label('21.7 km',0,0,29,610,'#387263','left',0))
        }else{
          const code=api.slice(0,Math.floor(api.length*unit((t-2.65)/4.03)))
          code.split('\n').forEach((row,j)=>{
-           const w=js(row,-351,-18+j*37,j===0?accent:ink)
+           const w=js(row,-351,-18+j*27,j===0?accent:ink)
            if(j===code.split('\n').length-1&&code.length<api.length)plate(-350+w,-34+j*37,3,32,1,accent)
          })
        }
@@ -119,60 +119,62 @@ function handoff(t){
    }
    group(lerp(-535,590,linked),64+143*Math.sin(linked*Math.PI),1,Math.sin(linked*Math.PI),()=>{
       plate(-143,-37,286,74,23,accent,20)
-      label('totalFor',0,0,33,570,'white')
+      label('bestRoute',0,0,33,570,'white')
    })
    group(0,0,1,1-result,()=>bubble(2,dialog[2].replaceAll('`',''),310,reply))
    group(0,310,1,result,()=>{
-      label('2 × $48',-160,0,62,570,soft,'right')
+      label('32.9 km',-160,0,62,570,soft,'right')
       label('→',0,0,71,480,accent)
-      label('$96',155,0,88,640,ink,'left')
+      label('21.7 km',155,0,88,640,ink,'left')
    })
  })
 }
 
 function story(time){
- const stops=[[0,0],[3.34,4.18],[5.65,7],[7.45,9.48],[8.75,11.36],[10.13,11.87],[12.8,16.36],[14.62,20.84],[17.74,25.92],[21.84,33.27],[24.16,36.99],[29.4,44.46],[38.27,60.59],[45.52,69.2],[49,73]]
+ const stops=[[0,4.18],[3.15,7],[4.76,9.48],[5.94,11.36],[6.75,11.75],[11.62,11.87],[14.49,16.72],[14.62,20.84],[17.74,25.92],[21.84,33.27],[24.16,36.99],[29.4,44.46],[38.27,60.59],[45.52,69.2],[49,73]]
  const j=stops.findIndex(([x])=>x>time)
  const [x0,y0]=stops[j<0?stops.length-2:j-1],[x1,y1]=stops[j<0?stops.length-1:j]
  let t=lerp(y0,y1,(time-x0)/(x1-x0))
  c.fillStyle='#fff';c.fillRect(0,0,1920,1080);c.imageSmoothingQuality='high'
- if(t<4.59){
-   const p=pop(t/.94),out=between(t,3.65,4.59)
-   group(1332-372*out,536,.76+.24*p-.62*out,p*(1-out),()=>{
-      crop('echo',86,157,545,682,-330,-413,660,826,31,48)
-   },.08*(1-p)+.13*out)
-   group(137-90*out,534,1,1-out,()=>{
-      group(112,-266,1,between(t,.05,.54),()=>{mark(-77,0,58);label('OneMind',40,0,40,640)})
-      intro('From brief',0,-70,129,t-.10,'left')
-      intro('to box office.',0,61,128,t-.35,'left',soft)
-      intro('A concert site, built together.',2,239,49,t-.75,'left')
-   })
- }
- if(t>=4.18&&t<7.51){
-    const a=pop((t-4.18)/.73),out=between(t,6.81,7.51)
-    orbit(a,615*(1-a))
-    group(960,539-178*out,1+.125*out,a*(1-out),()=>{
-      mark(0,-171,188)
-      intro('OneMind',0,53,151,t-4.34)
-      intro('One orchestrator. Unlimited agents.',0,212,54,t-4.72,'center',soft)
+ if(time<3.48){
+    const a=pop(time/.84),out=between(time,2.83,3.48)
+    orbit(a,580*(1-a))
+    group(960,540-124*out,1+.05*out,1-out,()=>{
+      mark(0,-184,169+22*a)
+      label('OneMind',0,53,156,640)
+      intro('One orchestrator. Unlimited agents.',0,220,55,time-.34,'center',soft)
     })
  }
- if(t>=7&&t<12.24){
-   const a=pop((t-7)/.73),z=between(t,7.72,8.76),out=between(t,11.74,12.24)
+ if(t>=7&&time<6.85){
+   const a=pop((t-7)/.73),z=between(t,7.72,8.76),out=between(time,6.54,6.85)
    const w=lerp(1434,896,z),h=lerp(949,t>=11.36?187:628,z),mid=lerp(960,1360,z)
-   const cx=lerp(680,t>=11.36?1094:1166,z),cy=lerp(450,t>=11.36?409:478,z),k=lerp(1.055,t>=11.36?4.6667:3.26,z)
+   const cx=lerp(680,t>=11.36?1086:1152,z),cy=lerp(450,t>=11.36?409:478,z),k=lerp(1.055,t>=11.36?4.32:3.26,z)
    group(960,540+220*(1-a),.91+.09*a,a*(1-out),()=>{
      c.translate(-960,-540)
      const key=t<9.48?'studio':t<11.36?'models':'compose'
      crop(key,cx-w/2/k,cy-h/2/k,w/k,h/k,mid-w/2,540-h/2,w,h,37,53)
      group(0,0,1,z,()=>{
        intro('Choose',144,404,108,t-8.34,'left')
-       intro('your model.',144,525,108,t-8.49,'left')
-       intro('See your team.',148,670,49,t-8.78,'left',soft)
+       intro('your lead.',144,525,108,t-8.49,'left')
+       intro('Pick any provider.',148,670,49,t-8.78,'left',soft)
      })
      const pick=between(t,10.02,11.26)
      group(0,0,1,between(t,8.87,9.29)*(1-between(t,11.23,11.36)),()=>pointer(mid+(lerp(1175,1264,pick)-cx)*k,540+(409+75*pick-cy)*k,t-(t<10?9.48:11.36)))
    })
+ }
+ if(time>=6.57&&time<11.91){
+    const a=pop((time-6.57)/.54),out=between(time,11.48,11.91)
+    const key=time<8.1?'teamBefore':time<9.44?'teamMenu':'teamAfter'
+    group(960,540+60*(1-a),.97+.03*a,a*(1-out),()=>{
+       intro('Mix models across providers.',0,-425,81,time-6.57)
+       const z=1.84
+       group(0,67,z,1,()=>{
+          crop(key,361,245,638,410,-319,-205,638,410,19,26)
+          const pick=between(time,8.38,9.38),done=between(time,10.32,11.26)
+          const x=lerp(lerp(844,763,pick),943,done),y=lerp(613-40*pick,291,done)
+          group(x-680,y-450,.64,between(time,7.38,7.94),()=>pointer(0,0,time-(time<8.75?8.1:time<10?9.44:11.35)))
+       })
+    })
  }
  if(t>=11.87&&t<16.72){
    const a=pop((t-11.87)/.73),out=between(t,16.19,16.72)
@@ -180,30 +182,20 @@ function story(time){
      intro('Describe what you want.',0,-244,91,t-12.04)
      const z=2.06,w=780*z,h=105*z
      crop('compose',421,334,780,105,-w/2,-h/2,w,h,35,54)
-     const count=Math.min(57,Math.max(0,Math.floor((t-12.82)/.044)+1))
-     const str='Build a concert site with seat selection and live pricing.'.slice(0,count)
+     const count=Math.min(64,Math.max(0,Math.floor((t-12.82)/.041)+1))
+     const str='Build a delivery planner with route optimization and CSV export.'.slice(0,count)
      c.save();c.font='14px Inter';c.letterSpacing='0px'
      const clip=Math.min(700,17+c.measureText(str).width)
      c.restore()
      if(count>0){
        crop('brief',421,334,780,105,-w/2,-h/2,w,h,35)
-       if(count<57)plate(-w/2+clip*z,-79,(705-clip)*z,55,1,'white')
-       if(count<57)plate(-w/2+clip*z,-72,3,40,1,accent)
+       if(count<64)plate(-w/2+clip*z,-79,(705-clip)*z,55,1,'white')
+       if(count<64)plate(-w/2+clip*z,-72,3,40,1,accent)
      }
      const p=between(t,15.3,16.06)
      group(0,0,1,p,()=>pointer(lerp(520,747,p),lerp(178,-42,p),t-16.12))
-     group(0,232,1,between(t,13.3,14.1),()=>label('Echo   /   C:\\Studio\\Echo',0,0,32,460,soft))
+     group(0,232,1,between(t,13.3,14.1),()=>label('Relay   /   C:\\Studio\\Relay',0,0,32,460,soft))
    })
- }
- if(t>=16.36&&t<21.13){
-    const a=pop((t-16.36)/.7),x=between(t,20.57,21.13)
-    group(960,566+105*(1-a)-142*x,.95+.05*a,a*(1-x),()=>{
-       intro('Set the details together.',0,-366,88,t-16.48)
-       crop('question',437,178,748,231,-752,-177,1504,464,29,48)
-       const p=between(t,18.18,20.1)
-       group(0,0,1,p,()=>pointer(lerp(619,-205,p),lerp(223,-29,p),t-20.35))
-       group(0,0,1,between(t,20.35,20.49),()=>{shape(-717,-73,1435,81,14);c.strokeStyle=accent;c.lineWidth=3;c.stroke()})
-    })
  }
  if(t>=20.84&&t<26.33){
     const a=pop((t-20.84)/.68),gone=between(t,25.71,26.33)
@@ -292,16 +284,18 @@ function story(time){
  if(t>=44.46&&t<60.78)handoff(t-44.46)
  if(time>=38.27&&time<45.88){
     const a=pop((time-38.27)/.46),out=between(time,45.22,45.88)
-    const key=time<40.16?'echo':time<41.39?'one':time<43.03?'two':'ticket'
-    const zoom=between(time,39,40.05)*(1-between(time,43.05,44))
-    const z=1.08+.37*zoom,cx=680+164*zoom,cy=450+75*zoom
-    group(960,540+92*(1-a),.95+.05*a,a*(1-out),()=>{
-       const w=1468+46*zoom,h=972
-       crop(key,cx-w/2/z,cy-h/2/z,w/z,h/z,-w/2,-h/2,w,h,28,40)
-       const seat=between(time,40.45,41.27),buy=between(time,41.79,42.92)
-       const x=lerp(975+51*seat,997,buy)+100*(1-between(time,39.12,40.12))
-       const y=lerp(491,797,buy)+90*(1-between(time,39.12,40.12))
-       group(0,0,1,between(time,39.1,39.6)*(1-between(time,43.1,43.6)),()=>pointer((x-cx)*z,(y-cy)*z,time-(time<40.85?40.16:time<42?41.39:43.03)))
+    const key=time<40.16?'relay':time<42.04?'fast':time<43.03?'changed':'revised'
+    const z=1.08+.02*between(time,39,45)
+    group(960,540+92*(1-a),z*(.95+.05*a),a*(1-out),()=>{
+       crop(key,1,1,1358,898,-679,-449,1358,898,27,32)
+       const focus=between(time,38.85,40.05),edit=between(time,41.25,41.99)*(1-between(time,42.25,42.97))
+       const x=lerp(634,225,focus),y=lerp(475,796,focus)-333*edit
+       group(0,0,1,between(time,38.8,39.3)*(1-between(time,44.18,44.69)),()=>pointer(x-680,y-450,time-(time<41.25?40.16:time<42.6?42.04:time<43.65?43.03:44.12)))
+       const saved=between(time,44.12,44.44)
+       group(0,310+30*(1-saved),1,saved,()=>{
+          plate(-170,-29,340,58,29,ink,15)
+          label('✓   morning-run.csv',0,0,24,540,'white')
+       })
     })
  }
  t-=18
@@ -315,7 +309,7 @@ function story(time){
  }
 }
 let now=0
-const excerpts=["<label>01　 /　 SEAT SELECTION</label>\n    <h1>Pick your seats.</h1>\n    <p>Solar Drift　 ·　 Pier 19　 ·　 July 18</p>\n    <div class=\"stage\">STAGE</div>\n    <div id=\"map\"></div>\n    <div class=\"key\">○　Open　　 <em>●　Selected</em>　　 <i>●　Taken</i></div>\n    <hr>","#map button {\n  padding:0;\n  aspect-ratio:1;\n  background:white;\n  color:#534a73;\n  font-size:13px;\n  border:1.5px solid #c7c2d5;\n  border-radius:11px\n}","const price = 48\n\nfunction totalFor(seats) {\n  return seats.length * price\n}\n\nfunction formatUSD(amount) {\n  return '$' + amount.toLocaleString('en-US')\n}","for (const row of 'ABCD') {\n  for (let n = 1; n <= 10; n++) {\n    const id = row + n\n    const seat = document.createElement('button')\n    seat.disabled = taken.includes(id)\n"]
+const excerpts=["<small>THURSDAY　 /　 09:00</small>\n    <h1>Morning run</h1>\n    <p id=\"summary\"></p>\n    <div id=\"stops\"></div>\n    <div id=\"metrics\"></div>","main {\n display:grid;\ngrid-template-columns:390px minmax(0,1fr);\ngap:22px \n}","function lengthKm(order) {\n  let km = 0, prev = depot\n  for (const stop of order) {\n    km += distance(prev, stop)\n    prev = stop\n  }\n  return km + distance(prev, depot)\n}","const $ = id => document.getElementById(id)\nconst excluded = new Set()\nlet optimized = false\nlet rows = []\nlet seed = 8\nfunction random() {"]
 function draw(time){now=time;if(ready)story(now<.032?2.20:now)}
 let ready=false
 window.addEventListener('hf-seek',e=>draw(e.detail.time))

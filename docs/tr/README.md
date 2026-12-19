@@ -14,13 +14,13 @@ Ekibine ne yapmak istediğini anlat. Ajanların fikir alışverişini, kod payla
 
 </div>
 
-https://github.com/user-attachments/assets/fa4bbba7-80ad-48be-90c1-e008e92f0da9
+https://github.com/user-attachments/assets/98157678-d19e-4536-bc29-0da432763b23
 
-## Dört ajanla bir konser sitesi
+## Farklı sağlayıcılar, tek ekip
 
-Ana model, aynı sağlayıcıdaki ajanlara görev dağıtır. Agent modunda her ajan kendi dosyasını yazabilir. Birbirlerine soru sorabilir, fonksiyon adlarını paylaşabilir ve işi devredebilirler. Sağ paneldeki **Crew** sekmesinden konuşmalarını izleyebilirsin.
+Orkestratörü seç, adının altındaki ajan sayısına tıkla ve **Add agent** ile ekibi kur. Her ajana farklı bir sağlayıcı ve model atayabilirsin. Yazışmaları **Crew** panelinden izle.
 
-Filmde yerel yapay zekâların ürettiği sohbet yeniden oynatılıyor. Dört ajanın paralel kod yazdığı sahne, son koddan kesitlerle canlandırıldı. Koltuk seçimini, anlık fiyat hesabını ve bilet önizlemesini denemek için CSS ve JavaScript dosyalarını aynı klasörde tut → [Echo](../../film/index.html)
+Filmde yerel yapay zekâ mesajları ve kod animasyonlarıyla bir teslimat planlayıcısı geliştiriliyor. 120 olası rotayı karşılaştır, durakları değiştir ve teslimat listesini CSV olarak indir. → [Relay](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 
@@ -45,7 +45,7 @@ npm run build:windows
 ## İlk oturum
 
 1. Proje klasörünü seç. **Settings → Providers** bölümünde bir sağlayıcı bağla ve model listesini yenile. Sohbette bir model seç.
-2. Aynı sağlayıcının altına yardımcılar ekle ve her birine bir model ata. Ana ajandan projeyi bağımsız görevlere bölmesini iste. İhtiyacın kadar ajan ekleyebilirsin. Aynı anda en fazla 16 model çağrısı yapılır. Her tur ek kullanım ücreti doğurabilir. Dosya işlemlerinde çalışma alanının izinleri geçerlidir.
+2. Her ajan için istediğin sağlayıcıyı ve modeli seç. Ana ajandan projeyi bağımsız görevlere bölmesini iste. İhtiyacın kadar ajan ekleyebilirsin. Aynı anda en fazla 16 model çağrısı yapılır. Her tur ek kullanım ücreti doğurabilir. Dosya işlemlerinde çalışma alanının izinleri geçerlidir.
 3. Araştırma yapmak için `/web` kullan. Sorguyu gönderilmeden önce görmek için **Settings → Permissions → Web access → Ask** seçeneğini kullan.
 
 ## Veriler ve izinler
