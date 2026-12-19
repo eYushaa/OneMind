@@ -12,13 +12,13 @@ AI エージェントのチームと一緒にコードを書くデスクトッ�
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## アイデアから動くタイマーへ
+## アイデアからチケット販売サイトへ
 
 メインモデルが同じプロバイダー内のアシスタントに役割を割り当てます。Agent モードでは各自が担当ファイルを書き、質問や引き継ぎを行えます。会話は右側の **Crew** タブに表示されます。
 
-動画では 4 人のエージェントがタイマーを作ります。ローカルモデルの会話を再生し、完成したコードの抜粋で並行入力を表現しています。CSS と JavaScript は HTML と同じフォルダーに置いてください → [Still](../../film/index.html)
+動画では 4 人のエージェントが座席選択と料金計算ができるコンサートサイトを作ります。ローカルモデルの会話を再生し、完成したコードの抜粋で並行入力を表現しています。CSS と JavaScript は HTML と同じフォルダーに置いてください → [Echo](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 

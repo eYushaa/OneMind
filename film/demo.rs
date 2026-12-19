@@ -89,12 +89,12 @@ fn film_four_agents() {
 
             let payload: Value = serde_json::from_str(&body).unwrap();
             let last = payload["messages"].as_array().unwrap().last().unwrap();
-            let demo: Value = serde_json::from_str(include_str!("timer.json")).unwrap();
+            let demo: Value = serde_json::from_str(include_str!("echo.json")).unwrap();
             let mut jobs = json!([
-              {"agent":1,"role":"HTML","task":"Build the layout and alpine view"},
-              {"agent":2,"role":"CSS","task":"Paint the sunrise in CSS"},
-              {"agent":3,"role":"JavaScript","task":"Keep the countdown accurate"},
-              {"agent":4,"role":"Controls","task":"Connect focus, break and reset"}
+              {"agent":1,"role":"HTML","task":"Build the concert page and ticket"},
+              {"agent":2,"role":"CSS","task":"Design the poster and seat map"},
+              {"agent":3,"role":"JavaScript","task":"Calculate ticket totals"},
+              {"agent":4,"role":"Controls","task":"Connect seats to the ticket preview"}
             ]);
             for k in 0..4 {
                 jobs[k]["file"] = demo["files"][k].clone();
@@ -116,7 +116,7 @@ fn film_four_agents() {
                         let mail: Value = serde_json::from_str(raw).unwrap();
                         assert_eq!(mail[0]["message"], demo["messages"][peer]);
                         if k == 3 {
-                            assert_eq!(mail[0]["file"], "timer.js");
+                            assert_eq!(mail[0]["file"], "pricing.js");
                         }
                     }
                     // Leo implements the requested API before replying. Ivy waits for that reply.
@@ -131,7 +131,7 @@ fn film_four_agents() {
                 }
                 _ => {
                     assert!(body.contains("discussion"));
-                    json!({"content":"Still is ready. Open index.html to try Focus and Break."})
+                    json!({"content":"Echo is ready. Pick two seats and preview your tickets."})
                 }
             };
             let first = format!("data: {}\n\n", json!({"choices":[{"delta":delta}]}));
@@ -155,7 +155,7 @@ fn film_four_agents() {
                 conversation_id: conversation.id.clone(),
                 workspace_id: None,
                 prompt:
-                    "Build a focus timer with a mountain sunrise. 25 minutes on, 5 minutes off."
+                    "Build a concert site with seat selection and live pricing. One price, $48 per seat."
                         .into(),
                 mode: AgentMode::Agent,
                 model_id: Some(model.id),
@@ -174,7 +174,7 @@ fn film_four_agents() {
         for event in db.list_agent_events(&id).unwrap() {
             if let AgentEventKind::ApprovalRequested { approval } = event.payload {
                 if approved.insert(approval.id.clone()) {
-                    assert!(["index.html", "style.css", "timer.js", "controls.js"]
+                    assert!(["index.html", "style.css", "pricing.js", "seats.js"]
                         .contains(&approval.arguments["path"].as_str().unwrap()));
                     engine
                         .resolve_approval(
@@ -202,7 +202,7 @@ fn film_four_agents() {
             .count(),
         4
     );
-    let demo: Value = serde_json::from_str(include_str!("timer.json")).unwrap();
+    let demo: Value = serde_json::from_str(include_str!("echo.json")).unwrap();
     for (k, name) in demo["files"].as_array().unwrap().iter().enumerate() {
         let file = name.as_str().unwrap();
         let body = std::fs::read_to_string(folder.join(file)).unwrap();

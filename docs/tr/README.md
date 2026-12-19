@@ -12,13 +12,13 @@ Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## Bir fikirden çalışan bir sayaca
+## Dört ajanla bir konser sitesi
 
 Ana model, aynı sağlayıcıdaki ajanlara görev dağıtır. Agent modunda her ajan kendi dosyasını yazabilir. Birbirlerine soru sorabilir, fonksiyon adlarını paylaşabilir ve işi devredebilirler. Sağ paneldeki **Crew** sekmesinden konuşmalarını izleyebilirsin.
 
-Filmde yerel yapay zekâların ürettiği sohbet yeniden oynatılıyor. Dört ajanın paralel kod yazdığı sahne, son koddan kesitlerle canlandırıldı. Sayacı açarken CSS ve JavaScript dosyalarını aynı klasörde tut → [Still](../../film/index.html)
+Filmde yerel yapay zekâların ürettiği sohbet yeniden oynatılıyor. Dört ajanın paralel kod yazdığı sahne, son koddan kesitlerle canlandırıldı. Koltuk seçimini, anlık fiyat hesabını ve bilet önizlemesini denemek için CSS ve JavaScript dosyalarını aynı klasörde tut → [Echo](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 

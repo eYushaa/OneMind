@@ -54,7 +54,7 @@ const ActivityCard: Component<{ item: ActivityItem }> = (props) => {
             <button type="button" class="om-activity-card__summary" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded()}>
                 <span class="om-activity-card__icon">{ICONS[props.item.kind]()}</span>
                 <span class="om-activity-card__title">{props.item.title}</span>
-                <span class="om-activity-card__target" title={props.item.target}>{props.item.target || props.item.toolName}</span>
+                <span class="om-activity-card__target" title={props.item.target}>{props.item.target || props.item.toolName.replaceAll("_", " ")}</span>
                 <Show when={stats().added + stats().removed > 0}>
                     <span class="om-diff-stat om-diff-stat--add">+{stats().added}</span>
                     <span class="om-diff-stat om-diff-stat--remove">−{stats().removed}</span>
@@ -156,7 +156,11 @@ const ApprovalCard: Component<{ approval: ApprovalRequest }> = (props) => {
                 <strong>Approval required</strong>
                 <Chip tone="warning">{props.approval.risk}</Chip>
             </header>
-            <p><span class="type-mono">{props.approval.toolName}</span> requests permission to continue.</p>
+            <Show when={props.approval.toolName === "create_file"} fallback={
+                <p>Allow OneMind to run <strong>{props.approval.toolName.replaceAll("_", " ")}</strong>?</p>
+            }>
+                <p>Allow OneMind to create <strong>{String(props.approval.arguments.path ?? "this file")}</strong>?</p>
+            </Show>
             <pre class="om-approval__arguments">{JSON.stringify(props.approval.arguments, null, 2)}</pre>
             <Show when={resolution()} fallback={
                 <>

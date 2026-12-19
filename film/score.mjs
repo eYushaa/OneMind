@@ -3,7 +3,7 @@ import {existsSync,readdirSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
-const sr=48000,N=73*sr,L=new Float32Array(N),R=new Float32Array(N)
+const sr=48000,N=49*sr,L=new Float32Array(N),R=new Float32Array(N)
 const base=process.env.ONEMIND_SFX,brag=process.env.BRAG_ASSETS||'.brag/skills/brag/assets'
 const paths=base&&existsSync(base)?readdirSync(base,{recursive:true}):[]
 let seed=27
@@ -36,10 +36,10 @@ function brush(t,amp,kick){
 }
 const harmony=[[43,59,62,64,69],[40,55,59,62,66],[36,55,59,62,64],[38,54,57,62,64],[45,55,60,64,67],[43,57,59,62,67]]
 const tune=[[0,74],[1.5,71],[2,69],[3.5,67],[5,69],[6,71],[8.5,76],[9.5,74],[11,71],[12.5,69],[14,67]]
-for(let b=0;b<30;b++){
- const t=b*2.4+.15,last=b===29
- const [root,...chord]=harmony[[0,2,0,3,0,1,2,3,5,2,4,3,0,1,2,3,0,2,4,3,0,1,2,3,5,2,4,3,3,0][b]]
- const groove=b>=3&&b<28,level=b>=18&&b<25?.68:1
+for(let b=0;b<20;b++){
+ const t=b*2.4+.15,last=b===19
+ const [root,...chord]=harmony[[0,2,0,3,0,1,2,3,5,2,4,3,0,1,2,3,0,2,4,3,0,1,2,3,5,2,4,3,3,0][last?0:b]]
+ const groove=b>=3&&b<18,level=b>=12&&b<16?.68:1
  note(t,root,last?3:1.12,.086*level,0,true)
  if(groove)note(t+1.48,root+7,.7,.056*level,0,true)
  for(const beat of last?[0]:b%2?[0,1.5,3.5]:[0,2.5]){
@@ -74,18 +74,15 @@ function cue(k,t,vol=.2,speed=1,pan=0,len=5){
  const size=Math.min(a.length/speed,len*sr)
  for(let j=0;j<size;j++)mix(Math.round(t*sr)+j,a[Math.floor(j*speed)]*vol*Math.min(1,(size-j)/1500),pan)
 }
-cue('tick',0,.22,1,0,3.7)
-for(const t of [4.16,6.92,11.74,16.32,20.72,25.74,33.12,36.78,44.32,60.42,68.95])cue('sweep',t-.12,.148,.85+rnd()*.38,rnd()-.5)
-for(const t of [9.48,11.36,16.12,20.35,36.55,61.7,64.09,64.7,65.4])cue('click',t,.36,.94+rnd()*.16)
-for(let i=0;i<43;i++)cue(1+Math.floor(rnd()*24),12.82+i*.059,.185+rnd()*.14,1+rnd()*.07,(rnd()-.5)*.42)
-for(let i=0;i<132;i++)cue(1+Math.floor(rnd()*24),26.8+i*.042+.017*rnd(),.07+rnd()*.095,.92+rnd()*.18,(i%4-1.5)*.46)
-for(const t of [16.12,32.49,36.55])cue('space',t,.21,1.32,0,.25)
-for(const [i,t] of [22,22.63,23.26,23.89,38.47,39.86,41.4,42.87].entries())cue('chime',t,.14,[.78,.9,1.05,1.2][i%4],(i%4-1.5)*.2)
-cue('tick',61.68,.21,1,0,2.4)
-for(const [t,count] of [[47.11,64],[56.28,19]])for(let i=0;i<count;i++)cue(1+Math.floor(rnd()*24),t+i*.063,.09+rnd()*.04,1,t<50?-.44:.44)
-cue('click',51.71,.17)
-cue('sweep',55.4,.095,1.17)
-cue('chime',57.97,.095,1.05)
+for(const t of [3.3,5.7,9,12.3,14.65,17.8,21.9,24.15,29.4,38.4,45.6])cue('sweep',t-.1,.125,1.14+rnd()*.32,rnd()-.5)
+for(const t of [7.3,8.69,11.94,14.3,23.91,40.16,41.39,43.03])cue('click',t,.28,.94+rnd()*.16)
+for(const [t,count,step,vol,pan] of [[9.65,57,.033,.18,0],[18.22,95,.033,.082,0],[30.92,54,.038,.122,-.46],[35.56,15,.045,.117,.46]]){
+ for(let i=0;i<count;i++)cue(1+Math.floor(rnd()*24),t+i*step+rnd()*.01,vol*(.7+.62*rnd()),.92+rnd()*.23,pan||(i%4-1.5)*.36)
+}
+for(const t of [11.94,21.56,23.91])cue('space',t,.15,1.28,0,.2)
+for(const [i,t] of [15.17,15.56,15.95,16.34,25.16,26.11,27.24,28.32].entries())cue('chime',t,.105,[.78,.9,1.05,1.2][i%4],(i%4-1.5)*.2)
+cue('sweep',34.99,.09,1.34)
+for(const t of [36.72,40.16,41.39,43.08])cue('chime',t,.095,t<41?1:1.27)
 const data=Buffer.alloc(44+4*N)
 data.write('RIFF');data.writeUInt32LE(data.length-8,4);data.write('WAVEfmt ',8);data.writeUInt32LE(16,16)
 data.writeUInt16LE(1,20);data.writeUInt16LE(2,22);data.writeUInt32LE(sr,24);data.writeUInt32LE(sr*4,28)

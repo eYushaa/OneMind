@@ -1,40 +1,40 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Still — Focus in the mountains</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main>
-    <header><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M2 23 15 5l8 12L31 8l11 15M2 23h40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Still</header>
-    <div class="view">
-      <svg id="landscape" aria-hidden="true" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="light" x2="0" y2="1">
-            <stop stop-color="var(--sky)"/><stop offset=".64" stop-color="var(--horizon)"/><stop offset="1" stop-color="var(--lake)"/>
-          </linearGradient>
-          <radialGradient id="glow"><stop stop-color="#fff8e6"/><stop offset="1" stop-color="#fff2d4" stop-opacity="0"/></radialGradient>
-          <linearGradient id="water" x2="0" y2="1"><stop stop-color="#fff6eb"/><stop offset="1" stop-color="var(--lake)"/></linearGradient>
-        </defs>
-        <rect width="960" height="360" fill="url(#light)"/>
-        <circle cx="490" cy="191" r="206" fill="url(#glow)"/>
-        <circle id="sun" cx="490" cy="143" r="55" fill="var(--sun)"/>
-        <g id="art"></g>
-      </svg>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo · Solar Drift</title>
+<link rel="stylesheet" href="style.css">
+<header><b>✳ echo</b><span>Concerts　 /　 San Francisco</span><small>Ticket preview</small></header>
+<main>
+  <article>
+    <div class="sky"></div>
+    <strong>Solar<br>Drift</strong>
+    <aside>LIVE<br>IN SF</aside>
+    <footer>PIER 19 <span>JUL 18　 /　 8 PM</span></footer>
+  </article>
+  <section>
+    <label>01　 /　 SEAT SELECTION</label>
+    <h1>Pick your seats.</h1>
+    <p>Solar Drift　 ·　 Pier 19　 ·　 July 18</p>
+    <div class="stage">STAGE</div>
+    <div id="map"></div>
+    <div class="key">○　Open　　 <em>●　Selected</em>　　 <i>●　Taken</i></div>
+    <hr>
+    <div class="row"><span id="choice">$48 per seat</span><output>$0</output></div>
+    <button id="preview" disabled>Preview tickets　↗</button>
+  </section>
+  <section hidden id="tickets">
+    <label>02　 /　 TICKET PREVIEW</label>
+    <h1>See you there.</h1>
+    <div class="pass">
+      <b>✳ echo</b><h2>Solar Drift</h2>
+      <p>Pier 19　 /　 July 18　 /　 8 PM</p>
+      <h3></h3><div class="bars"></div>
+      <small>DEMO　 /　 NOT VALID FOR ENTRY</small>
     </div>
-    <nav aria-label="Session type">
-      <button aria-pressed="true">Focus</button>
-      <button aria-pressed="false">Break</button>
-    </nav>
-    <output aria-live="off">25:00</output>
-    <footer>
-      <button id="start">Start</button>
-      <button id="reset" aria-label="Reset" title="Reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </footer>
-  </main>
-  <script src="timer.js"></script>
-  <script src="controls.js"></script>
-</body>
+    <button id="back">←　Change seats</button>
+  </section>
+</main>
+<script src="pricing.js"></script>
+<script src="seats.js"></script>
 </html>

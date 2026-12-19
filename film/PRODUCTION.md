@@ -1,18 +1,18 @@
-# OneMind · Still
+# OneMind · Echo
 
 [Watch the film](../README.md#onemind) · [Poster](../brag-output/brag.jpg) · [Storyboard](../brag-output/brag-plan.md) · [Brief](../brag-output/composition-brief.md) · [Share copy](../brag-output/share-copy.txt)
 
-This 73-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Still. Keep style.css, timer.js and controls.js beside it. It works offline.
+This 49-second demo uses the [Brag](https://github.com/latent-spaces/brag) workflow and a local [Hyperframes](https://github.com/heygen-com/hyperframes) composition. Open [index.html](index.html) in a browser to run Echo. Keep style.css, pricing.js and seats.js beside it. It works offline.
 
 ## What is on screen
 
-The model menu uses a sample catalog. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the timer and landscape for the film. The prompt and question are staged inputs. The permission view is condensed.
+The model menu uses a sample catalog. Four local Qwen2.5 1.5B Instruct sessions generated the dialogue. We selected the exchanges for this replay and authored the ticket site and poster for the film. The prompt and question are staged inputs. The permission view is condensed.
 
-The film uses a repeatable test provider with [recorded material](timer.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under the active provider. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
+The film uses a repeatable test provider with [recorded material](echo.json). Each worker requests its own file creation through the real OneMind engine. The test approves each file in a fresh temporary workspace and verifies the four contents and the message deliveries. In the app, the agents use the models configured under the active provider. Calls may be billed. A batch allows up to six rounds of exchanges, subject to the run's limits.
 
-At 00:44 Ivy asks for a duration. Leo writes timer.js and sends the function name. Ivy writes controls.js only after the test verifies the incoming message and filename. The split screen follows a single Break selection, so the selected mode is shown as its evaluated value. The timer capture checks that Break displays 05:00 and counts down to 04:59.
+At 00:29 Ivy asks how to price the selection. Leo writes pricing.js and sends the function name. Ivy writes seats.js after the test verifies the incoming message and filename. The animation shows the array with B5 and B6 selected. The site capture tests blocked seats, a $48 subtotal, a $96 ticket preview, deselection and an empty basket. The preview is local and does not issue tickets.
 
-The four-way typing scene animates excerpts from the final files. It does not measure generation speed. The Crew tab and timer are captures of the running UI. Camera moves, timing and pointer motion are added in the composition. The model picker illustrates available providers. No hosted model was queried.
+The four-way typing scene animates excerpts from the final files. It does not measure generation speed. The Crew tab and site are captures of the running UI. Camera moves, timing and pointer motion are added in the composition. The model picker illustrates available providers. No hosted model was queried.
 
 ## Render from the included captures
 
@@ -24,13 +24,13 @@ npm ci
 npm run render
 ```
 
-The original score uses electric piano, bass and brushed percussion. For the full mix set ONEMIND_SFX to a local folder containing the clock, kalimba, space bar and sweep recordings, and BRAG_ASSETS to the Brag assets folder with the [keyboard recordings](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) and Kenney click. Without those optional files the renderer synthesizes typing and clicks and skips missing effects. Only the film includes the mixed recordings.
+The original score uses electric piano, bass and brushed percussion. For the full mix set ONEMIND_SFX to a local folder containing the kalimba, space bar and sweep recordings, and BRAG_ASSETS to the Brag assets folder with the [keyboard recordings](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) and Kenney click. Without those optional files the renderer synthesizes typing and clicks and skips missing effects. Only the film includes the mixed recordings.
 
 The render script synthesizes the original score, checks the composition, renders the MP4 and extracts the poster. Frame zero draws the same settled lockup as the poster.
 
 ## Refresh the captures
 
-Run from the repository root after installing the app and film dependencies. This rewrites the sample timer and images. The event log stays local.
+Run from the repository root after installing the app and film dependencies. This rewrites the sample website and images. The event log stays local.
 
 ```powershell
 npm run build

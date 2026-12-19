@@ -1,5 +1,5 @@
-# Still
+# Echo
 
-LOOK — White canvas, Inter, warm neutrals and a coral sunrise. Use muted violet for the shared function and green for the returned duration.
+LOOK — White canvas, Inter, warm neutrals. Frame a coral and indigo concert poster with the light OneMind UI. Keep agent colors muted.
 
-Hold the two files side by side through the handoff. Match the five-minute result to the timer in the running sample. Keep the interaction legible without sound. Deliver 73 seconds at 1920 × 1080, 30 fps, H.264 with stereo AAC.
+Track a pair of seats from a chat question through pricing.js to the live total. Keep the handoff legible without audio. Deliver OneMind.mp4 at 1920 × 1080, 30 fps, 49 seconds, H.264 with stereo AAC.

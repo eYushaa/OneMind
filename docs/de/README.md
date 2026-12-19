@@ -12,13 +12,13 @@ Eine Desktop-App zum Programmieren mit einem Team aus KI-Agenten.
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## Von der Idee zum funktionierenden Timer
+## Von der Idee zur Ticketseite
 
 Das leitende Modell verteilt Aufgaben an Assistenten desselben Anbieters. Im Agent-Modus kann jeder eine eigene Datei schreiben. Fragen, Absprachen und Übergaben erscheinen rechts unter **Crew**.
 
-Die Demo zeigt vier Agenten beim Bau eines Timers. Sie spielt lokal erzeugte KI-Nachrichten ab und animiert Auszüge aus dem fertigen Code. Lass die CSS- und JavaScript-Dateien im selben Ordner → [Still](../../film/index.html)
+Die Demo zeigt vier Agenten beim Bau einer Konzertseite mit Sitzwahl und Preisberechnung. Sie spielt lokal erzeugte KI-Nachrichten ab und animiert Auszüge aus dem fertigen Code. Lass die CSS- und JavaScript-Dateien im selben Ordner → [Echo](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 

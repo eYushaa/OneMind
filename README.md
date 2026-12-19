@@ -12,13 +12,13 @@ A desktop workspace for coding with a team of AI agents.
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## From a prompt to a working timer
+## From a brief to a concert website
 
 The lead model assigns roles to assistants on the same provider. In Agent mode each can write its own file. Assistants can ask one another questions, share interfaces and hand off work. Follow the conversation in the right panel under **Crew**.
 
-The demo replays local AI messages and shows four agents building a focus timer. The parallel typing scene animates excerpts from the final code. Open the sample with its CSS and JavaScript files in the same folder → [Still](film/index.html)
+The demo replays local AI messages and shows four agents building a concert site with seat selection, live pricing and a ticket preview. The parallel typing scene animates excerpts from the final code. Open the sample with its CSS and JavaScript files in the same folder → [Echo](film/index.html)
 
 ![OneMind](brag-output/composition/assets/room4.png)
 

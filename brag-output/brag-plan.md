@@ -1,15 +1,15 @@
-# Still · One button, two files
+# Echo · From brief to box office
 
-Follow a single number from a user choice to the running timer. The test for this cut is whether viewers can identify who owns the calculation, who needs it and what happens when they connect it.
+Show who designs the site, who owns pricing and how the selected seats reach the ticket. Verify the total against the working page.
 
 | Seconds | Picture | Sound |
 | --- | --- | --- |
-| 0–7 | Open on the alpine lake, then gather four glyphs into OneMind | Clock and electric piano |
-| 7–16 | Pick NVIDIA and type the brief | Clicks and individual keystrokes |
-| 16–21 | Choose 25 minutes of focus and five minutes of rest | Light tap |
-| 21–33 | Assign four files and animate their code | Four soft notes and stereo typing |
-| 33–37 | Review the first file | Click |
-| 37–44 | Move into the Crew panel and read the exchange | Kalimba |
-| 44–61 | Ivy waits for Leo’s function. Follow sessionMs into controls.js and convert 300,000 ms to 05:00 | Thin out the music and pan typing between files |
-| 61–69 | Start, pause, reset and choose Break | Clock and clicks |
-| 69–73 | Hold the mark and repository URL | G major resolution |
+| 0–6 | Solar Drift poster and OneMind mark | Electric piano |
+| 6–12 | Pick NVIDIA and type the brief | Clicks and keystrokes |
+| 12–15 | Choose $48 per seat | Light tap |
+| 15–22 | Assign four files and animate the code | Kalimba and stereo typing |
+| 22–24 | Review the first file | Click |
+| 24–29 | Crew jokes about a tiny request | Message notes |
+| 29–38 | Leo supplies totalFor and Ivy connects both seats | Pan typing across files |
+| 38–46 | Select B5 and B6 and preview the $96 ticket | Clicks and chimes |
+| 46–49 | OneMind and project URL | G major resolution |

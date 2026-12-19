@@ -7,24 +7,24 @@ const browser=await chromium.launch({channel:'chrome',headless:true})
 try{
 const page=await browser.newPage({viewport:{width:1360,height:900},deviceScaleFactor:2})
 const events=JSON.parse(fs.readFileSync('events.local'))
-const prompt="Build a focus timer with a mountain sunrise."
+const prompt="Build a concert site with seat selection and live pricing."
 const providers=[['OpenAI','openai','GPT-4o'],['NVIDIA','nvidia','Nemotron 3'],['OpenRouter','openrouter','Qwen'],['Ollama','ollama','Llama']].map(([displayName,kind,key],i)=>({id:kind,kind,displayName,enabled:true,hasCredential:true,models:[{providerId:kind,id:'m'+i,displayName:key,modelKey:key,enabled:true,supportsTools:true}]}))
-const workspace={id:'ws',name:'Still',rootPath:'C:\\Studio\\Still',isActive:true,kind:'folder',trusted:true}
-const chat={id:'c',title:'Still · Focus timer',workspaceId:'ws',mode:'agent',permissionProfile:'ask-before-changes',updatedAt:Date.now(),createdAt:Date.now()}
+const workspace={id:'ws',name:'Echo',rootPath:'C:\\Studio\\Echo',isActive:true,kind:'folder',trusted:true}
+const chat={id:'c',title:'Echo · Concert tickets',workspaceId:'ws',mode:'agent',permissionProfile:'ask-before-changes',updatedAt:Date.now(),createdAt:Date.now()}
 const final=events.find(e=>e.payload.type==='textDelta').payload.text
 const state={list_providers:providers,discover_models:providers.flatMap(p=>p.models),list_conversations:[chat],list_workspaces:[workspace],get_active_workspace:workspace,get_settings:Object.entries({'appearance.theme':'light','onboarding.completed':true,'providers.selectedModelId':'m1','behavior.restoreLastConversation':true,'layout.inspectionPanelOpen':false}).map(([key,value])=>({key,value})),get_agent_status:{available:true},get_diagnostics:{schemaVersion:3,toolchainOk:true,tableCounts:[]},get_usage_summary:{messages:0},get_task_plan:null}
 await page.addInitScript(({state,events,prompt,final})=>{
   const n=Number(location.search.slice(1))
   const done=n>=23,run=events[0].runId
-  const question='How long should each session last?'
-  const data=n?(n===1?[prompt,question]:[prompt,question,'25 minutes on, 5 minutes off.',done?final:'']):[]
+  const question='How should we price the tickets?'
+  const data=n?(n===1?[prompt,question]:[prompt,question,'One price, $48 per seat.',done?final:'']):[]
   const values={...state,latest_conversation_run:n?run:null,get_run:{id:run,status:done?'completed':'running',state:done?'completed':'generating'},
    list_run_events:n>=23?events.filter(e=>e.payload.type.startsWith('toolCall')||e.payload.type==='teamMessage').filter((e,i,list)=>n<30||e.payload.kind!=='chat'||list.slice(0,i).filter(a=>a.payload.kind==='chat').length<n-30):events.filter(e=>e.payload.type==='toolCallRequested'&&e.payload.arguments.task).slice(0,n-3),
    list_messages:data.map((_,i)=>({id:'msg'+i,role:i%2?'assistant':'user',modelId:i%2?'m1':null,status:i===data.length-1&&!done?'streaming':'complete',createdAt:Date.now()})),
    list_message_parts:data.map((text,i)=>({id:'pt'+i,messageId:'msg'+i,ordinal:0,partType:'text',contentJson:JSON.stringify({text})}))}
   if(n===1){
     values.get_run={id:run,status:'waiting',state:'waiting-for-input'}
-    values.list_run_events=[{runId:run,sequence:1,payload:{type:'questionRequested',questionId:'session',question,options:['25 minutes on, 5 minutes off.','50 minutes on, 10 minutes off.','Let me choose.']}}]
+    values.list_run_events=[{runId:run,sequence:1,payload:{type:'questionRequested',questionId:'session',question,options:['One price, $48 per seat.','Different prices by row.','Let me choose.']}}]
   }
   if(n===20){
     values.get_run={id:run,status:'waiting',state:'waiting-for-approval'}
@@ -36,8 +36,8 @@ await page.addInitScript(({state,events,prompt,final})=>{
 },{state,events,prompt,final})
 await page.route('**/*',route=>{
  const path=new URL(route.request().url()).pathname
- if(['/style.css','/timer.js','/controls.js'].includes(path))return route.fulfill({path:path.slice(1)})
- if(path==='/timer')return route.fulfill({path:'index.html'})
+ if(['/style.css','/pricing.js','/seats.js'].includes(path))return route.fulfill({path:path.slice(1)})
+ if(path==='/echo')return route.fulfill({path:'index.html'})
  if(path==='/'||/^\/assets\/[\w.-]+$/.test(path))return route.fulfill({path:'../dist'+(path==='/'?'/index.html':path)})
  return route.abort()
 })
@@ -78,30 +78,31 @@ for(const n of [1,4,5,6,7,20,23,30,31,32,33,34]){
  const selectors=n===1?{q:'.om-question',first:'.om-question button'}:n===20?{approve:'.om-approval__actions button',card:'.om-approval'}:n>=30?{panel:'.om-crew',last:'.om-crew-msg:last-of-type'}:{list:'.om-activity'}
  await snap(name,selectors)
  if(n===1)await page.locator('.om-question button').first().click()
+ if(n===20)assert.match(await page.locator(".om-approval p").first().innerText(), /Allow OneMind to create index.html/)
  if(n===20)await page.getByText('Allow once',{exact:true}).first().click()
 }
-await page.clock.install({time:new Date()})
-await page.goto('http://localhost/timer')
-const start=page.locator('#start')
-await snap('alpine',{art:'.view',start:'#start',reset:'#reset',rest:'nav button:last-child',time:'output'})
-await start.click()
-await snap('playing')
-for(const [time,name] of [['24:59','minute'],['24:58','second']]){
- await page.getByText(time).waitFor({timeout:2800});await snap(name)
-}
-await start.click()
-let paused=await page.locator('output').textContent()
-await page.waitForTimeout(1100)
-assert.equal(await page.locator('output').textContent(),paused)
-await snap('paused')
-await page.locator('#reset').click()
-assert.equal(await page.locator('output').textContent(),'25:00')
-await page.getByText('Break',{exact:true}).click()
-assert.equal(await page.locator('output').textContent(),'05:00')
-await snap('break')
-await start.click()
-await page.getByText('04:59').waitFor({timeout:2700})
-await snap('resting')
+await page.goto('http://localhost/echo')
+const seat=id=>page.locator('button[aria-label="'+id+'"]')
+const total=async value=>assert.equal(await page.locator('output').innerText(),value)
+const preview=page.locator('#preview')
+assert(await seat('A1').isDisabled())
+assert(await preview.isDisabled())
+await snap('echo',{first:'[aria-label="B5"]',second:'[aria-label="B6"]',preview:'#preview',poster:'article'})
+await seat('B5').click()
+await total('$48')
+await snap('one')
+await seat('B6').click()
+await total('$96')
+await snap('two')
+await preview.click()
+assert.match(await page.locator('h3').innerText(),/B5.*B6.*\$96/)
+await snap('ticket')
+await page.locator('#back').click()
+await seat('B6').click()
+await total('$48')
+await seat('B5').click()
+await total('$0')
+assert(await preview.isDisabled())
 fs.writeFileSync('positions.local',JSON.stringify(positions))
 console.log(positions)
 }finally{await browser.close()}

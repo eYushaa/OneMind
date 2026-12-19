@@ -12,13 +12,13 @@
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## 从一个想法到可运行的计时器
+## 从想法到演唱会购票网站
 
 主模型为同一服务商下的助手分配角色。在 Agent 模式下，各助手可以编写自己的文件，相互提问并交接工作。在右侧的 **Crew** 标签页中查看对话。
 
-视频展示四个智能体合作制作计时器，回放本地模型生成的对话，并用最终代码片段呈现并行输入动画。运行示例时，请将 CSS 和 JavaScript 文件放在同一目录中 → [Still](../../film/index.html)
+视频展示四个智能体合作搭建可选座、实时计价的演唱会购票网站，回放本地模型生成的对话，并用最终代码片段呈现并行输入动画。运行示例时，请将 CSS 和 JavaScript 文件放在同一目录中 → [Echo](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 

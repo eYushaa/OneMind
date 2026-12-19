@@ -12,13 +12,13 @@ Un espace de travail sur votre ordinateur pour coder avec une équipe d’agents
 
 </div>
 
-https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
+https://github.com/user-attachments/assets/60c16267-5655-4ac5-a7df-78e6aab4e0ac
 
-## D’une idée à un minuteur fonctionnel
+## De l’idée à la billetterie
 
 Le modèle principal répartit les rôles entre les assistants du même fournisseur. En mode Agent, chacun peut écrire son propre fichier. Suivez leurs questions et leurs échanges dans **Crew**, à droite.
 
-La démo rejoue les échanges générés par une IA locale et montre quatre agents réalisant un minuteur. La saisie animée reprend des extraits du code final. Conservez les fichiers CSS et JavaScript dans le même dossier → [Still](../../film/index.html)
+La démo rejoue les échanges générés par une IA locale et montre quatre agents qui créent une billetterie avec choix des places et calcul du prix. La saisie animée reprend des extraits du code final. Conservez les fichiers CSS et JavaScript dans le même dossier → [Echo](../../film/index.html)
 
 ![OneMind](../../brag-output/composition/assets/room4.png)
 

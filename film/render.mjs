@@ -12,5 +12,5 @@ const run=(cmd,args)=>{
 const hf=(...args)=>run(process.execPath,[path.resolve('node_modules/hyperframes/bin/hyperframes.mjs'),...args])
 hf('check')
 hf('render','--quality','delivery','--fps','30','--workers','3','-o','../../film/master.mp4')
-run(ffmpeg.path,['-v','error','-y','-i','../../film/master.mp4','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-af','alimiter=limit=0.38:level=false:attack=3:release=65','-c:a','aac','-b:a','160k','-movflags','+faststart','../brag.mp4'])
-run(ffmpeg.path,['-y','-ss','2.81','-i','../brag.mp4','-frames:v','1','-q:v','2','../brag.jpg'])
+run(ffmpeg.path,['-v','error','-y','-i','../../film/master.mp4','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-af','alimiter=limit=0.38:level=false:attack=3:release=65','-c:a','aac','-b:a','160k','-movflags','+faststart','../OneMind.mp4'])
+run(ffmpeg.path,['-y','-ss','2.20','-i','../OneMind.mp4','-frames:v','1','-q:v','2','../brag.jpg'])
