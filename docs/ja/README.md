@@ -10,11 +10,9 @@ AI エージェントのチームと一緒にコードを書くデスクトッ�
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![36 秒のデモを見る](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ 36 秒のデモを見る**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## アイデアから動くタイマーへ
 
@@ -22,7 +20,7 @@ AI エージェントのチームと一緒にコードを書くデスクトッ�
 
 動画では 4 人のエージェントがタイマーを作ります。ローカルモデルの会話を再生し、完成したコードの抜粋で並行入力を表現しています。CSS と JavaScript は HTML と同じフォルダーに置いてください → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## Windows でのセットアップ
 

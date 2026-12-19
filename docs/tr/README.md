@@ -10,11 +10,9 @@ Bir yapay zekâ ekibiyle kod yazmak için masaüstü çalışma alanı.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![36 saniyelik filmi izle](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ 36 saniyelik filmi izle**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## Bir fikirden çalışan bir sayaca
 
@@ -22,7 +20,7 @@ Ana model, aynı sağlayıcıdaki ajanlara görev dağıtır. Agent modunda her 
 
 Filmde yerel yapay zekâların ürettiği sohbet yeniden oynatılıyor. Dört ajanın paralel kod yazdığı sahne, son koddan kesitlerle canlandırıldı. Sayacı açarken CSS ve JavaScript dosyalarını aynı klasörde tut → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## Windows’ta kurulum
 

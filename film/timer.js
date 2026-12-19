@@ -1,23 +1,30 @@
-let left = 1500;
-let running = false;
-
-function update() {
-    const minutes = Math.floor(left / 60);
-    const seconds = left % 60;
-    const progress = (left / 1500) * 100;
-    document.getElementById('output').textContent =
-        [minutes, seconds].map(v => String(v).padStart(2, '0')).join(':');
-    document.querySelector('section').style.setProperty('--progress', progress + '%');
-    if (!left) {
-        running = false;
-        document.querySelector('#start').textContent = 'Start';
-    }
+const clock = document.querySelector('output')
+const sun = document.querySelector('#sun')
+const start = document.querySelector('#start')
+function sessionMs(mode) {
+  const minutes = mode === "break" ? 5 : 25
+  return minutes * 60_000
 }
 
-let end = 0;
-setInterval(() => {
-    if (!running) return;
-    left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    update();
-}, 100);
-update();
+let duration = sessionMs("focus")
+let remaining = duration
+let deadline = 0
+
+function refreshClock() {
+  if (deadline) remaining = Math.max(0, deadline - Date.now())
+  const seconds = Math.ceil(remaining / 1000)
+  const digits = [Math.floor(seconds / 60), seconds % 60]
+  clock.value = digits.map(n => String(n).padStart(2, '0')).join(':')
+  sun.style.setProperty('--altitude', -83 * (1 - remaining / duration) + 'px')
+  if (!remaining) deadline = 0
+  start.textContent = deadline ? 'Pause' : remaining < duration && remaining ? 'Resume' : 'Start'
+}
+
+function resetTimer() {
+  deadline = 0
+  remaining = duration
+  refreshClock()
+}
+
+setInterval(refreshClock, 125)
+refreshClock()

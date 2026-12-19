@@ -10,11 +10,9 @@
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![צפייה בהדגמה של 36 שניות](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ צפייה בהדגמה של 36 שניות**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 <div dir="rtl">
 
@@ -26,7 +24,7 @@
 
 </div>
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 <div dir="rtl">
 

@@ -1,18 +1,15 @@
-# OneMind · A team in one workspace
+# Still · One button, two files
 
-Show developers how an orchestrator assigns coding tasks to assistants that write their own files and talk to each other. The opening emphasizes team flexibility. The memorable moment is a pair of colleagues teasing one another about perfect circles, followed by the working timer. Use a white field, a restrained palette and the real Crew panel. A 36-second landscape cut allows time for the four coding views and dialogue.
+Follow a single number from a user choice to the running timer. The test for this cut is whether viewers can identify who owns the calculation, who needs it and what happens when they connect it.
 
-## Storyboard and score
-
-| Seconds | Picture | Audio |
-|---|---|---|
-| 0–2.4 | One orchestrator. Any team size. | Glass chord |
-| 2.4–6.2 | Choose a model | Two clicks |
-| 6.2–8.6 | Type the project brief | Keyboard |
-| 8.6–12 | Assign the four roles | Four notes |
-| 12–18 | Four code excerpts appear in parallel | Interleaved taps |
-| 18–28 | Move to the Crew panel, replay handoffs and banter | Message chimes |
-| 28–33.3 | Start Still | Click and a lower chord |
-| 33.3–36 | OneMind and project URL | Resolve and fade |
-
-Share line — One orchestrator. Any team size.
+| Seconds | Picture | Sound |
+| --- | --- | --- |
+| 0–7 | Open on the alpine lake, then gather four glyphs into OneMind | Clock and electric piano |
+| 7–16 | Pick NVIDIA and type the brief | Clicks and individual keystrokes |
+| 16–21 | Choose 25 minutes of focus and five minutes of rest | Light tap |
+| 21–33 | Assign four files and animate their code | Four soft notes and stereo typing |
+| 33–37 | Review the first file | Click |
+| 37–44 | Move into the Crew panel and read the exchange | Kalimba |
+| 44–61 | Ivy waits for Leo’s function. Follow sessionMs into controls.js and convert 300,000 ms to 05:00 | Thin out the music and pan typing between files |
+| 61–69 | Start, pause, reset and choose Break | Clock and clicks |
+| 69–73 | Hold the mark and repository URL | G major resolution |

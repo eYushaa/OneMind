@@ -10,11 +10,9 @@ Un espace de travail sur votre ordinateur pour coder avec une équipe d’agents
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![Voir la démo de 36 secondes](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ Voir la démo de 36 secondes**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## D’une idée à un minuteur fonctionnel
 
@@ -22,7 +20,7 @@ Le modèle principal répartit les rôles entre les assistants du même fourniss
 
 La démo rejoue les échanges générés par une IA locale et montre quatre agents réalisant un minuteur. La saisie animée reprend des extraits du code final. Conservez les fichiers CSS et JavaScript dans le même dossier → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## Installation sous Windows
 

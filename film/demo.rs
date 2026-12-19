@@ -91,10 +91,10 @@ fn film_four_agents() {
             let last = payload["messages"].as_array().unwrap().last().unwrap();
             let demo: Value = serde_json::from_str(include_str!("timer.json")).unwrap();
             let mut jobs = json!([
-              {"agent":1,"role":"HTML","task":"Build the timer layout"},
-              {"agent":2,"role":"CSS","task":"Style the progress ring"},
-              {"agent":3,"role":"JavaScript","task":"Write the countdown logic"},
-              {"agent":4,"role":"Controls","task":"Wire up start, pause and reset"}
+              {"agent":1,"role":"HTML","task":"Build the layout and alpine view"},
+              {"agent":2,"role":"CSS","task":"Paint the sunrise in CSS"},
+              {"agent":3,"role":"JavaScript","task":"Keep the countdown accurate"},
+              {"agent":4,"role":"Controls","task":"Connect focus, break and reset"}
             ]);
             for k in 0..4 {
                 jobs[k]["file"] = demo["files"][k].clone();
@@ -111,13 +111,17 @@ fn film_four_agents() {
                         .unwrap();
                     let peer = k ^ 1;
                     let mut action = json!({"report":demo["files"][k]});
-                    if turn <= 4 {
+                    if turn > 4 {
+                        let (_, raw) = last["content"].as_str().unwrap().split_once('\n').unwrap();
+                        let mail: Value = serde_json::from_str(raw).unwrap();
+                        assert_eq!(mail[0]["message"], demo["messages"][peer]);
+                        if k == 3 {
+                            assert_eq!(mail[0]["file"], "timer.js");
+                        }
+                    }
+                    // Leo implements the requested API before replying. Ivy waits for that reply.
+                    if (turn <= 4 && k < 2) || (turn > 4 && k >= 2) {
                         action["content"] = demo["code"][k].clone();
-                    } else {
-                        assert!(last["content"]
-                            .as_str()
-                            .unwrap()
-                            .contains(demo["messages"][peer].as_str().unwrap()));
                     }
                     if (turn <= 4 && (k == 0 || k == 3)) || (turn > 4 && (k == 1 || k == 2)) {
                         action["to"] = json!(peer + 1);
@@ -127,7 +131,7 @@ fn film_four_agents() {
                 }
                 _ => {
                     assert!(body.contains("discussion"));
-                    json!({"content":"Still is ready. Open index.html to start a 25-minute focus session."})
+                    json!({"content":"Still is ready. Open index.html to try Focus and Break."})
                 }
             };
             let first = format!("data: {}\n\n", json!({"choices":[{"delta":delta}]}));
@@ -150,8 +154,9 @@ fn film_four_agents() {
             AgentRequest {
                 conversation_id: conversation.id.clone(),
                 workspace_id: None,
-                prompt: "Build a 25-minute focus timer with a progress ring, pause and reset."
-                    .into(),
+                prompt:
+                    "Build a focus timer with a mountain sunrise. 25 minutes on, 5 minutes off."
+                        .into(),
                 mode: AgentMode::Agent,
                 model_id: Some(model.id),
                 provider_id: Some(provider.id),

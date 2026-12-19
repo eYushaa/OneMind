@@ -1,5 +1,3 @@
-One orchestrator. Any team size.
-
-Watch four coding agents build a focus timer, hand off files and tease each other in Crew. This 36-second OneMind demo replays locally generated AI messages.
+How does a five-minute break get from a chat message to a working button? Watch Ivy ask for the duration, Leo share a function and four OneMind agents build Still together.
 
 https://github.com/eYushaa/OneMind

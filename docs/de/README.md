@@ -10,11 +10,9 @@ Eine Desktop-App zum Programmieren mit einem Team aus KI-Agenten.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![36 Sekunden ansehen](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ 36 Sekunden ansehen**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## Von der Idee zum funktionierenden Timer
 
@@ -22,7 +20,7 @@ Das leitende Modell verteilt Aufgaben an Assistenten desselben Anbieters. Im Age
 
 Die Demo zeigt vier Agenten beim Bau eines Timers. Sie spielt lokal erzeugte KI-Nachrichten ab und animiert Auszüge aus dem fertigen Code. Lass die CSS- und JavaScript-Dateien im selben Ordner → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## Installation unter Windows
 

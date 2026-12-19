@@ -10,11 +10,9 @@
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![观看 36 秒演示](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ 观看 36 秒演示**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## 从一个想法到可运行的计时器
 
@@ -22,7 +20,7 @@
 
 视频展示四个智能体合作制作计时器，回放本地模型生成的对话，并用最终代码片段呈现并行输入动画。运行示例时，请将 CSS 和 JavaScript 文件放在同一目录中 → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## 在 Windows 上安装
 

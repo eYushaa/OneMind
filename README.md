@@ -10,11 +10,9 @@ A desktop workspace for coding with a team of AI agents.
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![Watch the 36-second demo](brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ Watch the 36-second demo**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## From a prompt to a working timer
 
@@ -22,7 +20,7 @@ The lead model assigns roles to assistants on the same provider. In Agent mode e
 
 The demo replays local AI messages and shows four agents building a focus timer. The parallel typing scene animates excerpts from the final code. Open the sample with its CSS and JavaScript files in the same folder → [Still](film/index.html)
 
-![OneMind](brag-output/composition/assets/run34.png)
+![OneMind](brag-output/composition/assets/room4.png)
 
 ## Set up OneMind on Windows
 

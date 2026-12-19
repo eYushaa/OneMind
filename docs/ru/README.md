@@ -10,11 +10,9 @@
 
 **Windows**　 /　 Tauri 2　 ·　 Rust　 ·　 SolidJS
 
-[![Смотреть демо · 36 секунд](../../brag-output/brag.jpg)](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)
-
-[**▶ Смотреть демо · 36 секунд**](https://github.com/eYushaa/OneMind/raw/refs/heads/main/brag-output/brag.mp4)　 ·　 [MP4 · 1080p](../../brag-output/brag.mp4)
-
 </div>
+
+https://github.com/user-attachments/assets/fc642c8d-358a-4479-a6c2-c56344ebeabd
 
 ## От идеи до работающего таймера
 
@@ -22,7 +20,7 @@
 
 В ролике четыре агента создают таймер. Диалоги сгенерированы локальной моделью, а одновременный набор кода анимирован по готовым файлам. Оставьте CSS и JavaScript рядом с HTML → [Still](../../film/index.html)
 
-![OneMind](../../brag-output/composition/assets/run34.png)
+![OneMind](../../brag-output/composition/assets/room4.png)
 
 ## Установка в Windows
 
